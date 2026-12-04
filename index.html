@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 Physics Paper 1B Past Paper 深度拆解 · 物理模型与考前复习指南</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --heat: #ea580c;
+    --heat-bg: #fff7ed;
+    --mech: #2563eb;
+    --mech-bg: #eff6ff;
+    --wave: #7c3aed;
+    --wave-bg: #f5f3ff;
+    --elec: #0d9488;
+    --elec-bg: #f0fdfa;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* Header Hero */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+    color: #fff;
+    padding: 36px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 14.5px;
+    max-width: 820px;
+    margin-bottom: 20px;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 12px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+    padding: 12px 16px;
+  }
+  .stat-pill .label { font-size: 12px; color: rgba(255,255,255,0.78); }
+  .stat-pill .val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+  .stat-pill .hint { font-size: 11.5px; color: rgba(255,255,255,0.72); }
+
+  /* Sticky Nav */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    overflow-x: auto;
+  }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    transition: all 0.18s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .btn-print {
+    background: var(--text);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { opacity: 0.88; }
+
+  /* Main container */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  section { margin-bottom: 44px; scroll-margin-top: 72px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .sec-head h2 {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-head p { font-size: 13.5px; color: var(--text-light); }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  /* Topic Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-heat { background: var(--heat-bg); color: var(--heat); border: 1px solid #fed7aa; }
+  .b-mech { background: var(--mech-bg); color: var(--mech); border: 1px solid #bfdbfe; }
+  .b-wave { background: var(--wave-bg); color: var(--wave); border: 1px solid #ddd6fe; }
+  .b-elec { background: var(--elec-bg); color: var(--elec); border: 1px solid #99f6e4; }
+  .b-boss { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .b-gray { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+  /* Progress / Bar chart */
+  .bar-row { margin-bottom: 14px; }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    height: 12px;
+    background: #eef2f7;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  tr:hover td { background: #fafcff; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* Math formatting */
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15.5px;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #e2e8f0;
+    display: inline-block;
+    margin: 1px 0;
+  }
+  .formula-box {
+    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15.5px;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.1;
+    font-size: 0.92em;
+  }
+  .frac .top { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+  .frac .bot { padding: 1px 4px 0; }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 10px;
+    font-size: 13.8px;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .c-trap { background: var(--danger-bg); border: 1px solid #fecaca; color: #7f1d1d; }
+  .c-eng  { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+  .c-var  { background: var(--warn-bg); border: 1px solid #fde68a; color: #78350f; }
+  .c-ok   { background: var(--success-bg); border: 1px solid #a7f3d0; color: #064e3b; }
+
+  /* Model Cards */
+  .model-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+  .model-card:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(15,23,42,0.09); }
+  .model-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .model-card h3 { font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .svg-box {
+    background: #fcfdff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .svg-box svg { max-width: 100%; height: auto; }
+
+  /* Filter Toolbar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .f-btn:hover { border-color: #94a3b8; color: var(--text); }
+  .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .toggle-all-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+  .toggle-all-btn:hover { background: var(--surface-2); }
+
+  /* Question Accordion Cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .q-card.boss { border: 1.5px solid #fca5a5; }
+  .q-head {
+    padding: 15px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    background: #fff;
+    transition: background 0.15s;
+  }
+  .q-head:hover { background: #f8fafc; }
+  .q-head-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .q-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 30px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    background: var(--text);
+    color: #fff;
+  }
+  .q-card.boss .q-num { background: #b91c1c; }
+  .q-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .q-marks {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-chevron {
+    font-size: 14px;
+    color: var(--text-light);
+    transition: transform 0.2s;
+  }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+  .q-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+    background: #fcfdff;
+  }
+  .q-card.open .q-body { display: block; }
+  .q-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-bottom: 1px dashed var(--border);
+    margin-bottom: 14px;
+  }
+  .q-steps { padding-left: 18px; margin: 8px 0; }
+  .q-steps li { margin-bottom: 7px; }
+  .ans-tag {
+    display: inline-block;
+    background: #0f172a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-right: 6px;
+  }
+  .subq {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  .subq-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+
+  /* Revision Checklist */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .day-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .check-list { list-style: none; margin-top: 10px; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #eef2f7;
+    font-size: 13.8px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list input[type="checkbox"] {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--success);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-list label { cursor: pointer; }
+  .check-list input:checked + label {
+    text-decoration: line-through;
+    color: var(--text-light);
+  }
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Keyword Pills */
+  .kw {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin: 1px 2px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12.5px;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  @media print {
+    .nav-bar, .filter-bar, .btn-print { display: none !important; }
+    .q-body { display: block !important; }
+    .q-card, .card, .model-card, .day-card { box-shadow: none; break-inside: avoid; }
+    body { background: #fff; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">📘 HKDSE 体系 · 深圳香港培侨书院龙华信义学校 2025–2026 G11 (F5) First Term Final Exam</div>
+    <h1>F5 Physics Paper 1B Past Paper 深度拆解与考前冲刺指南</h1>
+    <p class="hero-sub">
+      针对原卷 <strong>Section B（Q1–Q15，共 84 分，占全卷 65%）</strong> 进行逐题解构、物理模型提炼、HKDSE 英文踩分点整理、高危陷阱预警（含原卷两处命题瑕疵提示）以及考前 7 天高 ROI 提分策略。
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="label">试卷定位与总时长</div>
+        <div class="val">2h 30min</div>
+        <div class="hint">Sec A 33分(35%) + Sec B 84分(65%)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="label">绝对权重核心（Book 4 电学）</div>
+        <div class="val">36 / 84 分</div>
+        <div class="hint">占比 42.9% · 包揽两大压轴题</div>
+      </div>
+      <div class="stat-pill">
+        <div class="label">第二权重（Book 3 波动光学）</div>
+        <div class="val">24 / 84 分</div>
+        <div class="hint">占比 28.6% · 5道独立高频小模型</div>
+      </div>
+      <div class="stat-pill">
+        <div class="label">压轴分水岭（Q14 + Q15）</div>
+        <div class="val">21 / 84 分</div>
+        <div class="hint">仅 2 题即占 Section B 的 25%</div>
+      </div>
+      <div class="stat-pill">
+        <div class="label">英文论述 &amp; 实验设计</div>
+        <div class="val">~25 分</div>
+        <div class="hint">全英文作答 · 关键词直接决定得失</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#overview" class="active">📊 试卷全局画像</a>
+      <a href="#models">🧠 12大核心物理模型</a>
+      <a href="#questions">🔍 Q1–Q15 逐题拆解</a>
+      <a href="#traps">⚠️ 命题陷阱与英文模板</a>
+      <a href="#plan">📅 考前一周冲刺计划</a>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- SECTION 1: OVERVIEW -->
+  <section id="overview">
+    <div class="sec-head">
+      <h2>📊 一、试卷全局画像与命题结构分析</h2>
+      <p>一眼看清“考什么、哪里分值重、学生最容易在哪里翻车”</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <!-- Module Distribution -->
+      <div class="card">
+        <h3 style="margin-bottom:14px; font-size:16px;">四大板块分值分布（HKDSE Book 1–4）</h3>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-elec">Book 4</span> 静电、电路与电场（Q11–Q15）</span>
+            <span class="num" style="color:var(--elec);">36 分 (42.9%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:42.9%; background:var(--elec);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-wave">Book 3</span> 机械波、光的干涉、全反射与透镜（Q6–Q10）</span>
+            <span class="num" style="color:var(--wave);">24 分 (28.6%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:28.6%; background:var(--wave);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-mech">Book 2</span> 静力学、流体动量、圆周运动与万有引力（Q2–Q5）</span>
+            <span class="num" style="color:var(--mech);">18 分 (21.4%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:21.4%; background:var(--mech);"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:6px;">
+          <div class="bar-meta">
+            <span><span class="badge b-heat">Book 1</span> 热学实验：汽化比潜热（Q1）</span>
+            <span class="num" style="color:var(--heat);">6 分 (7.1%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:7.1%; background:var(--heat);"></div></div>
+        </div>
+        <div class="callout c-ok" style="margin-top:14px;">
+          <div class="callout-title">💡 核心命题规律判断</div>
+          这是一份典型的 <strong>F5 上学期期末综合卷（期中前旧知 + F5 新知重头戏）</strong>：
+          Book 1–3 以经典基础题为主（每题 4–6 分，套路高度固定，是“保底盘”）；<strong>Book 4 电学是本学期刚学完的核心，不仅占比最高（42.9%），而且两道压轴大题（Q14 电场偏转 11分 + Q15 非理想导线电路 10分）与实验设计题（Q12 6分）全部落在电学！</strong>
+        </div>
+      </div>
+
+      <!-- Ability & Difficulty Breakdown -->
+      <div class="card">
+        <h3 style="margin-bottom:14px; font-size:16px;">题型能力维度 &amp; 分数梯度拆解</h3>
+        <div class="grid-2" style="gap:10px; margin-bottom:14px;">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:12px; color:var(--text-light);">🧮 计算与公式推导</div>
+            <div style="font-size:22px; font-weight:800; color:var(--primary);">~50 分 <span style="font-size:13px;font-weight:600;">(59.5%)</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">单位换算(g/cm/kV/μs/kΩ)和符号规则是最大扣分点</div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:12px; color:var(--text-light);">✍️ 英文解释 &amp; 实验设计</div>
+            <div style="font-size:22px; font-weight:800; color:var(--wave);">~25 分 <span style="font-size:13px;font-weight:600;">(29.8%)</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Q1(b)(c), Q6(b), Q10(a), Q11, Q12, Q15(a)</div>
+          </div>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; margin-bottom:12px; font-size:13.5px;">
+          <strong>📐 作图与模型抽象（~9 分）：</strong> Q2 受力图(FBD)、Q6(a) 水波折射波前图、Q12 电路图、Q15(b)(ii) 实物图转等效电阻网络。
+        </div>
+        <div style="font-size:13.5px;">
+          <div style="font-weight:700; margin-bottom:6px;">🎯 分数梯队定位（84分满分）：</div>
+          <ul style="padding-left:18px; color:var(--text-muted);">
+            <li><strong>基础保底盘（~45分）：</strong> Q1(a), Q2, Q3(a), Q4, Q5, Q6, Q7(a), Q8, Q9(a), Q10, Q11, Q15(a)(b)(i) —— 套路极稳，要求 <strong>90%+ 拿分率</strong>。</li>
+            <li><strong>中档提分盘（~22分）：</strong> Q1(b)(c), Q3(b), Q7(b), Q12(实验设计), Q13(非理想电压表), Q14(a)(b) —— 拉开 5 / 5* 差距的关键。</li>
+            <li><strong>压轴攻坚盘（~17分）：</strong> Q9(b) 临界折射率代数推导、Q14(c)(ii) 电场类平抛、Q15(b)(ii) 四导线混联电路 —— 冲刺 <strong>5**</strong> 的必争之地。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Reference Matrix -->
+    <div class="card">
+      <h3 style="margin-bottom:12px; font-size:16px;">📋 全卷 15 题总览矩阵（点击题号快速跳转至详细拆解）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>题号</th>
+              <th>分值</th>
+              <th>板块</th>
+              <th>核心物理模型</th>
+              <th>核心考点与关键技能</th>
+              <th>难度 / 陷阱级别</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#q1" style="font-weight:800;color:var(--primary);">Q1</a></td><td class="num">6</td><td><span class="badge b-heat">热学</span></td><td>汽化比潜热测量 &amp; 误差方向判断</td><td><span class="math">Pt = ml<sub>v</sub></span> · 偏大原因(散热/冷凝回流) · 加盖反效果</td><td>⭐⭐ (误差方向极易写反)</td></tr>
+            <tr><td><a href="#q2" style="font-weight:800;color:var(--primary);">Q2</a></td><td class="num">4</td><td><span class="badge b-mech">力学</span></td><td>三力共点静平衡 + FBD</td><td>规范受力图 · <span class="math">T cos28° = mg</span> · g→kg换算</td><td>⭐ (送分题，防漏单位)</td></tr>
+            <tr><td><a href="#q3" style="font-weight:800;color:var(--primary);">Q3</a></td><td class="num">5</td><td><span class="badge b-mech">力学</span></td><td>竖直上抛 + 连续流体冲击力</td><td><span class="math">v = √(2gh)</span> · <span class="math">F = (Δm/Δt)Δv</span></td><td>⭐⭐ (牛三方向与不反弹)</td></tr>
+            <tr><td><a href="#q4" style="font-weight:800;color:var(--primary);">Q4</a></td><td class="num">4</td><td><span class="badge b-mech">力学</span></td><td>匀速圆周运动基本量</td><td>rpm→Hz · <span class="math">a<sub>c</sub> = (2πf)²r</span> · cm→m</td><td>⭐ (纯公式送分)</td></tr>
+            <tr><td><a href="#q5" style="font-weight:800;color:var(--primary);">Q5</a></td><td class="num">5</td><td><span class="badge b-mech">力学</span></td><td>万有引力 + 垂直矢量合成</td><td><span class="math">F = GMm/r²</span> · 勾股定理 + 方向角 <span class="math">tanθ</span></td><td>⭐⭐ (勿漏写方向!)</td></tr>
+            <tr><td><a href="#q6" style="font-weight:800;color:var(--primary);">Q6</a></td><td class="num">5</td><td><span class="badge b-wave">波动</span></td><td>水波深浅区折射模型</td><td>三区波前图(λ递减+向法线偏折) · 海浪平行岸边论述</td><td>⭐⭐ (作图连贯性+英文3点)</td></tr>
+            <tr><td><a href="#q7" style="font-weight:800;color:var(--primary);">Q7</a></td><td class="num">4</td><td><span class="badge b-wave">波动</span></td><td>两端固定弦驻波与谐波跃迁</td><td>读波腹/波长 · <strong>P点(L/4)变波节→跳至 n=4</strong></td><td>⭐⭐⭐ (极易误判为 n=3!)</td></tr>
+            <tr><td><a href="#q8" style="font-weight:800;color:var(--primary);">Q8</a></td><td class="num">6</td><td><span class="badge b-wave">光学</span></td><td>白光杨氏双缝干涉光谱宽度</td><td><span class="math">c=fλ</span> · <span class="math">Δy = λD/a</span> · <span class="math">y<sub>红</sub> − y<sub>紫</sub></span></td><td>⭐⭐ (概念清晰即满分)</td></tr>
+            <tr><td><a href="#q9" style="font-weight:800;color:var(--primary);">Q9</a></td><td class="num">5</td><td><span class="badge b-wave">光学</span></td><td>矩形玻璃砖双界面折射与全反射</td><td>Snell定律 + <span class="math">θ=90°−r</span> 对比临界角C · <strong>n<sub>max</sub>=√(1+sin²i)</strong></td><td>⭐⭐⭐ (b问1分高难度)</td></tr>
+            <tr><td><a href="#q10" style="font-weight:800;color:var(--primary);">Q10</a></td><td class="num">4</td><td><span class="badge b-wave">光学</span></td><td>凹透镜成像与透镜公式符号规则</td><td>正立缩小虚像→凹透镜 · <strong>v = −40 cm</strong></td><td>⭐⭐ (漏负号全错!)</td></tr>
+            <tr><td><a href="#q11" style="font-weight:800;color:var(--primary);">Q11</a></td><td class="num">5</td><td><span class="badge b-elec">电学</span></td><td>摩擦起电与导体静电感应</td><td>标准3步解释模板(近异远同+距离决定合力)</td><td>⭐⭐ (靠英文关键词拿满)</td></tr>
+            <tr><td><a href="#q12" style="font-weight:800;color:var(--primary);">Q12</a></td><td class="num">6</td><td><span class="badge b-elec">电学</span></td><td>电阻定律探究实验设计(控制变量)</td><td>电路图 + 测量量(V,I,L,d) + 控制变量 + R-L / R-1/A</td><td>⭐⭐⭐ (6分实验大论述)</td></tr>
+            <tr><td><a href="#q13" style="font-weight:800;color:var(--primary);">Q13</a></td><td class="num">4</td><td><span class="badge b-elec">电学</span></td><td>非理想电压表负载效应电路</td><td><span class="math">5 kΩ ∥ 50 kΩ</span> 再与两个 <span class="math">1 kΩ</span> 串联</td><td>⭐⭐⭐ (忽略内阻即翻车)</td></tr>
+            <tr style="background:#fff5f5;"><td><a href="#q14" style="font-weight:800;color:#b91c1c;">Q14 🔥</a></td><td class="num">11</td><td><span class="badge b-boss">压轴1</span></td><td>TOF飞行时间质谱 + 匀强电场类平抛</td><td><span class="math">qV=½mv²</span> · <span class="math">t=d√(m/2qV)</span> · 偏转极板长 <span class="math">L=2.32 m</span></td><td>⭐⭐⭐⭐ (含原卷题干小瑕疵!)</td></tr>
+            <tr style="background:#fff5f5;"><td><a href="#q15" style="font-weight:800;color:#b91c1c;">Q15 🔥</a></td><td class="num">10</td><td><span class="badge b-boss">压轴2</span></td><td>实际含线阻并联电路(四导线梯形网)</td><td>实物图抽象→4根0.2Ω导线(干路2根+远端支路2根)</td><td>⭐⭐⭐⭐ (6分小问最易算漏导线)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 12 CORE PHYSICS MODELS -->
+  <section id="models">
+    <div class="sec-head">
+      <h2>🧠 二、从本卷提炼的 12 大核心物理模型库</h2>
+      <p>考前不是“背这 15 道题的答案”，而是把背后的 12 个通用模型吃透，应对下周考试的一切变式</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Model 1 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 1：电热器测比潜热误差模型</h3>
+          <span class="badge b-heat">对应 Q1</span>
+        </div>
+        <div class="formula-box">l<sub>v</sub> = <span class="frac"><span class="top">P · t</span><span class="bot">Δm</span></span></div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          <strong>误差方向判断法则（核心！）：</strong><br>
+          • 实测 <em>l<sub>v</sub></em> <strong>偏大</strong> ⇔ 分子 <em>Pt</em> 未全部用于汽化（散热损耗），或分母 <em>Δm</em> 偏小（水蒸气在杯壁/加热器/盖子冷凝回流）。<br>
+          • 实测 <em>l<sub>v</sub></em> <strong>偏小</strong> ⇔ 沸腾水花溅出烧杯（<em>Δm</em> 虚大），或未煮沸前已蒸发。
+        </p>
+        <div class="callout c-var" style="margin-top:auto;">
+          <strong>🔄 下周变式预测：</strong>改考“测冰的熔解比潜热 <em>l<sub>f</sub></em>（加对照组 Control Set-up 扣减室温吸热）”或“测比热容 <em>c</em>（用聚苯乙烯杯/加盖减少散热）”。注意：<strong>测 <em>c</em> 要加盖，测 <em>l<sub>v</sub></em> 绝不能加盖！</strong>
+        </div>
+      </div>
+
+      <!-- Model 2 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 2：悬挂小球三力平衡 + FBD</h3>
+          <span class="badge b-mech">对应 Q2</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 220 130" width="210" height="122">
+            <line x1="70" y1="12" x2="170" y2="12" stroke="#334155" stroke-width="3"/>
+            <line x1="120" y1="12" x2="120" y2="115" stroke="#94a3b8" stroke-dasharray="4,3"/>
+            <line x1="120" y1="12" x2="86" y2="76" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="86" cy="76" r="7" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <!-- FBD arrows -->
+            <line x1="86" y1="76" x2="86" y2="120" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrB)"/>
+            <line x1="86" y1="76" x2="40" y2="76" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrR)"/>
+            <line x1="86" y1="76" x2="112" y2="27" stroke="#059669" stroke-width="2.2" marker-end="url(#arrG)"/>
+            <text x="92" y="118" font-size="11" fill="#2563eb" font-weight="700">W = mg</text>
+            <text x="14" y="71" font-size="11" fill="#dc2626" font-weight="700">F (风力)</text>
+            <text x="103" y="47" font-size="11" fill="#059669" font-weight="700">T</text>
+            <text x="103" y="29" font-size="10" fill="#64748b">28°</text>
+            <defs>
+              <marker id="arrB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+              <marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+              <marker id="arrG" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+            </defs>
+          </svg>
+        </div>
+        <div class="formula-box">T cosθ = mg &nbsp;|&nbsp; T sinθ = F &nbsp;|&nbsp; tanθ = F / mg</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <strong>🔄 变式预测：</strong>把“风力”换成<strong>静电力 <em>F<sub>e</sub></em></strong>（两带电小球互斥）或<strong>加速车厢里的单摆</strong>（此时水平合力 <em>T sinθ = ma</em>）。
+        </div>
+      </div>
+
+      <!-- Model 3 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 3：连续流体（水柱/气流）冲击力</h3>
+          <span class="badge b-mech">对应 Q3</span>
+        </div>
+        <div class="formula-box">F = <span class="frac"><span class="top">Δp</span><span class="bot">Δt</span></span> = <span class="frac"><span class="top">Δm</span><span class="bot">Δt</span></span> · (v − u)</div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          • <strong>不反弹（沿墙流下）</strong>：<span class="math">F = (Δm/Δt) · u</span><br>
+          • <strong>完全弹性反弹</strong>：<span class="math">F = 2 · (Δm/Δt) · u</span><br>
+          • <strong>给截面积 A 与密度 ρ 时</strong>：<span class="math">Δm/Δt = ρAv</span> ⇒ <span class="math">F = ρAv²</span>
+        </p>
+        <div class="callout c-var" style="margin-top:auto;">
+          <strong>🔄 变式预测：</strong>直升机悬停向下吹气、消防水枪反冲力、砂石垂直落到传送带上所需拉力。
+        </div>
+      </div>
+
+      <!-- Model 4 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 4：圆周运动与天体万有引力合成</h3>
+          <span class="badge b-mech">对应 Q4 &amp; Q5</span>
+        </div>
+        <div class="formula-box">a<sub>c</sub> = ω²r = 4π²f²r &nbsp;|&nbsp; F = <span class="frac"><span class="top">GMm</span><span class="bot">r²</span></span></div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          • 转速换算：<em>N</em> 转/分钟 ⇒ <span class="math">f = N/60 Hz</span>，<span class="math">ω = 2πf</span>。<br>
+          • 天体多引力合成：先逐个算大小，画矢量图确定夹角（垂直用勾股定理 + <span class="math">tanθ</span>，同线用加减）。
+        </p>
+        <div class="callout c-var" style="margin-top:auto;">
+          <strong>🔄 变式预测：</strong>圆锥摆 / 倾斜弯道(banked road) / 卫星轨道 <span class="math">GMm/r² = mω²r</span> 求周期或轨道速度。
+        </div>
+      </div>
+
+      <!-- Model 5 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 5：水波深浅区折射波前模型</h3>
+          <span class="badge b-wave">对应 Q6</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 240 115" width="230" height="108">
+            <rect x="0" y="0" width="80" height="115" fill="#eff6ff"/>
+            <rect x="80" y="0" width="80" height="115" fill="#dbeafe"/>
+            <rect x="160" y="0" width="80" height="115" fill="#bfdbfe"/>
+            <line x1="80" y1="0" x2="80" y2="115" stroke="#475569" stroke-width="1.5"/>
+            <line x1="160" y1="0" x2="160" y2="115" stroke="#475569" stroke-width="1.5"/>
+            <!-- Wavefronts A (steep angle, large spacing) -->
+            <line x1="15" y1="50" x2="45" y2="12" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="35" y1="68" x2="65" y2="30" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="55" y1="86" x2="80" y2="54" stroke="#1d4ed8" stroke-width="1.6"/>
+            <!-- Wavefronts B (closer to vertical, smaller spacing) -->
+            <line x1="80" y1="54" x2="96" y2="20" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="94" y1="74" x2="114" y2="32" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="112" y1="86" x2="132" y2="44" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="130" y1="98" x2="150" y2="56" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="148" y1="104" x2="160" y2="79" stroke="#1d4ed8" stroke-width="1.6"/>
+            <!-- Wavefronts C (almost vertical, smallest spacing) -->
+            <line x1="160" y1="79" x2="168" y2="46" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="173" y1="88" x2="181" y2="52" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="186" y1="92" x2="194" y2="56" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="199" y1="96" x2="207" y2="60" stroke="#1d4ed8" stroke-width="1.6"/>
+            <text x="16" y="106" font-size="10.5" fill="#1e3a8a" font-weight="700">A(深) λ大</text>
+            <text x="95" y="106" font-size="10.5" fill="#1e3a8a" font-weight="700">B(中) λ中</text>
+            <text x="172" y="106" font-size="10.5" fill="#1e3a8a" font-weight="700">C(浅) λ小</text>
+          </svg>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted);">
+          <strong>深→浅口诀：</strong><span class="math">f 不变，v ↓，λ ↓</span>，传播方向<strong>向法线偏折</strong>，波前<strong>更贴近界面平行</strong>，交界处波前必须首尾相连！
+        </p>
+      </div>
+
+      <!-- Model 6 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 6：两端固定弦驻波与指定点波节条件</h3>
+          <span class="badge b-wave">对应 Q7</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 240 110" width="230" height="104">
+            <!-- n=2 -->
+            <text x="6" y="18" font-size="10" fill="#64748b" font-weight="700">n=2 (原态: P为波腹)</text>
+            <line x1="16" y1="36" x2="224" y2="36" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <path d="M16,36 Q68,58 120,36 Q172,14 224,36" fill="none" stroke="#7c3aed" stroke-width="2"/>
+            <circle cx="68" cy="47" r="3.5" fill="#dc2626"/>
+            <text x="63" y="61" font-size="10" fill="#dc2626" font-weight="700">P(L/4)</text>
+            <!-- n=4 -->
+            <text x="6" y="76" font-size="10" fill="#059669" font-weight="700">n=4 (增频后: P成波节! f₁=2f₀)</text>
+            <line x1="16" y1="94" x2="224" y2="94" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <path d="M16,94 Q42,108 68,94 Q94,80 120,94 Q146,108 172,94 Q198,80 224,94" fill="none" stroke="#059669" stroke-width="2"/>
+            <circle cx="68" cy="94" r="3.5" fill="#dc2626"/>
+          </svg>
+        </div>
+        <div class="formula-box">f<sub>n</sub> = n · <span class="frac"><span class="top">v</span><span class="bot">2L</span></span> &nbsp;|&nbsp; 波节位置: x = k · <span class="frac"><span class="top">L</span><span class="bot">n</span></span></div>
+        <p style="font-size:13px; color:var(--text-muted);">判断指定点 <span class="math">x<sub>P</sub> = L/4</span> 成为波节：只需 <span class="math">n/4</span> 为整数 ⇒ <strong>n = 4, 8, 12...</strong></p>
+      </div>
+
+      <!-- Model 7 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 7：杨氏双缝白光干涉光谱</h3>
+          <span class="badge b-wave">对应 Q8</span>
+        </div>
+        <div class="formula-box">Δy = <span class="frac"><span class="top">λD</span><span class="bot">a</span></span> &nbsp;|&nbsp; 一级光谱宽 = <span class="frac"><span class="top">(λ<sub>红</sub> − λ<sub>紫</sub>)D</span><span class="bot">a</span></span></div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          • 中央亮纹为<strong>白色</strong>（所有波长光程差均为 0）。<br>
+          • 两侧彩色条纹：<strong>紫在内（近中央），红在外（远中央）</strong>，因为 <span class="math">λ<sub>紫</sub> &lt; λ<sub>红</sub></span>。
+        </p>
+        <div class="callout c-var" style="margin-top:auto;">
+          <strong>🔄 变式预测：</strong>把双缝换成<strong>衍射光栅 (Diffraction Grating)</strong>：<span class="math">d sinθ = nλ</span>，求一级光谱角宽度或最大级数 <span class="math">n<sub>max</sub> = ⌊d/λ⌋</span>。
+        </div>
+      </div>
+
+      <!-- Model 8 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 8：直角界面全反射临界折射率</h3>
+          <span class="badge b-wave">对应 Q9</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 220 115" width="210" height="108">
+            <rect x="50" y="26" width="140" height="78" fill="#f5f3ff" stroke="#475569" stroke-width="1.6"/>
+            <line x1="95" y1="8" x2="95" y2="62" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="30" y1="80" x2="80" y2="80" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="145" y1="6" x2="95" y2="26" stroke="#dc2626" stroke-width="2"/>
+            <line x1="95" y1="26" x2="50" y2="80" stroke="#dc2626" stroke-width="2"/>
+            <line x1="50" y1="80" x2="72" y2="104" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2"/>
+            <text x="99" y="18" font-size="10" fill="#334155">60°</text>
+            <text x="82" y="52" font-size="10" fill="#334155">r</text>
+            <text x="56" y="76" font-size="10" fill="#7c3aed" font-weight="700">θ=90°-r</text>
+            <text x="38" y="92" font-size="10" fill="#dc2626" font-weight="700">A (TIR)</text>
+          </svg>
+        </div>
+        <div class="formula-box">n<sub>max</sub> = √(1 + sin²i)</div>
+        <p style="font-size:13px; color:var(--text-muted);">
+          记住这个<strong>王牌二级结论</strong>（亦是光纤最大入射角推导核心）：侧壁刚好出射 ⇔ <span class="math">cos r = 1/n</span>，联立 <span class="math">sin r = sin i / n</span> 即得！
+        </p>
+      </div>
+
+      <!-- Model 9 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 9：薄透镜成像判别与正负号规则</h3>
+          <span class="badge b-wave">对应 Q10</span>
+        </div>
+        <div class="formula-box"><span class="frac"><span class="top">1</span><span class="bot">u</span></span> + <span class="frac"><span class="top">1</span><span class="bot">v</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> &nbsp;(实正虚负 Real-is-Positive)</div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          • <strong>凸透镜 (<em>f &gt; 0</em>)</strong>：实像倒立（异侧 <em>v &gt; 0</em>）；虚像必<strong>放大</strong>正立（同侧 <em>v &lt; 0</em>）。<br>
+          • <strong>凹透镜 (<em>f &lt; 0</em>)</strong>：永远成<strong>缩小正立虚像</strong>（同侧 <em>v &lt; 0</em>，且 <em>|v| &lt; u</em>）。
+        </p>
+      </div>
+
+      <!-- Model 10 -->
+      <div class="model-card">
+        <div class="model-top">
+          <h3>模型 10：非理想电表负载效应 &amp; 电阻实验</h3>
+          <span class="badge b-elec">对应 Q11–Q13</span>
+        </div>
+        <div class="formula-box">R = ρ<span class="frac"><span class="top">L</span><span class="bot">A</span></span> &nbsp;|&nbsp; R<sub>并</sub> = <span class="frac"><span class="top">R · R<sub>V</sub></span><span class="bot">R + R<sub>V</sub></span></span></div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          • 实际电压表并联后<strong>拉低</strong>该段等效电阻 → 总电流 <strong>变大</strong>，电压表读数 <strong>偏小</strong>。<br>
+          • 实验设计 6 分题必带：电路图、测量仪器(刻度尺/螺旋测微器)、控制变量法、线性图像验证。
+        </p>
+      </div>
+
+      <!-- Model 11 -->
+      <div class="model-card" style="border:1.5px solid #fca5a5;">
+        <div class="model-top">
+          <h3>模型 11 🔥：带电粒子“先加速后偏转”</h3>
+          <span class="badge b-boss">压轴 Q14 (11分)</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 240 105" width="230" height="100">
+            <!-- Accel plates -->
+            <line x1="18" y1="18" x2="18" y2="85" stroke="#334155" stroke-width="3"/>
+            <line x1="62" y1="18" x2="62" y2="47" stroke="#334155" stroke-width="3"/>
+            <line x1="62" y1="57" x2="62" y2="85" stroke="#334155" stroke-width="3"/>
+            <text x="26" y="98" font-size="10" fill="#1e3a8a" font-weight="700">加速 V₁</text>
+            <!-- Deflect plates -->
+            <line x1="110" y1="22" x2="215" y2="22" stroke="#0f172a" stroke-width="3.5"/>
+            <line x1="110" y1="82" x2="215" y2="82" stroke="#dc2626" stroke-width="3.5"/>
+            <text x="108" y="16" font-size="10" fill="#334155">− (上板)</text>
+            <text x="108" y="96" font-size="10" fill="#dc2626" font-weight="700">+ (下板) V₂, 间距 D</text>
+            <!-- Path -->
+            <line x1="18" y1="52" x2="226" y2="52" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="25" y1="52" x2="110" y2="52" stroke="#0d9488" stroke-width="2"/>
+            <path d="M110,52 Q165,52 215,23" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <circle cx="25" cy="52" r="5" fill="#dc2626"/>
+            <text x="22" y="55" font-size="8" fill="#fff" font-weight="700">+</text>
+          </svg>
+        </div>
+        <div class="formula-box">y = <span class="frac"><span class="top">V<sub>2</sub> L²</span><span class="bot">4 D V<sub>1</sub></span></span> &nbsp;⇒&nbsp; 擦边出射(y=D/2): L = D√<span class="frac"><span class="top">2V<sub>1</sub></span><span class="bot">V<sub>2</sub></span></span></div>
+        <p style="font-size:13px; color:var(--text-muted);">
+          <strong>先能量守恒</strong> <span class="math">qV<sub>1</sub>=½mv²</span>，<strong>再水平匀速+竖直匀加速</strong>。此二级结论与 <em>q, m</em> 无关，用于验算神准！
+        </p>
+      </div>
+
+      <!-- Model 12 -->
+      <div class="model-card" style="border:1.5px solid #fca5a5;">
+        <div class="model-top">
+          <h3>模型 12 🔥：含线阻梯形并联网络</h3>
+          <span class="badge b-boss">压轴 Q15 (10分)</span>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 240 112" width="230" height="106">
+            <!-- Battery -->
+            <line x1="16" y1="44" x2="16" y2="68" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="22" y1="50" x2="22" y2="62" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="6" y="38" font-size="9.5" fill="#0f172a" font-weight="700">1.5V</text>
+            <!-- Top trunk wire 0.2 -->
+            <line x1="16" y1="22" x2="50" y2="22" stroke="#334155" stroke-width="1.5"/>
+            <rect x="50" y="16" width="32" height="12" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="54" y="25" font-size="8.5" fill="#b91c1c" font-weight="700">0.2Ω</text>
+            <line x1="82" y1="22" x2="145" y2="22" stroke="#334155" stroke-width="1.5"/>
+            <!-- Bottom trunk wire 0.2 -->
+            <line x1="22" y1="90" x2="50" y2="90" stroke="#334155" stroke-width="1.5"/>
+            <rect x="50" y="84" width="32" height="12" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="54" y="93" font-size="8.5" fill="#b91c1c" font-weight="700">0.2Ω</text>
+            <line x1="82" y1="90" x2="145" y2="90" stroke="#334155" stroke-width="1.5"/>
+            <line x1="16" y1="22" x2="16" y2="44" stroke="#334155" stroke-width="1.5"/>
+            <line x1="22" y1="62" x2="22" y2="90" stroke="#334155" stroke-width="1.5"/>
+            <!-- Bulb 2 branch -->
+            <line x1="112" y1="22" x2="112" y2="42" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="112" cy="56" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+            <text x="103" y="59" font-size="9" fill="#854d0e" font-weight="700">B2</text>
+            <text x="128" y="60" font-size="8.5" fill="#64748b">10Ω</text>
+            <line x1="112" y1="69" x2="112" y2="90" stroke="#334155" stroke-width="1.5"/>
+            <!-- Far wires 0.2 + 0.2 -->
+            <rect x="145" y="16" width="32" height="12" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="149" y="25" font-size="8.5" fill="#b91c1c" font-weight="700">0.2Ω</text>
+            <line x1="177" y1="22" x2="205" y2="22" stroke="#334155" stroke-width="1.5"/>
+            <rect x="145" y="84" width="32" height="12" fill="#fee2e2" stroke="#dc2626"/>
+            <text x="149" y="93" font-size="8.5" fill="#b91c1c" font-weight="700">0.2Ω</text>
+            <line x1="177" y1="90" x2="205" y2="90" stroke="#334155" stroke-width="1.5"/>
+            <!-- Lower Bulb -->
+            <line x1="205" y1="22" x2="205" y2="42" stroke="#334155" stroke-width="1.5"/>
+            <circle cx="205" cy="56" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+            <text x="196" y="59" font-size="9" fill="#854d0e" font-weight="700">B1</text>
+            <line x1="205" y1="69" x2="205" y2="90" stroke="#334155" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted);">
+          <strong>破题第一步：必画等效电路！</strong> 4 根导线 = 干路 2 根(0.4Ω) + 远端支路 2 根(0.4Ω)。由远及近逐层合并电阻！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: QUESTION BY QUESTION DISSECTION -->
+  <section id="questions">
+    <div class="sec-head">
+      <h2>🔍 三、Q1–Q15 逐题深度拆解（标准步骤 · 精准数值 · 陷阱 · 英文关键词）</h2>
+      <p>遵循 HKDSE 规范（默认 <span class="math">g = 9.81 m s⁻²</span>，保留 3 位有效数字）</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-btns">
+        <button class="f-btn active" data-filter="all">全部 15 题 (84分)</button>
+        <button class="f-btn" data-filter="heat">🔥 Book 1 热学 (6分)</button>
+        <button class="f-btn" data-filter="mech">⚙️ Book 2 力学 (18分)</button>
+        <button class="f-btn" data-filter="wave">🌊 Book 3 波动光学 (24分)</button>
+        <button class="f-btn" data-filter="elec">⚡ Book 4 电学 (36分)</button>
+        <button class="f-btn" data-filter="boss">🚨 压轴 &amp; 高危题</button>
+      </div>
+      <div>
+        <button class="toggle-all-btn" id="toggleAllBtn">全部展开 / 收起</button>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <article class="q-card open" id="q1" data-cat="heat">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q1</span>
+          <span class="q-title">测量水的汽化比潜热（实验计算 + 误差分析）</span>
+          <span class="badge b-heat">Book 1 热学</span>
+          <span class="q-marks">6 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>电热器测量比潜热误差模型</span>
+          <span>📊 <strong>已知：</strong>P = 500 W，t = 2 min = 120 s，m₁ = 652.1 g，m₂ = 627.3 g</span>
+          <span>⭐ <strong>难度：</strong>中易（b/c问逻辑极易答反）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 求水的汽化比潜热 l<sub>v</sub>（2分）</div>
+          <p>沸腾气化的水质量：<span class="math">Δm = 652.1 − 627.3 = 24.8 g = 0.0248 kg</span></p>
+          <p>加热器提供的总电能：<span class="math">E = P · t = 500 × (2 × 60) = 60 000 J</span></p>
+          <p><span class="ans-tag">答案</span> <span class="math">l<sub>v</sub> = E / Δm = 60 000 / 0.0248 = <strong>2.42 × 10⁶ J kg⁻¹</strong></span></p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 标准值为 2.26 × 10⁶ J kg⁻¹，给出两个实测值不同的原因（2分）</div>
+          <p>先判断方向：实测值 <strong>2.42 × 10⁶ &gt; 2.26 × 10⁶</strong>（<strong>偏大</strong>）！根据 <span class="math">l<sub>v</sub> = Pt / Δm</span>，原因必须导致“热能损耗”或“Δm偏小”：</p>
+          <ol class="q-steps">
+            <li><strong>能量散失到周围环境：</strong>Part of the electrical energy supplied by the heater is lost to the surroundings (so not all energy is used to vaporize water).</li>
+            <li><strong>水蒸气冷凝滴回烧杯：</strong>Some steam condenses on the heater / inner wall of the beaker and drips back into the beaker, making the measured mass loss (Δm) smaller.</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(c) John 建议给烧杯加盖以提高准确度，你同意吗？简述理由（2分）</div>
+          <p><span class="ans-tag">答案</span> <strong>No (Disagree).</strong></p>
+          <p>理由：加盖会阻止水蒸气逸出，水蒸气会在盖子内侧<strong>冷凝并滴回烧杯</strong>，使电子秤测得的质量减少量 <em>Δm</em> 变得更小，导致算出的 <em>l<sub>v</sub></em> 更大、<strong>误差更严重</strong>。</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 高危失分陷阱</div>
+          1. 学生习惯性背“water splashes out（水花溅出）”——<strong>大错特错！</strong>水花溅出会使 <em>Δm</em> 变大，导致 <em>l<sub>v</sub></em> <strong>偏小</strong>，与本题偏大矛盾！<br>
+          2. 混淆比热容实验与潜热实验：测比热容 <em>c</em> 需要加盖防蒸发散热；测 <em>l<sub>v</sub></em> 必须让水蒸气自由跑掉，绝对不能加盖！
+        </div>
+        <div class="callout c-eng">
+          <div class="callout-title">🇬🇧 HKDSE 英文得分关键词</div>
+          <span class="kw">energy lost to the surroundings</span> <span class="kw">steam condenses on the lid / heater and drips back</span> <span class="kw">measured mass loss Δm is smaller</span> <span class="kw">calculated l_v is larger / less accurate</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2 -->
+    <article class="q-card" id="q2" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q2</span>
+          <span class="q-title">风扇吹动悬挂乒乓球（受力图 FBD + 绳子拉力）</span>
+          <span class="badge b-mech">Book 2 力学</span>
+          <span class="q-marks">4 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>三力共点静平衡</span>
+          <span>📊 <strong>已知：</strong>m = 5 g = 0.005 kg，绳与竖直方向夹角 θ = 28°，风扇在右侧向左吹风</span>
+          <span>⭐ <strong>难度：</strong>基础送分</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">Part 1：画出乒乓球的受力图 Free-Body Diagram（2分）</div>
+          <ol class="q-steps">
+            <li>重力 <strong>Weight (W / mg)</strong>：竖直向下。</li>
+            <li>绳子拉力 <strong>Tension (T)</strong>：沿绳斜向右上（与竖直方向成 28°）。</li>
+            <li>风力 <strong>Force by air / wind force (F)</strong>：水平向左。</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">Part 2：计算绳子拉力 T（2分）</div>
+          <p>竖直方向受力平衡：<span class="math">T cos 28° = mg</span></p>
+          <p><span class="ans-tag">答案</span> <span class="math">T = (0.005 × 9.81) / cos 28° = <strong>0.0556 N</strong></span>（若用 g=10 则为 0.0566 N）</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 高危失分陷阱</div>
+          1. <strong>HKDSE 画 FBD 铁律</strong>：绝不能在 FBD 上把 <em>T</em> 分解成虚线分力 <em>T cos28°</em> 和 <em>T sin28°</em> 混在一起（容易被扣“多画力”的分）；每个力必须标清英文名称且箭头从物体出发。<br>
+          2. <strong>单位换算陷阱</strong>：5 g 必须先换成 0.005 kg，漏换算直接差 1000 倍！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q3 -->
+    <article class="q-card" id="q3" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q3</span>
+          <span class="q-title">喷泉竖直水柱速度 &amp; 水平水柱冲击墙壁的力</span>
+          <span class="badge b-mech">Book 2 力学</span>
+          <span class="q-marks">5 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>竖直上抛 + 连续流体动量变化率</span>
+          <span>📊 <strong>已知：</strong>质量流率 Δm/Δt = 0.4 kg s⁻¹，水柱最大高度 h = 0.9 m</span>
+          <span>⭐ <strong>难度：</strong>中易</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 估算水喷出时的速度 u（2分）</div>
+          <p>由 <span class="math">v² = u² + 2as</span>（或机械能守恒 <span class="math">½mu² = mgh</span>），最高点 <span class="math">v = 0</span>：</p>
+          <p><span class="ans-tag">答案</span> <span class="math">u = √(2gh) = √(2 × 9.81 × 0.9) = <strong>4.20 m s⁻¹</strong></span>（g=10 时为 4.24 m s⁻¹）</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 水平射向墙壁，忽略水花反弹，估算水对墙的作用力（3分）</div>
+          <p>不计反弹，水撞墙后水平末速度 <span class="math">v = 0</span>。由牛顿第二定律，墙对水的作用力大小：</p>
+          <p><span class="math">F = |Δp / Δt| = (Δm / Δt) · |v − u| = 0.4 × (4.202 − 0) = 1.68 N</span></p>
+          <p>由牛顿第三定律（Action and reaction），水对墙的作用力大小为 <span class="ans-tag">答案</span> <strong>1.68 N</strong>（方向沿水流方向推向墙壁）。</p>
+        </div>
+        <div class="callout c-var">
+          <div class="callout-title">🔄 考场变式提醒</div>
+          若题目改成“水撞墙后以原速率反弹（rebounds with the same speed）”，则 <span class="math">Δv = (-u) - u = -2u</span>，作用力翻倍为 <strong>3.36 N</strong>！审题时必须圈出关键词 <em>neglecting splash back</em> 或 <em>rebounds</em>。
+        </div>
+      </div>
+    </article>
+
+    <!-- Q4 -->
+    <article class="q-card" id="q4" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q4</span>
+          <span class="q-title">陶艺转盘匀速圆周运动（频率与向心加速度）</span>
+          <span class="badge b-mech">Book 2 力学</span>
+          <span class="q-marks">4 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>匀速圆周运动基本公式</span>
+          <span>📊 <strong>已知：</strong>1 分钟匀速转 180 圈，距转轴 r = 10 cm = 0.10 m</span>
+          <span>⭐ <strong>难度：</strong>基础送分</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 转动频率 f（2分）</div>
+          <p><span class="ans-tag">答案</span> <span class="math">f = 180 / 60 = <strong>3 Hz</strong></span></p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 距轴 10 cm 处的向心加速度 a<sub>c</sub>（2分）</div>
+          <p>角速度 <span class="math">ω = 2πf = 2π(3) = 6π rad s⁻¹</span></p>
+          <p><span class="ans-tag">答案</span> <span class="math">a<sub>c</sub> = ω²r = (6π)² × 0.10 = <strong>35.5 m s⁻²</strong></span></p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 常见粗心扣分</div>
+          1. 忘记把 10 cm 换成 0.10 m；2. 直接把 <em>f = 3</em> 当成 <em>ω</em> 代入 <span class="math">ω²r</span>（漏乘 <span class="math">2π</span>）。
+        </div>
+      </div>
+    </article>
+
+    <!-- Q5 -->
+    <article class="q-card" id="q5" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q5</span>
+          <span class="q-title">日-月-地直角三角形万有引力与合力矢量计算</span>
+          <span class="badge b-mech">Book 2 力学</span>
+          <span class="q-marks">5 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>万有引力定律 + 正交矢量合成</span>
+          <span>📊 <strong>已知：</strong>M<sub>S</sub>=1.99×10³⁰ kg, M<sub>E</sub>=5.97×10²⁴ kg, M<sub>M</sub>=7.35×10²² kg, r<sub>SM</sub>=1.5×10¹¹ m, r<sub>EM</sub>=3.84×10⁸ m</span>
+          <span>⭐ <strong>难度：</strong>基础（计算器大数运算易按错）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 太阳对月球的万有引力 F<sub>S</sub>（2分）</div>
+          <p><span class="ans-tag">答案</span> <span class="math">F<sub>S</sub> = G M<sub>S</sub> M<sub>M</sub> / r<sub>SM</sub>² = (6.67×10⁻¹¹ × 1.99×10³⁰ × 7.35×10²²) / (1.5×10¹¹)² = <strong>4.34 × 10²⁰ N</strong></span>（方向向左/指向太阳）</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 地球对月球的万有引力 F<sub>E</sub>（1分）</div>
+          <p><span class="ans-tag">答案</span> <span class="math">F<sub>E</sub> = G M<sub>E</sub> M<sub>M</sub> / r<sub>EM</sub>² = (6.67×10⁻¹¹ × 5.97×10²⁴ × 7.35×10²²) / (3.84×10⁸)² = <strong>1.98 × 10²⁰ N</strong></span>（方向向下/指向地球）</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(c) 月球所受合力（大小与方向）（2分）</div>
+          <p>由于两力互相垂直：</p>
+          <p>大小：<span class="math">F<sub>res</sub> = √(F<sub>S</sub>² + F<sub>E</sub>²) = √((4.336)² + (1.985)²) × 10²⁰ = <strong>4.77 × 10²⁰ N</strong></span></p>
+          <p>方向：<span class="math">tan θ = F<sub>E</sub> / F<sub>S</sub> = 1.985 / 4.336 ⇒ θ = <strong>24.6°</strong></span></p>
+          <p><span class="ans-tag">完整表述</span> Magnitude = <strong>4.77 × 10²⁰ N</strong>, directed at <strong>24.6° below the Moon-to-Sun line</strong> (towards the Earth side).</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 高危失分陷阱</div>
+          1. 题干明确写着 <em>(magnitude and direction)</em>，只算大小不写角度直接白丢 1 分！且必须说明 24.6° 是相对于哪条线的夹角。<br>
+          2. 计算器按 <span class="math">r²</span> 时漏加括号或漏平方是考场头号惨案，建议直接用科学计数法键 `×10ˣ`（`EXP`）！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q6 -->
+    <article class="q-card" id="q6" data-cat="wave">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q6</span>
+          <span class="q-title">水波槽三区折射作图 + 海浪总是平行岸边抵达的解释</span>
+          <span class="badge b-wave">Book 3 波动</span>
+          <span class="q-marks">5 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>水波折射模型（深→浅）</span>
+          <span>📊 <strong>已知：</strong>水深 A &gt; B &gt; C</span>
+          <span>⭐ <strong>难度：</strong>中易（作图细节 + 3分英文论述）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 在图中画出 B、C 两区波前并命名现象（2分）</div>
+          <p>现象名称：<span class="ans-tag">答案</span> <strong>Refraction (折射)</strong></p>
+          <p><strong>作图三大硬性踩分标准（缺一不可）：</strong></p>
+          <ol class="q-steps">
+            <li><strong>波长递减：</strong>B 区波前间距比 A 区更密，C 区比 B 区更密（<span class="math">λ<sub>A</sub> &gt; λ<sub>B</sub> &gt; λ<sub>C</sub></span>）。</li>
+            <li><strong>传播方向向法线偏折：</strong>波线（箭头）过 A→B 界面向水平法线偏折一次，过 B→C 界面再向水平法线偏折一次（波前越来越接近竖直平行于界面）。</li>
+            <li><strong>界面连续且垂直：</strong>波前在交界线上必须首尾相连不断开，且始终垂直于波线。</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 为什么海浪总是几乎平行于海滩到达？简述理由（3分）</div>
+          <ol class="q-steps">
+            <li>As water waves approach the beach, the water becomes <strong>progressively shallower</strong>, so the <strong>wave speed decreases</strong> (and wavelength decreases).</li>
+            <li>The waves <strong>refract (bend) continuously towards the normal</strong> (alternatively: the part of a wavefront closer to the shore enters shallower water first and slows down, while the offshore part travels faster).</li>
+            <li>Hence, the wavefronts turn until they are <strong>nearly parallel to the shoreline / beach</strong>.</li>
+          </ol>
+        </div>
+        <div class="callout c-eng">
+          <div class="callout-title">🇬🇧 HKDSE 英文得分关键词</div>
+          <span class="kw">shallower water</span> <span class="kw">wave speed decreases</span> <span class="kw">refract towards the normal</span> <span class="kw">wavefronts turn nearly parallel to the beach</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q7 -->
+    <article class="q-card" id="q7" data-cat="wave boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q7</span>
+          <span class="q-title">弦上驻波周期计算 &amp; 增频使波腹 P 变为波节</span>
+          <span class="badge b-wave">Book 3 波动</span>
+          <span class="badge b-boss">高危易错</span>
+          <span class="q-marks">4 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>两端固定弦驻波与谐波位置分析</span>
+          <span>📊 <strong>已知：</strong>波速 v = 0.4 m s⁻¹，弦长 L = 50 cm = 0.50 m，图中有 2 个波环（n=2），P 为左侧波腹</span>
+          <span>⭐ <strong>难度：</strong>中等偏难（b问杀伤力极大）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 求驻波的周期 T（2分）</div>
+          <p>读图：全弦长刚好包含 2 个半波长（1 个完整波长），故 <span class="math">λ = L = 0.50 m</span>。</p>
+          <p>频率：<span class="math">f = v / λ = 0.4 / 0.50 = 0.8 Hz</span></p>
+          <p><span class="ans-tag">答案</span> 周期 <span class="math">T = 1 / f = 1 / 0.8 = <strong>1.25 s</strong></span></p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 逐渐增大振动器频率至 f₁ 使 P 点成为驻波的波节，求 f₁（2分）</div>
+          <p><strong>核心定位：</strong>P 点是原态第 1 个波环的波腹，其距左端波节（振动器）的距离为 <span class="math">x<sub>P</sub> = L / 4 = 12.5 cm = 0.125 m</span>。</p>
+          <p>要使 P 点成为波节，振动器到 P 之间必须恰好容纳整数个半波长：<span class="math">k · (λ₁ / 2) = 0.125 m</span>。因为是“<strong>逐渐增大</strong>频率”，取首次满足条件的最大波长（即 <span class="math">k = 1</span>）：</p>
+          <p><span class="math">λ₁ / 2 = 0.125 m ⇒ λ₁ = 0.25 m</span>（对应第 4 谐波 <strong>n = 4</strong>，整根弦共 4 个波环）</p>
+          <p><span class="ans-tag">答案</span> <span class="math">f₁ = v / λ₁ = 0.4 / 0.25 = <strong>1.6 Hz</strong></span></p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 全卷最隐蔽的中档陷阱！</div>
+          超过一半学生会不假思索认为“原态是 n=2，逐渐增频就跳到下一个谐波 n=3（1.2 Hz）”。但 <strong>n=3 时波节位于 L/3 和 2L/3</strong>，根本不经过 P 点(L/4)！必须跳过 n=3 直接到 <strong>n=4 (1.6 Hz)</strong>。
+        </div>
+      </div>
+    </article>
+
+    <!-- Q8 -->
+    <article class="q-card" id="q8" data-cat="wave">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q8</span>
+          <span class="q-title">白光杨氏双缝干涉（红紫波长 &amp; 一级光谱宽度）</span>
+          <span class="badge b-wave">Book 3 光学</span>
+          <span class="q-marks">6 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>白光双缝干涉条纹色散</span>
+          <span>📊 <strong>已知：</strong>c = 3×10⁸ m s⁻¹，f<sub>红</sub>=4.3×10¹⁴ Hz，f<sub>紫</sub>=7.5×10¹⁴ Hz，a=1×10⁻⁴ m，D=2 m</span>
+          <span>⭐ <strong>难度：</strong>基础中档</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 求红光与紫光的波长（3分）</div>
+          <p><span class="ans-tag">红光</span> <span class="math">λ<sub>红</sub> = c / f<sub>红</sub> = (3×10⁸) / (4.3×10¹⁴) = <strong>6.98 × 10⁻⁷ m</strong></span> (698 nm)</p>
+          <p><span class="ans-tag">紫光</span> <span class="math">λ<sub>紫</sub> = c / f<sub>紫</sub> = (3×10⁸) / (7.5×10¹⁴) = <strong>4.00 × 10⁻⁷ m</strong></span> (400 nm)</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 求一级光谱的宽度（3分）</div>
+          <p>一级亮纹距中央白色亮纹的距离为 <span class="math">y = Δy = λD / a</span>：</p>
+          <p>• 一级红光位置：<span class="math">y<sub>红</sub> = (6.977×10⁻⁷ × 2) / (1×10⁻⁴) = 0.01395 m</span> (13.95 mm)</p>
+          <p>• 一级紫光位置：<span class="math">y<sub>紫</sub> = (4.00×10⁻⁷ × 2) / (1×10⁻⁴) = 0.00800 m</span> (8.00 mm)</p>
+          <p><span class="ans-tag">答案</span> 一级光谱宽度 <span class="math">w = y<sub>红</sub> − y<sub>紫</sub> = <strong>5.95 × 10⁻³ m</strong></span>（或 <strong>5.95 mm</strong>）</p>
+        </div>
+        <div class="callout c-ok">
+          <div class="callout-title">💡 提分小技巧</div>
+          中间步骤多保留一位有效数字（用 <span class="math">6.977×10⁻⁷</span> 而不是过早截断为 <span class="math">7.0×10⁻⁷</span>），最终统一保留 3 位有效数字，可避免舍入偏差。
+        </div>
+      </div>
+    </article>
+
+    <!-- Q9 -->
+    <article class="q-card" id="q9" data-cat="wave boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q9</span>
+          <span class="q-title">矩形玻璃砖侧面全反射判定 &amp; 最大折射率推导</span>
+          <span class="badge b-wave">Book 3 光学</span>
+          <span class="badge b-boss">b问高难</span>
+          <span class="q-marks">5 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>直角双界面折射与全反射极限</span>
+          <span>📊 <strong>已知：</strong>顶面入射角 i = 60°，玻璃折射率 n = 1.52</span>
+          <span>⭐ <strong>难度：</strong>a问基础，b问拔高</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 光线能否从 A 点射出玻璃砖？用计算证明（4分）</div>
+          <ol class="q-steps">
+            <li><strong>顶面折射（Snell's Law）：</strong><span class="math">sin 60° = 1.52 sin r ⇒ r = sin⁻¹(0.8660 / 1.52) = <strong>34.7°</strong></span></li>
+            <li><strong>几何关系求侧面入射角 θ：</strong><span class="math">θ = 90° − r = 90° − 34.73° = <strong>55.3°</strong></span></li>
+            <li><strong>求玻璃-空气临界角 C：</strong><span class="math">C = sin⁻¹(1 / 1.52) = <strong>41.1°</strong></span></li>
+            <li><strong>结论：</strong><span class="ans-tag">答案</span> <strong>No.</strong> Because light travels from glass (optically denser) to air (optically less dense) and <span class="math">θ (55.3°) &gt; C (41.1°)</span>, <strong>total internal reflection (TIR)</strong> occurs at A, so the ray will NOT emerge.</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 求使光线能从 A 点射出的最大折射率 n<sub>max</sub>（1分）</div>
+          <p>光线在 A 点刚好能射出的临界条件为 <span class="math">θ = C</span>，即 <span class="math">sin θ = 1 / n</span>。</p>
+          <p>因 <span class="math">θ = 90° − r</span>，故 <span class="math">sin θ = cos r = √(1 − sin²r)</span>；又由顶面折射 <span class="math">sin r = sin 60° / n</span>，代入得：</p>
+          <div class="formula-box">√(1 − sin²60° / n²) = 1 / n &nbsp;⇒&nbsp; n² − sin²60° = 1 &nbsp;⇒&nbsp; n<sub>max</sub> = √(1 + 0.75) = √1.75 = <strong>1.32</strong></div>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 易错提醒</div>
+          (a) 问用计算证明全反射时，<strong>必须同时给出 θ 和 C 的数值并写出比较式 θ &gt; C</strong>，否则无法拿满 4 分；(b) 问切勿直接拿刚才的 θ=55.3° 去算 1/sin(55.3°)=1.22——因为改变 n 时，顶面折射角 r 也会跟着变！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q10 -->
+    <article class="q-card" id="q10" data-cat="wave">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q10</span>
+          <span class="q-title">薄透镜类型判断与焦距计算</span>
+          <span class="badge b-wave">Book 3 光学</span>
+          <span class="q-marks">4 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>凹透镜成像规律 + 透镜公式</span>
+          <span>📊 <strong>已知：</strong>物距 u = 70 cm，虚像在同侧（虚线箭头，正立缩小），距透镜 40 cm</span>
+          <span>⭐ <strong>难度：</strong>基础（正负号一念之差）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 判断透镜种类并简述理由（2分）</div>
+          <p><span class="ans-tag">答案</span> <strong>Concave lens (diverging lens / 凹透镜).</strong></p>
+          <p>理由：The image formed is <strong>erect, diminished and virtual</strong> (on the same side as the object). Only a concave lens can form a diminished erect virtual image (a convex lens always forms a magnified virtual image).</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 求透镜的焦距 f（2分）</div>
+          <p>采用 HKDSE “实正虚负”符号法则：<span class="math">u = +70 cm</span>，虚像 <span class="math">v = <strong>−40 cm</strong></span>。</p>
+          <p><span class="math">1/f = 1/u + 1/v = 1/70 + 1/(−40) = (4 − 7) / 280 = −3 / 280</span></p>
+          <p><span class="ans-tag">答案</span> <span class="math">f = −93.3 cm</span> ⇒ 焦距大小为 <strong>93.3 cm</strong>（负号表明为凹透镜）。</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 致命符号陷阱</div>
+          若误代入 <span class="math">v = +40 cm</span>，会算出 <span class="math">f = +25.5 cm</span>（凸透镜结果），不仅算错，还与 (a) 问自相矛盾！算完务必检查 <em>f</em> 的正负号是否与透镜类型一致。
+        </div>
+      </div>
+    </article>
+
+    <!-- Q11 -->
+    <article class="q-card" id="q11" data-cat="elec">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q11</span>
+          <span class="q-title">摩擦带电气球吸引中性铝罐（静电感应标准论述）</span>
+          <span class="badge b-elec">Book 4 电学</span>
+          <span class="q-marks">5 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>导体静电感应吸引中性物体</span>
+          <span>📊 <strong>考查形式：</strong>全英文物理原理解释（无计算）</span>
+          <span>⭐ <strong>难度：</strong>基础（考表达精准度）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 简述为什么铝罐会被气球吸引（3分）</div>
+          <ol class="q-steps">
+            <li>When the charged balloon is brought close to the aluminium can (a conductor), <strong>unlike (opposite) charges are induced on the near side</strong> of the can and <strong>like charges are induced on the far side</strong> (due to redistribution of free electrons).</li>
+            <li>The <strong>unlike charges on the near side are closer</strong> to the balloon than the like charges on the far side.</li>
+            <li>Therefore, the <strong>attractive force</strong> between unlike charges is <strong>greater than the repulsive force</strong> between like charges, resulting in a <strong>net attractive force</strong> on the can.</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 摩擦次数减少时，铝罐所受吸引力减小，为什么？（2分）</div>
+          <ol class="q-steps">
+            <li>Rubbing fewer times transfers fewer electrons, so the balloon carries <strong>less net charge</strong> (and induces less charge on the can / sets up a weaker electric field).</li>
+            <li>By Coulomb's law (<span class="math">F ∝ Q₁Q₂ / r²</span>), the electrostatic attractive force between the balloon and the can decreases.</li>
+          </ol>
+        </div>
+        <div class="callout c-eng">
+          <div class="callout-title">🇬🇧 必背 3 分模板词</div>
+          <span class="kw">opposite / unlike charges induced on the near side</span> <span class="kw">like charges on the far side</span> <span class="kw">closer to the balloon</span> <span class="kw">attractive force &gt; repulsive force</span> <span class="kw">net attractive force</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q12 -->
+    <article class="q-card" id="q12" data-cat="elec boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q12</span>
+          <span class="q-title">实验设计大题：探究长度与粗细对康铜丝电阻的影响</span>
+          <span class="badge b-elec">Book 4 电学</span>
+          <span class="badge b-boss">6分实验论述</span>
+          <span class="q-marks">6 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>控制变量法探究电阻定律 R = ρL/A</span>
+          <span>📊 <strong>给出器材：</strong>battery box, Constantan wires of different thickness, voltmeter, ammeter</span>
+          <span>⭐ <strong>难度：</strong>中上（分项完整度决定能否拿 5–6 分）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">满分 6 分结构化答题清单（按 HKDSE 阅卷 4 大采分块）</div>
+          <ol class="q-steps">
+            <li><strong>① 电路图 Diagram（1–2分）：</strong>画出电池组 + <strong>串联</strong>电流表 (A) + 待测康铜丝（可用鳄鱼夹/滑片接不同长度）+ <strong>并联</strong>在待测丝两端的电压表 (V)。（建议加画开关或写明测量长度的刻度尺 metre rule 和测直径的螺旋测微器 micrometer screw gauge）。</li>
+            <li><strong>② 测量量 Quantities measured（1–2分）：</strong>
+              • 用电压表测两端电压 <em>V</em>，电流表测电流 <em>I</em>，计算电阻 <span class="math">R = V / I</span>；<br>
+              • 用刻度尺测接入电路的金属丝长度 <em>L</em>；<br>
+              • 用螺旋测微器测金属丝直径 <em>d</em>，计算横截面积 <span class="math">A = πd² / 4</span>。
+            </li>
+            <li><strong>③ 实验步骤与控制变量 Procedure &amp; Fair Test（1–2分）：</strong>
+              • <em>Effect of length：</em>选用同一粗细（<strong>keep thickness / A constant</strong>）的康铜丝，改变长度 <em>L</em>（如 20, 40, 60, 80 cm），分别测 <em>V, I</em> 算出 <em>R</em>。<br>
+              • <em>Effect of thickness：</em>保持长度 <em>L</em> 相同（<strong>keep length L constant</strong>），更换不同粗细的康铜丝，测 <em>d</em> 及对应 <em>V, I</em> 算出 <em>R</em>。<br>
+              • <em>加分安全细节：</em>每次读数后断开电源 / 保持较小电流，避免导线发热改变温度（<strong>keep temperature constant</strong>）。
+            </li>
+            <li><strong>④ 预期结果 Expected results（1分）：</strong>
+              • <em>R</em> 随 <em>L</em> 增大而线性增大（作 <em>R–L</em> 图为过原点直线，<strong>R ∝ L</strong>）；<br>
+              • <em>R</em> 随 <em>A</em> 增大而减小（作 <em>R–1/A</em> 图为过原点直线，<strong>R ∝ 1/A</strong>）。
+            </li>
+          </ol>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 实验题两大典型失分点</div>
+          1. 只写“measure resistance”却没写“用 <em>V</em> 和 <em>I</em> 通过 <em>R = V/I</em> 计算得出”——直接扣分！<br>
+          2. 电路图中把电压表串进干路、或把电流表并联在导线两端——整张图 0 分！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q13 -->
+    <article class="q-card" id="q13" data-cat="elec">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q13</span>
+          <span class="q-title">含非理想电压表（内阻 50 kΩ）的串联分压电路</span>
+          <span class="badge b-elec">Book 4 电学</span>
+          <span class="q-marks">4 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>实际电压表负载效应（Loading Effect）</span>
+          <span>📊 <strong>已知：</strong>电源 3 V（无内阻），R<sub>V</sub> = 50 kΩ 并联在 5 kΩ 两端，再与两个 1 kΩ 及理想电流表串联</span>
+          <span>⭐ <strong>难度：</strong>中等</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 求电流表读数 I（2分）</div>
+          <p>5 kΩ 电阻与 50 kΩ 电压表并联等效电阻：</p>
+          <p><span class="math">R<sub>p</sub> = (5 × 50) / (5 + 50) = 250 / 55 = 4.545 kΩ</span></p>
+          <p>回路总电阻：<span class="math">R<sub>tot</sub> = 1 + 4.545 + 1 = 6.545 kΩ = 6545 Ω</span></p>
+          <p><span class="ans-tag">答案</span> <span class="math">I = V / R<sub>tot</sub> = 3 / 6545 = <strong>4.58 × 10⁻⁴ A</strong></span>（或 <strong>0.458 mA</strong>）</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b) 求电压表读数 V（2分）</div>
+          <p><span class="ans-tag">答案</span> <span class="math">V = I · R<sub>p</sub> = (4.583 × 10⁻⁴) × 4545 = <strong>2.08 V</strong></span>（精确分数为 25/12 V）</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 高危陷阱与单位注意</div>
+          1. 千万别忘记 kΩ 是 <strong>10³ Ω</strong>，导致电流错算成 0.458 A（大了 1000 倍）！<br>
+          2. 对比理想电压表读数（3 × 5/7 = 2.14 V）：非理想电压表使读数<strong>偏低</strong>（2.08 V），总电流<strong>偏大</strong>（0.458 mA &gt; 0.429 mA）——这是 Section A 选择题超级高频考点！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q14 -->
+    <article class="q-card boss" id="q14" data-cat="elec boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q14 🔥</span>
+          <span class="q-title">压轴题 1：飞行时间质谱仪（TOF）+ 匀强平行板电场类平抛偏转</span>
+          <span class="badge b-boss">压轴 11 分</span>
+          <span class="badge b-elec">Book 4 电场</span>
+          <span class="q-marks">11 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>带电粒子“先加速 → 后匀速飞行 → 再匀强电场类平抛”</span>
+          <span>📊 <strong>已知：</strong>q=1.60×10⁻¹⁹ C，加速电压 V₁=15 kV，t=30 μs，d=1.5 m；偏转电压 V₂=50 kV，板间距 D=3 m</span>
+          <span>⭐ <strong>难度：</strong>⭐⭐⭐⭐ 压轴核心</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 证明粒子通过飞行管的时间 t = d √(m / 2qV)（3分）</div>
+          <ol class="q-steps">
+            <li>在加速板间由静止加速，电势能转化为动能：<span class="math">½ m v² = q V ⇒ v = √(2qV / m)</span></li>
+            <li>进入无电场飞行管后做匀速直线运动：<span class="math">t = d / v</span></li>
+            <li>联立消去 <em>v</em>：<span class="math">t = d / √(2qV / m) = <strong>d √(m / 2qV)</strong></span>（证毕）</li>
+          </ol>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b)(i) 求粒子射出加速板的速度 v（1分） &nbsp;|&nbsp; (b)(ii) 求粒子质量 m（2分）</div>
+          <p><strong>(i)</strong> 结合 (ii) 中给出的飞行管数据（<span class="math">d = 1.5 m, t = 30 μs = 30×10⁻⁶ s</span>），粒子在管中匀速运动的速度即离开加速板的速率：</p>
+          <p><span class="ans-tag">(i) 答案</span> <span class="math">v = d / t = 1.5 / (30 × 10⁻⁶) = <strong>5.00 × 10⁴ m s⁻¹</strong></span></p>
+          <p><strong>(ii)</strong> 由 <span class="math">½mv² = qV</span>（或直接代 (a) 问公式 <span class="math">m = 2qVt² / d²</span>）：</p>
+          <p><span class="ans-tag">(ii) 答案</span> <span class="math">m = (2 × 1.60×10⁻¹⁹ × 15×10³) / (5.00×10⁴)² = <strong>1.92 × 10⁻²⁴ kg</strong></span></p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">🚨 原卷命题顺序/印刷瑕疵预警（务必提前提醒学生！）</div>
+          1. <strong>P.12 的 (b)(i) 信息滞后：</strong>题目在 (b)(i) 问速度，却把 <em>t = 30 μs</em> 和 <em>d = 1.5 m</em> 写在了 (b)(ii) 里！学生在考场遇到类似情况千万别慌，<strong>通读整道大题后再下笔</strong>，即可发现速度由 <span class="math">v = d/t</span> 秒出（注：也有极小可能是老师改编原题时把 kinetic energy 误打成 speed，若只看 q 和 V 可算 KE = qV = 2.4×10⁻¹⁵ J，但结合 P.13 要用速度，99% 意为 <span class="math">v = d/t = 5.0×10⁴ m s⁻¹</span>）。<br>
+          2. <strong>P.13 题号印刷笔误：</strong>P.13 的 <code>(a)</code> 实质是 Q14 的 <strong>(c)</strong> 小问（总分 3+1+2+1+4 = 11 分）。
+        </div>
+        <div class="subq" style="margin-top:10px;">
+          <div class="subq-title">(c)(i) [原卷印作(a)(i)] 哪块极板带正电，上板还是下板？（1分）</div>
+          <p>正电荷沿中心线水平射入后<strong>向上弯曲偏转</strong>，说明所受电场力向上 → 电场方向由下指向上 → <span class="ans-tag">答案</span> <strong>Lower plate (下板带正电)</strong>。</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(c)(ii) [原卷印作(a)(ii)] 粒子刚好从上板边缘飞出，求极板长度 L（已知板间距 D = 3 m，V₂ = 50 kV）（4分）</div>
+          <ol class="q-steps">
+            <li><strong>求电场强度：</strong><span class="math">E = V₂ / D = (50 × 10³) / 3 = 1.667 × 10⁴ V m⁻¹</span></li>
+            <li><strong>求竖直加速度（重力可忽略）：</strong><span class="math">a<sub>y</sub> = qE / m = (1.60×10⁻¹⁹ × 1.667×10⁴) / (1.92×10⁻²⁴) = 1.389 × 10⁹ m s⁻²</span></li>
+            <li><strong>求偏转时间 t'（注意竖直位移是板距的一半！）：</strong><span class="math">s<sub>y</sub> = D / 2 = 1.5 m</span><br>
+              由 <span class="math">s<sub>y</sub> = ½ a<sub>y</sub> t'² ⇒ 1.5 = ½ (1.389×10⁹) t'² ⇒ t' = 4.648 × 10⁻⁵ s</span></li>
+            <li><strong>求极板长度（水平匀速）：</strong><span class="ans-tag">答案</span> <span class="math">L = v<sub>x</sub> · t' = (5.00×10⁴) × (4.648×10⁻⁵) = <strong>2.32 m</strong></span></li>
+          </ol>
+          <p style="font-size:13px; color:var(--success); margin-top:6px;">✅ <strong>王牌二级公式验算：</strong><span class="math">L = D √(2V₁ / V₂) = 3 × √(30 / 50) = 3√0.6 = <strong>2.324 m</strong></span>（完全吻合！）</p>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ (c)(ii) 头号杀手陷阱</div>
+          粒子从两板<strong>正中央</strong>射入，刚好从极板边缘射出时的竖直位移是 <strong>s<sub>y</sub> = D/2 = 1.5 m</strong>，绝对不是 3 m！误代 3 m 会算出 3.29 m 直接丢分！
+        </div>
+      </div>
+    </article>
+
+    <!-- Q15 -->
+    <article class="q-card boss" id="q15" data-cat="elec boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q15 🔥</span>
+          <span class="q-title">压轴题 2：并联灯泡亮度分析 + 四导线含阻电路计算</span>
+          <span class="badge b-boss">压轴 10 分</span>
+          <span class="badge b-elec">Book 4 电路</span>
+          <span class="q-marks">10 分</span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span>📌 <strong>模型：</strong>并联电路独立性 + 含线阻梯形混联电路</span>
+          <span>📊 <strong>已知：</strong>理想电池 1.5 V，两相同灯泡各 10 Ω，实物图共 4 根连接导线（电池→灯泡2 两根，灯泡2→下方灯泡 两根）</span>
+          <span>⭐ <strong>难度：</strong>⭐⭐⭐⭐（(b)(ii) 独占 6 分！）</span>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(a) 取下其中一个灯泡，另一个灯泡亮度如何变化？简述理由（2分）</div>
+          <p><span class="ans-tag">答案</span> <strong>Remains unchanged (亮度不变).</strong></p>
+          <p>理由：The two light bulbs are connected in <strong>parallel</strong> across the ideal 1.5 V cell. Removing one bulb does not change the potential difference (1.5 V) across the remaining bulb, so its current and power (<span class="math">P = V²/R</span>) remain unchanged.</p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b)(i) 若每个灯泡电阻 10 Ω 且电池与导线理想，求通过每个灯泡的电流（2分）</div>
+          <p><span class="ans-tag">答案</span> <span class="math">I = V / R = 1.5 / 10 = <strong>0.15 A</strong></span></p>
+        </div>
+        <div class="subq">
+          <div class="subq-title">(b)(ii) 若每根导线电阻为 0.2 Ω，求通过 light bulb 2 的电流（6分）</div>
+          <p><strong>关键突破口：</strong>先看清实物图中的 <strong>4 根导线</strong>并画出等效电路图（见上方模型 12 配图）！</p>
+          <ol class="q-steps">
+            <li><strong>远端支路（下方灯泡 + 2 根连接导线）总电阻：</strong><br>
+              <span class="math">R<sub>lower</sub> = 0.2 + 10 + 0.2 = <strong>10.4 Ω</strong></span></li>
+            <li><strong>中间并联部分（Bulb 2 ∥ 远端支路）等效电阻：</strong><br>
+              <span class="math">R<sub>p</sub> = (10 × 10.4) / (10 + 10.4) = 104 / 20.4 = <strong>5.098 Ω</strong></span></li>
+            <li><strong>整个电路总电阻（加上干路电池到 Bulb 2 的 2 根导线）：</strong><br>
+              <span class="math">R<sub>tot</sub> = 0.2 + 0.2 + 5.098 = <strong>5.498 Ω</strong></span></li>
+            <li><strong>电源输出的干路总电流：</strong><br>
+              <span class="math">I<sub>tot</sub> = 1.5 / 5.498 = <strong>0.2728 A</strong></span></li>
+            <li><strong>Bulb 2 两端的实际电压（扣掉干路 2 根导线分压）：</strong><br>
+              <span class="math">V<sub>2</sub> = I<sub>tot</sub> × R<sub>p</sub> = 0.2728 × 5.098 = <strong>1.391 V</strong></span>（或 <span class="math">1.5 − 0.2728 × 0.4 = 1.391 V</span>）</li>
+            <li><strong>通过 Bulb 2 的电流：</strong><br>
+              <span class="ans-tag">答案</span> <span class="math">I<sub>2</sub> = V<sub>2</sub> / 10 = 1.391 / 10 = <strong>0.139 A</strong></span>（附：下方灯泡电流仅 0.134 A，故 Bulb 2 更亮！）</li>
+          </ol>
+        </div>
+        <div class="callout c-trap">
+          <div class="callout-title">⚠️ 6分大题的 3 种经典阵亡方式</div>
+          1. <strong>少算一半导线：</strong>以为只有“去线”没有“回线”，把 0.4 Ω 错算成 0.2 Ω！<br>
+          2. <strong>拓扑结构看错：</strong>没看出 Bulb 2 是在干路两根导线的下游、远端两根导线的上游，误把两个灯泡都直接并在最末端。<br>
+          3. <strong>过程跳步：</strong>这题高达 6 分，<strong>每一步（等效电阻、总电阻、总电流、并联电压、支路电流）都有步骤分！</strong>即便最后按错计算器，工整写出分步列式照样拿 4–5 分。
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION 4: ENGLISH TEMPLATES & COMMON TRAPS -->
+  <section id="traps">
+    <div class="sec-head">
+      <h2>⚠️ 四、考前急救：高频丢分黑榜 &amp; HKDSE 英文得分句型库</h2>
+      <p>考前 10 分钟背熟这一节，至少多挽回 8–12 分无谓失分</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px; font-size:16px; color:var(--danger);">🚫 全卷 6 大无谓失分重灾区（避坑铁律）</h3>
+        <ol class="q-steps" style="font-size:13.8px;">
+          <li><strong>SI 单位换算忘乘次方：</strong>本卷一口气考了 <code>g→kg</code> (Q1,Q2)、<code>min→s</code> (Q1,Q4)、<code>cm→m</code> (Q4,Q7)、<code>kΩ→Ω</code> (Q13)、<code>kV→V</code> &amp; <code>μs→s</code> (Q14)！<strong>对策：</strong>读题时第一时间把所有非 SI 单位圈出并旁标换算值。</li>
+          <li><strong>矢量题只写大小不写方向：</strong>Q5(c) 明确要求 <em>(magnitude and direction)</em>，必须写出角度及参考方向。</li>
+          <li><strong>透镜正负号遗漏：</strong>虚像 <em>v</em> 必为负、凹透镜 <em>f</em> 必为负（Q10）。</li>
+          <li><strong>实验误差方向写反：</strong>先算清实测值比标准值<strong>大还是小</strong>，再反推分子/分母偏差（Q1）。</li>
+          <li><strong>电场偏转位移漏除以 2：</strong>从两板正中进入，擦边出射时 <span class="math">s<sub>y</sub> = D/2</span>（Q14）。</li>
+          <li><strong>电路实物图漏画“返回导线”：</strong>任何供电回路都有来回 2 根线（Q15）。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px; font-size:16px; color:var(--primary);">🇬🇧 必背英文答题句型（全卷约 25 分论述保分）</h3>
+        <div style="font-size:13.5px; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--heat);">
+            <strong>1. 热学误差 (Q1)：</strong><br>
+            <em>"Energy is lost to the surroundings / Steam condenses on the lid and drips back into the beaker, so the measured mass loss Δm is smaller, making the calculated l<sub>v</sub> larger."</em>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--wave);">
+            <strong>2. 波的折射 (Q6)：</strong><br>
+            <em>"As water becomes shallower, wave speed decreases and the waves refract continuously towards the normal, so wavefronts become nearly parallel to the beach."</em>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--wave);">
+            <strong>3. 全反射判定 (Q9)：</strong><br>
+            <em>"Since light travels from an optically denser medium to a less dense medium and the angle of incidence θ is greater than the critical angle C, total internal reflection occurs."</em>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--elec);">
+            <strong>4. 静电感应 (Q11)：</strong><br>
+            <em>"Opposite charges are induced on the near side and like charges on the far side. Since opposite charges are closer to the balloon, the attractive force exceeds the repulsive force, giving a net attractive force."</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 7-DAY REVISION PLAN -->
+  <section id="plan">
+    <div class="sec-head">
+      <h2>📅 五、下周考试 7 天高 ROI 冲刺复习计划 &amp; 考场策略</h2>
+      <p>按“分值权重 × 提分速度”排序，可勾选进度（自动保存在本地浏览器）</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div>
+        <strong style="font-size:15px;">🎯 复习任务完成进度</strong>
+        <span id="progText" style="margin-left:10px; font-size:13.5px; color:var(--primary); font-weight:700;">0 / 16 项已完成 (0%)</span>
+      </div>
+      <div style="flex:1; min-width:220px; max-width:420px;">
+        <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%; background:var(--success); transition:width 0.25s;"></div></div>
+      </div>
+      <button class="toggle-all-btn" onclick="resetChecklist()">重置勾选</button>
+    </div>
+
+    <div class="plan-grid">
+      <!-- Day 1-2 -->
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--elec);">Day 1–2 · 最高优先级（占 42.9%！）</span>
+        <h3 style="font-size:16px;">攻坚 Book 4 电学与两大压轴模型</h3>
+        <p style="font-size:13px; color:var(--text-light); margin-top:2px;">目标：拿下 36 分中的 30+ 分，建立考场绝对信心</p>
+        <ul class="check-list">
+          <li><input type="checkbox" id="c1"><label for="c1"><strong>重做 Q14 完整推导：</strong>独立证明 <span class="math">t=d√(m/2qV)</span>，并用 <span class="math">s<sub>y</sub>=D/2</span> 完整手算偏转板长，记住验算公式 <span class="math">L=D√(2V₁/V₂)</span></label></li>
+          <li><input type="checkbox" id="c2"><label for="c2"><strong>重做 Q15 实物转等效电路：</strong>闭卷画 4 根 0.2 Ω 导线电路图，逐层算 <em>R<sub>p</sub>→R<sub>tot</sub>→I<sub>tot</sub>→V₂→I₂</em>，再加练 2 道含电池内阻 <em>r</em> 的电路变式</label></li>
+          <li><input type="checkbox" id="c3"><label for="c3"><strong>攻克 Q13 非理想电表：</strong>理解“非理想电压表测值偏小、电流表串联内阻测值偏大”规律，刷 5 道对应 MC</label></li>
+          <li><input type="checkbox" id="c4"><label for="c4"><strong>默写 Q12 电阻实验 6 分模板 &amp; Q11 静电感应英文 3 步话术</strong></label></li>
+        </ul>
+      </div>
+
+      <!-- Day 3-4 -->
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--wave);">Day 3–4 · 第二权重（占 28.6%）</span>
+        <h3 style="font-size:16px;">扫清 Book 3 波动光学 5 大高频模型</h3>
+        <p style="font-size:13px; color:var(--text-light); margin-top:2px;">目标：24 分稳拿 21+ 分，杜绝概念盲区</p>
+        <ul class="check-list">
+          <li><input type="checkbox" id="c5"><label for="c5"><strong>吃透 Q7 驻波谐波：</strong>画清 <em>n=1,2,3,4</em> 弦驻波的波节/波腹坐标，掌握“指定点变波节/波腹”的判别法</label></li>
+          <li><input type="checkbox" id="c6"><label for="c6"><strong>精练 Q9 全反射 &amp; 临界折射率：</strong>背熟 Snell+临界角 4 步格式，独立推导一次 <span class="math">n<sub>max</sub>=√(1+sin²i)</span>（顺带复习光纤）</label></li>
+          <li><input type="checkbox" id="c7"><label for="c7"><strong>巩固 Q8 双缝干涉 + 光栅变式：</strong>区分 <span class="math">Δy=λD/a</span>（双缝）与 <span class="math">d sinθ=nλ</span>（光栅），记牢紫近红远</label></li>
+          <li><input type="checkbox" id="c8"><label for="c8"><strong>手绘 Q6 三区水波图 + 刷 Q10 凹凸透镜公式正负号练习 4 题</strong></label></li>
+        </ul>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--mech);">Day 5 · 稳拿基础盘（占 28.5%）</span>
+        <h3 style="font-size:16px;">Book 2 力学 + Book 1 热学查漏补缺</h3>
+        <p style="font-size:13px; color:var(--text-light); margin-top:2px;">目标：24 分几乎零失误（22+ 分）</p>
+        <ul class="check-list">
+          <li><input type="checkbox" id="c9"><label for="c9"><strong>热学误差专项 (Q1)：</strong>对比整理“测 <em>c</em>、测 <em>l<sub>f</sub></em>、测 <em>l<sub>v</sub></em>”三大实验装置、防误差措施（加盖 vs 不加盖 / 对照组）</label></li>
+          <li><input type="checkbox" id="c10"><label for="c10"><strong>力学核心公式过关 (Q2–Q5)：</strong>FBD 规范画法、流体冲击力（反弹 vs 不反弹）、圆周运动 <em>ω=2πf</em>、万有引力矢量合成</label></li>
+          <li><input type="checkbox" id="c11"><label for="c11"><strong>补练 Section A（MC）高频补充点：</strong>虽然本 PDF 只有 Paper 1B，但下周考试含 33 道 MC（占 35%），需复习力学斜抛/动量守恒、热力学气体定律 <em>pV=nRT</em>、声波/多普勒/电磁波谱及电路动态故障分析</label></li>
+        </ul>
+      </div>
+
+      <!-- Day 6-7 -->
+      <div class="day-card">
+        <span class="day-tag" style="background:#0f172a;">Day 6–7 · 全真模考与考场策略</span>
+        <h3 style="font-size:16px;">限时闭卷模拟 + 英文术语终极过筛</h3>
+        <p style="font-size:13px; color:var(--text-light); margin-top:2px;">目标：练就 2.5 小时最佳答题节奏</p>
+        <ul class="check-list">
+          <li><input type="checkbox" id="c12"><label for="c12"><strong>95 分钟限时闭卷重做本卷 Section B</strong>，严格用英文书写所有解释题，对照本指南自批扣分点</label></li>
+          <li><input type="checkbox" id="c13"><label for="c13"><strong>制作一页 A4 错题/易忘公式卡：</strong>只写自己做错的符号、换算（kV/μs/kΩ/g/cm）和英文关键词</label></li>
+          <li><input type="checkbox" id="c14"><label for="c14"><strong>熟记考场时间分配（总计 150 分钟）：</strong><br>
+            • Section A (33道 MC)：<strong>45–50 分钟</strong>（约 1.4 分钟/题，卡壳超 2 分钟先标星跳过）<br>
+            • Section B Q1–Q13 (63分)：<strong>55–60 分钟</strong>（稳扎稳打抢保底分）<br>
+            • Section B Q14–Q15 (21分)：<strong>30 分钟</strong>（先画等效图/受力图，步步写式拿满步骤分）<br>
+            • 最后复查：<strong>10–15 分钟</strong>（专查单位换算、有效数字 3 sig. fig.、矢量方向、漏填涂卡）</label></li>
+          <li><input type="checkbox" id="c15"><label for="c15"><strong>考前检查装备：</strong>HKDSE 认可科学计算器（确认处于 <strong>DEG 角度模式</strong>而非 RAD！）、直尺、量角器、HB铅笔与黑/蓝原子笔</label></li>
+          <li><input type="checkbox" id="c16"><label for="c16"><strong>考前 1 晚早睡：</strong>物理计算极度依赖清醒度，切忌熬夜刷难题，考前只看 12 模型卡片与英文关键词</label></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Teacher Guidance Box -->
+    <div class="card" style="margin-top:18px; border-left:4px solid var(--primary);">
+      <h3 style="font-size:16px; margin-bottom:8px;">👩‍🏫 给老师的辅导实操建议（1对1 / 考前串讲怎么用这份拆解）</h3>
+      <ul class="q-steps" style="font-size:14px; color:var(--text-muted);">
+        <li><strong>第一步（诊断定位）：</strong>让学生先做 <strong>Q1(b)(c)、Q7(b)、Q9(b)、Q13、Q14(c)(ii)、Q15(b)(ii)</strong> 这 6 个“试金石小问”（约 35 分钟），立刻就能精准摸清学生是卡在“英文表述”“基础概念”还是“压轴建模”。</li>
+        <li><strong>第二步（降维打击压轴题）：</strong>重点带学生打通 <strong>Q14（先加速后偏转，建立能量+运动分解双轨思维）</strong> 和 <strong>Q15（把 3D 实物导线翻译成平面电阻网络）</strong>，这两题共 21 分，下周大概率以同模型换壳（如带电粒子换成电子/α粒子、灯泡换成含内阻电源或滑动变阻器）重现。</li>
+        <li><strong>第三步（英文踩分强训）：</strong>很多港籍/内地转轨 HKDSE 的 F5 学生“心里懂但写不全”，要求学生把 Q1、Q6、Q11、Q12 的英文关键短语<strong>口述一遍 + 默写一遍</strong>，考场提分最快最稳！</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  F5 Physics Paper 1B (2025–2026 First Term Final Exam) 深度拆解报告 · 所有数值已按 HKDSE 规范 (g = 9.81 m s⁻², G = 6.67×10⁻¹¹ N m² kg⁻²) 双重验算
+</footer>
+
+<script>
+  // Accordion toggle
+  document.querySelectorAll('.q-head').forEach(head => {
+    head.addEventListener('click', () => {
+      head.parentElement.classList.toggle('open');
+    });
+  });
+
+  // Expand / Collapse all
+  let allExpanded = false;
+  const toggleBtn = document.getElementById('toggleAllBtn');
+  toggleBtn.addEventListener('click', () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll('.q-card').forEach(c => {
+      if (c.style.display !== 'none') {
+        c.classList.toggle('open', allExpanded);
+      }
+    });
+  });
+
+  // Category filter
+  const fBtns = document.querySelectorAll('.f-btn');
+  const qCards = document.querySelectorAll('.q-card');
+  fBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      fBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      qCards.forEach(card => {
+        const cats = card.dataset.cat.split(' ');
+        if (filter === 'all' || cats.includes(filter)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Smooth jump from overview table opens target card
+  document.querySelectorAll('table a[href^="#q"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        // Ensure visible if filtered out
+        document.querySelector('.f-btn[data-filter="all"]').click();
+        target.classList.add('open');
+      }
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 110) cur = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // Checklist persistence
+  const STORAGE_KEY = 'f5_phy_pp_checklist_v1';
+  const checkboxes = document.querySelectorAll('.check-list input[type="checkbox"]');
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = Array.from(checkboxes).filter(c => c.checked).length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progText').textContent = `${done} / ${total} 项已完成 (${pct}%)`;
+    document.getElementById('progBar').style.width = pct + '%';
+    const state = {};
+    checkboxes.forEach(c => state[c.id] = c.checked);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(c => { if (saved[c.id]) c.checked = true; });
+    } catch (e) {}
+    updateProgress();
+  }
+  function resetChecklist() {
+    checkboxes.forEach(c => c.checked = false);
+    updateProgress();
+  }
+  checkboxes.forEach(c => c.addEventListener('change', updateProgress));
+  loadChecklist();
+</script>
+</body>
+</html>
