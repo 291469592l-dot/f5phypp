@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 Physics Paper 1B — Bilingual Worked Solutions, Diagrams, Models & Revision Guide (中英双语)</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --heat: #ea580c;
+    --heat-bg: #fff7ed;
+    --mech: #2563eb;
+    --mech-bg: #eff6ff;
+    --wave: #7c3aed;
+    --wave-bg: #f5f3ff;
+    --elec: #0d9488;
+    --elec-bg: #f0fdfa;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --success: #047857;
+    --success-bg: #ecfdf5;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ===== LANGUAGE SWITCHING ENGINE ===== */
+  /* Mode: EN (default) */
+  body[data-lang="en"] .zh,
+  body[data-lang="en"] .zh-block { display: none !important; }
+
+  /* Mode: ZH */
+  body[data-lang="zh"] .en,
+  body[data-lang="zh"] .en-block { display: none !important; }
+
+  /* Mode: BI (Bilingual: keep compact UI chrome in EN+short ZH or clean EN, show BOTH blocks in content!) */
+  body[data-lang="bi"] .ui-zh { display: none !important; }
+  body[data-lang="bi"] .en-block { display: block; }
+  body[data-lang="bi"] .zh-block {
+    display: block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #cbd5e1;
+    color: #334155;
+  }
+  body[data-lang="bi"] .bi-sep::before { content: " / "; color: #94a3b8; font-weight: 400; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #fff;
+    padding: 34px 24px 30px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -70px; top: -70px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1220px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-top-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24);
+    padding: 4px 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600;
+  }
+  .hero h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 8px; }
+  .hero-sub { color: rgba(255,255,255,0.88); font-size: 14.5px; max-width: 900px; margin-bottom: 20px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+  .stat-pill {
+    background: rgba(255,255,255,0.11);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px; padding: 12px 16px;
+  }
+  .stat-pill .label { font-size: 11.5px; color: rgba(255,255,255,0.8); font-weight: 600; }
+  .stat-pill .val { font-size: 21px; font-weight: 800; margin-top: 2px; }
+  .stat-pill .hint { font-size: 11.5px; color: rgba(255,255,255,0.75); }
+
+  /* Sticky Nav + Language Switcher */
+  .nav-bar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15,23,42,0.05);
+  }
+  .nav-inner {
+    max-width: 1220px; margin: 0 auto; padding: 8px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; white-space: nowrap; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 13.5px;
+    padding: 7px 12px; border-radius: 8px; transition: all 0.16s;
+  }
+  .nav-links a:hover, .nav-links a.active { background: var(--primary-light); color: var(--primary); }
+
+  .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lang-switch {
+    display: inline-flex;
+    background: #eef2f7;
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.16s;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(30,58,138,0.25);
+  }
+  .btn-print {
+    background: var(--text); color: #fff; border: none;
+    padding: 7px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .btn-print:hover { opacity: 0.88; }
+
+  /* Container & Sections */
+  .container { max-width: 1220px; margin: 0 auto; padding: 28px 20px 64px; }
+  section { margin-bottom: 46px; scroll-margin-top: 84px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 18px; border-bottom: 2px solid var(--border); padding-bottom: 10px;
+  }
+  .sec-head h2 { font-size: 21px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; }
+  .sec-head p { font-size: 13.5px; color: var(--text-light); }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .b-heat { background: var(--heat-bg); color: var(--heat); border: 1px solid #fed7aa; }
+  .b-mech { background: var(--mech-bg); color: var(--mech); border: 1px solid #bfdbfe; }
+  .b-wave { background: var(--wave-bg); color: var(--wave); border: 1px solid #ddd6fe; }
+  .b-elec { background: var(--elec-bg); color: var(--elec); border: 1px solid #99f6e4; }
+  .b-boss { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .b-diag { background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+
+  /* Bars */
+  .bar-row { margin-bottom: 14px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+  .bar-track { height: 12px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+  tr:hover td { background: #fafcff; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  /* Math & Formulas */
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15.5px; color: #0f172a;
+    background: #f8fafc; padding: 1px 6px; border-radius: 5px; border: 1px solid #e2e8f0;
+    display: inline-block; margin: 1px 0;
+  }
+  .formula-box {
+    background: linear-gradient(to right, #f8fafc, #f1f5f9);
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px; border-radius: 0 10px 10px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15.5px; margin: 8px 0; overflow-x: auto;
+  }
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.12; font-size: 0.92em;
+  }
+  .frac .top { border-bottom: 1px solid currentColor; padding: 0 4px 1px; }
+  .frac .bot { padding: 1px 4px 0; }
+
+  /* Diagram Frames */
+  .diagram-panel {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .diagram-panel.required {
+    border: 1.5px solid #eab308;
+    background: #fffef7;
+  }
+  .diagram-cap {
+    font-size: 12.5px; font-weight: 700; color: var(--primary);
+    margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
+  .diagram-panel.required .diagram-cap { color: #854d0e; }
+  .svg-wrap {
+    display: flex; justify-content: center; align-items: center;
+    background: #fff; border: 1px dashed #e2e8f0; border-radius: 8px; padding: 10px;
+    overflow-x: auto;
+  }
+  .svg-wrap svg { max-width: 100%; height: auto; display: block; }
+  .diagram-note { font-size: 12.8px; color: var(--text-muted); margin-top: 8px; }
+
+  /* Callouts */
+  .callout { border-radius: 10px; padding: 12px 15px; margin-top: 10px; font-size: 13.8px; }
+  .callout-title { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+  .c-trap { background: var(--danger-bg); border: 1px solid #fecaca; color: #7f1d1d; }
+  .c-eng  { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+  .c-var  { background: var(--warn-bg); border: 1px solid #fde68a; color: #78350f; }
+  .c-ok   { background: var(--success-bg); border: 1px solid #a7f3d0; color: #064e3b; }
+
+  /* Model Cards */
+  .model-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 9px;
+    transition: transform 0.16s, box-shadow 0.16s;
+  }
+  .model-card:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(15,23,42,0.09); }
+  .model-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .model-card h3 { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+
+  /* Filters */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 18px; background: var(--surface); padding: 12px 16px;
+    border-radius: 12px; border: 1px solid var(--border);
+  }
+  .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .f-btn:hover { border-color: #94a3b8; color: var(--text); }
+  .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .toggle-all-btn {
+    border: 1px solid var(--border); background: #fff; padding: 6px 12px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--text-muted);
+  }
+  .toggle-all-btn:hover { background: var(--surface-2); }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .q-card.boss { border: 1.5px solid #fca5a5; }
+  .q-head {
+    padding: 15px 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    user-select: none; background: #fff;
+  }
+  .q-head:hover { background: #f8fafc; }
+  .q-head-left { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+  .q-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 46px; height: 30px; border-radius: 8px;
+    font-weight: 800; font-size: 14px; background: var(--text); color: #fff;
+  }
+  .q-card.boss .q-num { background: #b91c1c; }
+  .q-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+  .q-marks {
+    font-size: 12px; font-weight: 800; color: var(--primary);
+    background: var(--primary-light); padding: 3px 9px; border-radius: 6px;
+  }
+  .q-chevron { font-size: 14px; color: var(--text-light); transition: transform 0.2s; }
+  .q-card.open .q-chevron { transform: rotate(180deg); }
+  .q-body {
+    display: none; padding: 0 22px 22px; border-top: 1px solid var(--border); background: #fcfdff;
+  }
+  .q-card.open .q-body { display: block; }
+  .q-meta-strip {
+    display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 0;
+    font-size: 13px; color: var(--text-muted); border-bottom: 1px dashed var(--border); margin-bottom: 14px;
+  }
+  .subq {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .subq-title {
+    font-weight: 700; color: var(--primary); margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;
+  }
+  .mark-tag {
+    font-size: 11.5px; font-weight: 700; color: #047857;
+    background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1px 7px; border-radius: 5px;
+    margin-left: 5px;
+  }
+  .ans-tag {
+    display: inline-block; background: #0f172a; color: #fff;
+    font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 5px; margin-right: 6px;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .step-list { padding-left: 20px; margin: 6px 0; }
+  .step-list li { margin-bottom: 6px; }
+  .model-ans {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 11px 14px; margin-top: 8px; font-size: 14px;
+  }
+  .kw {
+    display: inline-block; background: #dbeafe; color: #1e40af;
+    font-family: Consolas, "Courier New", monospace; font-size: 12px; font-weight: 700;
+    padding: 1px 6px; border-radius: 4px; margin: 1px 2px;
+  }
+
+  /* Revision Plan */
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .day-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .day-tag {
+    display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px;
+    border-radius: 6px; background: var(--primary); color: #fff; margin-bottom: 8px;
+  }
+  .check-list { list-style: none; margin-top: 10px; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 9px; padding: 6px 0;
+    border-bottom: 1px dashed #eef2f7; font-size: 13.8px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list input[type="checkbox"] {
+    margin-top: 4px; width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; flex-shrink: 0;
+  }
+  .check-list label { cursor: pointer; }
+  .check-list input:checked + label { text-decoration: line-through; color: var(--text-light); }
+  .progress-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  footer {
+    text-align: center; color: var(--text-light); font-size: 12.5px;
+    padding: 20px; border-top: 1px solid var(--border); margin-top: 20px;
+  }
+
+  @media print {
+    .nav-bar, .filter-bar, .btn-print { display: none !important; }
+    .q-body { display: block !important; }
+    .q-card, .card, .model-card, .day-card, .diagram-panel { box-shadow: none; break-inside: avoid; }
+    body { background: #fff; font-size: 12px; }
+  }
+</style>
+</head>
+<body data-lang="en">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top-row">
+      <div class="hero-badge">
+        <span class="en">📘 HKDSE · Shenzhen Hong Kong Pui Kiu College Longhua Xinyi School · 2025–2026 G11 (F5) Term 1 Final</span>
+        <span class="zh ui-zh">📘 HKDSE 体系 · 深圳香港培侨书院龙华信义学校 2025–2026 G11 (F5) 上学期期末物理卷</span>
+      </div>
+    </div>
+    <h1>
+      <span class="en">F5 Physics Paper 1B — Worked Solutions, Diagrams, Models &amp; Revision Guide</span>
+      <span class="zh ui-zh">F5 Physics Paper 1B 深度拆解 · 完整作答、标准作图、物理模型与冲刺指南</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="en-block">Complete HKDSE-standard worked solutions for <strong>Section B (Q1–Q15, 84 marks, 65% of Paper 1)</strong>, featuring explicit <strong>[1M]/[1A] marking points</strong>, <strong>14 exam-grade SVG diagrams</strong>, <strong>12 transferable physics models</strong>, trap alerts, and a 7-day revision plan. Switch freely between <strong>English</strong>, <strong>中文</strong>, and <strong>Bilingual (中英对照)</strong> in the toolbar below.</span>
+      <span class="zh-block">针对原卷 <strong>Section B（Q1–Q15，共 84 分，占全卷 65%）</strong> 提供完整 HKDSE 标准分步作答（含 <strong>[1M]/[1A] 采分点</strong>）、<strong>14 张考场标准 SVG 示意图/作图范例</strong>、<strong>12 大核心物理模型</strong>、高危失分陷阱与 7 天高 ROI 冲刺计划。点击下方导航栏按钮可随时切换 <strong>English / 中文 / 中英对照</strong> 模式。</span>
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="label"><span class="en">Exam Format &amp; Duration</span><span class="zh ui-zh">考试结构与时长</span></div>
+        <div class="val">2h 30min</div>
+        <div class="hint"><span class="en">Sec A 33m (35%) + Sec B 84m (65%)</span><span class="zh ui-zh">Sec A 33分(35%) + Sec B 84分(65%)</span></div>
+      </div>
+      <div class="stat-pill">
+        <div class="label"><span class="en">Top Weight: Book 4 Electricity</span><span class="zh ui-zh">绝对核心：Book 4 电学</span></div>
+        <div class="val">36 / 84</div>
+        <div class="hint"><span class="en">42.9% · Owns Both Boss Questions</span><span class="zh ui-zh">占比 42.9% · 包揽两大压轴题</span></div>
+      </div>
+      <div class="stat-pill">
+        <div class="label"><span class="en">2nd Weight: Book 3 Waves</span><span class="zh ui-zh">第二权重：Book 3 波动光学</span></div>
+        <div class="val">24 / 84</div>
+        <div class="hint"><span class="en">28.6% · 5 Classic Models</span><span class="zh ui-zh">占比 28.6% · 5大经典独立模型</span></div>
+      </div>
+      <div class="stat-pill">
+        <div class="label"><span class="en">Boss Questions (Q14 + Q15)</span><span class="zh ui-zh">压轴分水岭（Q14 + Q15）</span></div>
+        <div class="val">21 / 84</div>
+        <div class="hint"><span class="en">25.0% of Section B in 2 questions</span><span class="zh ui-zh">仅 2 题即占 Section B 的 25%</span></div>
+      </div>
+      <div class="stat-pill">
+        <div class="label"><span class="en">HKDSE Standards</span><span class="zh ui-zh">HKDSE 答题规范</span></div>
+        <div class="val">g = 9.81</div>
+        <div class="hint"><span class="en">3 sig. fig. · 14 Embedded SVGs</span><span class="zh ui-zh">3位有效数字 · 内置14张标准图</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#overview" class="active"><span class="en">📊 Analytics</span><span class="zh ui-zh">📊 试卷画像</span></a>
+      <a href="#models"><span class="en">🧠 12 Models</span><span class="zh ui-zh">🧠 12大模型</span></a>
+      <a href="#solutions"><span class="en">✍️ Q1–Q15 Solutions</span><span class="zh ui-zh">✍️ 逐题精解与作图</span></a>
+      <a href="#traps"><span class="en">⚠️ Traps &amp; Phrases</span><span class="zh ui-zh">⚠️ 陷阱与英文模板</span></a>
+      <a href="#plan"><span class="en">📅 7-Day Plan</span><span class="zh ui-zh">📅 7天冲刺计划</span></a>
+    </div>
+    <div class="nav-controls">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" data-set-lang="en">🇬🇧 English</button>
+        <button class="lang-btn" data-set-lang="zh">🇨🇳 中文</button>
+        <button class="lang-btn" data-set-lang="bi">🔄 中英对照</button>
+      </div>
+      <button class="btn-print" onclick="window.print()"><span class="en">🖨️ Print / PDF</span><span class="zh ui-zh">🖨️ 打印 / PDF</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== SECTION 1: ANALYTICS ==================== -->
+  <section id="overview">
+    <div class="sec-head">
+      <h2>
+        <span class="en">📊 1. Paper Blueprint &amp; Weighting Analysis</span>
+        <span class="zh ui-zh">📊 一、试卷全局画像与命题结构分析</span>
+      </h2>
+      <p>
+        <span class="en">Strategic breakdown of all 84 marks across HKDSE Books 1–4</span>
+        <span class="zh ui-zh">一眼看清四大板块权重、题型能力结构与分数梯队</span>
+      </p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card">
+        <h3 style="margin-bottom:14px; font-size:16px;">
+          <span class="en">Topic Weighting (HKDSE Books 1–4)</span>
+          <span class="zh ui-zh">四大板块分值分布（HKDSE Book 1–4）</span>
+        </h3>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-elec">Book 4</span> <span class="en">Electrostatics, Circuits &amp; Electric Fields (Q11–Q15)</span><span class="zh ui-zh">静电、电路与电场（Q11–Q15）</span></span>
+            <span class="num" style="color:var(--elec);">36 <span class="en">m</span><span class="zh ui-zh">分</span> (42.9%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:42.9%; background:var(--elec);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-wave">Book 3</span> <span class="en">Waves, Interference, TIR &amp; Lenses (Q6–Q10)</span><span class="zh ui-zh">机械波、双缝干涉、全反射与透镜（Q6–Q10）</span></span>
+            <span class="num" style="color:var(--wave);">24 <span class="en">m</span><span class="zh ui-zh">分</span> (28.6%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:28.6%; background:var(--wave);"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span><span class="badge b-mech">Book 2</span> <span class="en">Equilibrium, Momentum, Circular &amp; Gravitation (Q2–Q5)</span><span class="zh ui-zh">静力学、流体动量、圆周与万有引力（Q2–Q5）</span></span>
+            <span class="num" style="color:var(--mech);">18 <span class="en">m</span><span class="zh ui-zh">分</span> (21.4%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:21.4%; background:var(--mech);"></div></div>
+        </div>
+        <div class="bar-row" style="margin-bottom:6px;">
+          <div class="bar-meta">
+            <span><span class="badge b-heat">Book 1</span> <span class="en">Heat &amp; Gases — Specific Latent Heat (Q1)</span><span class="zh ui-zh">热学实验：汽化比潜热（Q1）</span></span>
+            <span class="num" style="color:var(--heat);">6 <span class="en">m</span><span class="zh ui-zh">分</span> (7.1%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:7.1%; background:var(--heat);"></div></div>
+        </div>
+        <div class="callout c-ok" style="margin-top:14px;">
+          <div class="callout-title"><span class="en">💡 Key Diagnostic Insight</span><span class="zh ui-zh">💡 核心命题规律判断</span></div>
+          <div class="en-block">This is a classic <strong>F5 Term 1 cumulative final</strong>: Books 1–3 form the foundational floor (predictable 4–6 mark textbook models), while <strong>Book 4 (Electricity &amp; Electric Fields) is the primary discriminator (42.9%)</strong>—owning the 6-mark experimental design (Q12) and both boss questions (Q14: 11m, Q15: 10m).</div>
+          <div class="zh-block">这是典型的 <strong>F5 上学期期末综合卷（旧知保底 + F5 新知重头戏）</strong>：Book 1–3 均为高频经典基础题（4–6分/题，套路稳定）；<strong>Book 4 电学占比最高（42.9%）且包揽 6 分实验设计（Q12）与两大压轴大题（Q14 11分 + Q15 10分）</strong>，是考前投入产出比最高的模块！</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:14px; font-size:16px;">
+          <span class="en">Skill Breakdown &amp; Mark Tiers</span>
+          <span class="zh ui-zh">题型能力维度与分数梯队</span>
+        </h3>
+        <div class="grid-2" style="gap:10px; margin-bottom:14px;">
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:12px; color:var(--text-light);"><span class="en">🧮 Calculation &amp; Proof</span><span class="zh ui-zh">🧮 计算与公式推导</span></div>
+            <div style="font-size:22px; font-weight:800; color:var(--primary);">~50 <span class="en" style="font-size:13px;font-weight:600;">marks (59.5%)</span><span class="zh ui-zh" style="font-size:13px;font-weight:600;">分 (59.5%)</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;"><span class="en">SI unit conversions &amp; sign conventions are decisive</span><span class="zh ui-zh">SI 单位换算(g/cm/kV/μs/kΩ)与符号规则决定成败</span></div>
+          </div>
+          <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:12px; color:var(--text-light);"><span class="en">✍️ Written Explanation &amp; Exp.</span><span class="zh ui-zh">✍️ 英文论述与实验设计</span></div>
+            <div style="font-size:22px; font-weight:800; color:var(--wave);">~25 <span class="en" style="font-size:13px;font-weight:600;">marks (29.8%)</span><span class="zh ui-zh" style="font-size:13px;font-weight:600;">分 (29.8%)</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;"><span class="en">HKDSE English keywords directly determine credit</span><span class="zh ui-zh">全英文作答，关键词直接决定拿满分还是丢分</span></div>
+          </div>
+        </div>
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:11px 14px; margin-bottom:12px; font-size:13.5px;">
+          <div class="en-block"><strong>📐 Required Drawings (~9 marks):</strong> Q2 (FBD), Q6(a) (3-region wavefront sketch), Q12 (Resistance experiment circuit), plus Q15(b)(ii) (3D-to-schematic circuit translation).</div>
+          <div class="zh-block"><strong>📐 作图与模型抽象（~9 分）：</strong> Q2 受力图(FBD)、Q6(a) 三区水波折射波前图、Q12 电阻实验电路图、Q15(b)(ii) 实物图转四导线等效电阻网。</div>
+        </div>
+        <div style="font-size:13.5px; color:var(--text-muted);">
+          <div class="en-block"><strong style="color:var(--text);">🎯 Score Tiers (out of 84):</strong>
+            <ul style="padding-left:18px; margin-top:4px;">
+              <li><strong>Floor / Must-Secure (~45m):</strong> Q1(a), Q2, Q3(a), Q4, Q5, Q6, Q7(a), Q8, Q9(a), Q10, Q11, Q15(a)(b)(i).</li>
+              <li><strong>Grade 5 / 5* Differentiators (~22m):</strong> Q1(b)(c), Q3(b), Q7(b), Q12, Q13, Q14(a)(b).</li>
+              <li><strong>Grade 5** Deciders (~17m):</strong> Q9(b) limiting <em>n</em>, Q14(c)(ii) electric deflection, Q15(b)(ii) 4-wire ladder.</li>
+            </ul>
+          </div>
+          <div class="zh-block"><strong style="color:var(--text);">🎯 分数梯队定位（满分 84 分）：</strong>
+            <ul style="padding-left:18px; margin-top:4px;">
+              <li><strong>基础保底盘（~45分）：</strong>Q1(a), Q2, Q3(a), Q4, Q5, Q6, Q7(a), Q8, Q9(a), Q10, Q11, Q15(a)(b)(i) —— 目标拿分率 90%+。</li>
+              <li><strong>中档拉分盘（~22分）：</strong>Q1(b)(c), Q3(b), Q7(b), Q12(实验设计), Q13(非理想电压表), Q14(a)(b) —— 决定 5 / 5*。</li>
+              <li><strong>压轴攻坚盘（~17分）：</strong>Q9(b) 临界折射率、Q14(c)(ii) 电场类平抛、Q15(b)(ii) 四导线电路 —— 冲刺 5** 必争。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Master Index Table -->
+    <div class="card">
+      <h3 style="margin-bottom:12px; font-size:16px;">
+        <span class="en">📋 Question-by-Question Master Index (Click Q# to jump to solution &amp; diagram)</span>
+        <span class="zh ui-zh">📋 全卷 15 题总览矩阵（点击题号直接跳转至详细作答与配图）</span>
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Q#</th>
+              <th><span class="en">Marks</span><span class="zh ui-zh">分值</span></th>
+              <th><span class="en">Topic</span><span class="zh ui-zh">板块</span></th>
+              <th><span class="en">Core Physics Model</span><span class="zh ui-zh">核心物理模型</span></th>
+              <th><span class="en">Diagram</span><span class="zh ui-zh">配图</span></th>
+              <th><span class="en">Final Answer(s)</span><span class="zh ui-zh">核心答案</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="#q1" style="font-weight:800;color:var(--primary);">Q1</a></td><td class="num">6</td><td><span class="badge b-heat">Heat</span></td><td><span class="en">Latent Heat of Vaporization &amp; Errors</span><span class="zh ui-zh">汽化比潜热测量与误差方向分析</span></td><td>SVG</td><td>2.42 × 10⁶ J kg⁻¹; Disagree</td></tr>
+            <tr><td><a href="#q2" style="font-weight:800;color:var(--primary);">Q2</a></td><td class="num">4</td><td><span class="badge b-mech">Mech</span></td><td><span class="en">3-Force Static Equilibrium</span><span class="zh ui-zh">三力共点静平衡 + FBD</span></td><td><span class="badge b-diag"><span class="en">Required FBD</span><span class="zh ui-zh">必画FBD</span></span></td><td>T = 0.0556 N</td></tr>
+            <tr><td><a href="#q3" style="font-weight:800;color:var(--primary);">Q3</a></td><td class="num">5</td><td><span class="badge b-mech">Mech</span></td><td><span class="en">Vertical Jet + Fluid Momentum Rate</span><span class="zh ui-zh">竖直上抛 + 连续流体冲击力</span></td><td>SVG</td><td>u = 4.20 m s⁻¹; F = 1.68 N</td></tr>
+            <tr><td><a href="#q4" style="font-weight:800;color:var(--primary);">Q4</a></td><td class="num">4</td><td><span class="badge b-mech">Mech</span></td><td><span class="en">Uniform Circular Motion</span><span class="zh ui-zh">匀速圆周运动基本量</span></td><td>—</td><td>f = 3 Hz; a<sub>c</sub> = 35.5 m s⁻²</td></tr>
+            <tr><td><a href="#q5" style="font-weight:800;color:var(--primary);">Q5</a></td><td class="num">5</td><td><span class="badge b-mech">Mech</span></td><td><span class="en">Universal Gravitation + Vector Sum</span><span class="zh ui-zh">万有引力 + 垂直矢量合成</span></td><td>Vector SVG</td><td>4.77 × 10²⁰ N, 24.6° below Moon–Sun</td></tr>
+            <tr><td><a href="#q6" style="font-weight:800;color:var(--primary);">Q6</a></td><td class="num">5</td><td><span class="badge b-wave">Waves</span></td><td><span class="en">Water Wave Refraction (Deep → Shallow)</span><span class="zh ui-zh">水波深浅区折射波前模型</span></td><td><span class="badge b-diag"><span class="en">Required Sketch</span><span class="zh ui-zh">必画波前</span></span></td><td>Refraction; parallel to beach</td></tr>
+            <tr><td><a href="#q7" style="font-weight:800;color:var(--primary);">Q7</a></td><td class="num">4</td><td><span class="badge b-wave">Waves</span></td><td><span class="en">Stationary Wave Harmonics on String</span><span class="zh ui-zh">弦驻波周期与谐波跃迁(n=4)</span></td><td>Harmonic SVG</td><td>T = 1.25 s; f₁ = 1.6 Hz (n = 4)</td></tr>
+            <tr><td><a href="#q8" style="font-weight:800;color:var(--primary);">Q8</a></td><td class="num">6</td><td><span class="badge b-wave">Optics</span></td><td><span class="en">Young's Double Slit (White Light)</span><span class="zh ui-zh">白光杨氏双缝一级光谱宽度</span></td><td>Fringe SVG</td><td>698 nm, 400 nm; 5.95 mm</td></tr>
+            <tr><td><a href="#q9" style="font-weight:800;color:var(--primary);">Q9</a></td><td class="num">5</td><td><span class="badge b-wave">Optics</span></td><td><span class="en">TIR in Rectangular Glass Block</span><span class="zh ui-zh">矩形玻璃砖全反射与临界折射率</span></td><td>Ray SVG</td><td>No (55.3° &gt; 41.1°); n<sub>max</sub> = 1.32</td></tr>
+            <tr><td><a href="#q10" style="font-weight:800;color:var(--primary);">Q10</a></td><td class="num">4</td><td><span class="badge b-wave">Optics</span></td><td><span class="en">Concave Lens &amp; Sign Convention</span><span class="zh ui-zh">凹透镜成像判别与实正虚负公式</span></td><td>Ray SVG</td><td>Concave lens; f = −93.3 cm (93.3 cm)</td></tr>
+            <tr><td><a href="#q11" style="font-weight:800;color:var(--primary);">Q11</a></td><td class="num">5</td><td><span class="badge b-elec">Elec</span></td><td><span class="en">Charging by Friction &amp; Induction</span><span class="zh ui-zh">摩擦起电与导体静电感应</span></td><td>Induction SVG</td><td>3-step induction; less charge/field</td></tr>
+            <tr><td><a href="#q12" style="font-weight:800;color:var(--primary);">Q12</a></td><td class="num">6</td><td><span class="badge b-elec">Elec</span></td><td><span class="en">Experimental Design: R ∝ L / A</span><span class="zh ui-zh">电阻定律探究实验设计(控制变量)</span></td><td><span class="badge b-diag"><span class="en">Required Circuit</span><span class="zh ui-zh">必画电路</span></span></td><td>V/I, L, d; Fair test; R–L &amp; R–1/A</td></tr>
+            <tr><td><a href="#q13" style="font-weight:800;color:var(--primary);">Q13</a></td><td class="num">4</td><td><span class="badge b-elec">Elec</span></td><td><span class="en">Non-Ideal Voltmeter Loading Effect</span><span class="zh ui-zh">非理想电压表(50 kΩ)负载效应</span></td><td>Circuit SVG</td><td>I = 4.58 × 10⁻⁴ A; V = 2.08 V</td></tr>
+            <tr style="background:#fff5f5;"><td><a href="#q14" style="font-weight:800;color:#b91c1c;">Q14 🔥</a></td><td class="num">11</td><td><span class="badge b-boss">Boss 1</span></td><td><span class="en">TOF Mass Spec + Electric Deflection</span><span class="zh ui-zh">飞行时间质谱 + 匀强电场类平抛</span></td><td>2 Field SVGs</td><td>5.00×10⁴ m s⁻¹; 1.92×10⁻²⁴ kg; Lower+; 2.32 m</td></tr>
+            <tr style="background:#fff5f5;"><td><a href="#q15" style="font-weight:800;color:#b91c1c;">Q15 🔥</a></td><td class="num">10</td><td><span class="badge b-boss">Boss 2</span></td><td><span class="en">Parallel Bulbs + 4-Wire Ladder Circuit</span><span class="zh ui-zh">含4根导线电阻的梯形并联电路</span></td><td><span class="badge b-diag">Circuit SVG</span></td><td>Unchanged; 0.15 A; I₂ = 0.139 A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 12 CORE MODELS ==================== -->
+  <section id="models">
+    <div class="sec-head">
+      <h2>
+        <span class="en">🧠 2. The 12 Core Transferable Physics Models</span>
+        <span class="zh ui-zh">🧠 二、从本卷提炼的 12 大核心物理模型库</span>
+      </h2>
+      <p>
+        <span class="en">Master the reusable models and their next-week exam variants</span>
+        <span class="zh ui-zh">吃透背后的 12 个通用模型，轻松应对下周考试的一切换壳变式</span>
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <!-- M1 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 1: Latent Heat Error-Direction</span><span class="zh ui-zh">模型 1：比潜热测量误差方向判定</span></h3><span class="badge b-heat">Q1</span></div>
+        <div class="formula-box">l<sub>v</sub> = <span class="frac"><span class="top">Pt</span><span class="bot">Δm</span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">• <strong>Measured l<sub>v</sub> too LARGE:</strong> heat lost to surroundings OR steam condenses &amp; drips back (Δm too small).<br>• <strong>Measured l<sub>v</sub> too SMALL:</strong> boiling water splashes out (Δm artificially large).</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">• <strong>实测 l<sub>v</sub> 偏大：</strong>散热损耗，或水蒸气在杯壁/加热器/盖子冷凝滴回（Δm 偏小）。<br>• <strong>实测 l<sub>v</sub> 偏小：</strong>沸腾水花溅出烧杯（Δm 虚大）。</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Fusion <em>l<sub>f</sub></em> (control set-up for room heat) or specific heat capacity <em>c</em> (lid <em>helps</em> for <em>c</em>, <em>ruins</em> <em>l<sub>v</sub></em>!).</div>
+          <div class="zh-block"><strong>变式预测：</strong>冰熔解比潜热 <em>l<sub>f</sub></em>（对照组扣室温吸热）或比热容 <em>c</em>（牢记：测 <em>c</em> 要加盖，测 <em>l<sub>v</sub></em> 绝不能加盖！）。</div>
+        </div>
+      </div>
+
+      <!-- M2 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 2: 3-Force Static Equilibrium</span><span class="zh ui-zh">模型 2：悬挂小球三力平衡 + FBD</span></h3><span class="badge b-mech">Q2</span></div>
+        <div class="formula-box">T cos θ = mg &nbsp;|&nbsp; T sin θ = F<sub>horiz</sub></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Resolve tension <em>T</em> vertically &amp; horizontally. Keep FBD pure: real forces only, zero resolved components drawn on the FBD itself.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">竖直与水平正交分解拉力 <em>T</em>。HKDSE 画 FBD 铁律：只画真实力，严禁在受力图上画虚线分力！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Wind force replaced by electrostatic repulsion <em>F<sub>e</sub></em> or accelerating train (<em>T sin θ = ma</em>).</div>
+          <div class="zh-block"><strong>变式预测：</strong>把风力换成两带电小球静电力 <em>F<sub>e</sub></em>，或加速车厢单摆（<em>T sin θ = ma</em>）。</div>
+        </div>
+      </div>
+
+      <!-- M3 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 3: Continuous Fluid Jet Impulse</span><span class="zh ui-zh">模型 3：连续流体（水柱/气流）冲击力</span></h3><span class="badge b-mech">Q3</span></div>
+        <div class="formula-box">F = <span class="frac"><span class="top">Δp</span><span class="bot">Δt</span></span> = <span class="frac"><span class="top">Δm</span><span class="bot">Δt</span></span>(v − u)</div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">No rebound: <em>F = (Δm/Δt)u</em>. Elastic rebound: <em>F = 2(Δm/Δt)u</em>. Given area <em>A</em> &amp; density <em>ρ</em>: <em>F = ρAu²</em>.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">不反弹：<em>F = (Δm/Δt)u</em>；原速反弹：<em>F = 2(Δm/Δt)u</em>；给截面积 <em>A</em> 与密度 <em>ρ</em> 时 <em>F = ρAu²</em>。</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Hovering helicopter rotor thrust, fire hose recoil, or sand falling onto a conveyor belt.</div>
+          <div class="zh-block"><strong>变式预测：</strong>直升机悬停吹风升力、消防水枪反冲力、砂石落到匀速传送带所需拉力。</div>
+        </div>
+      </div>
+
+      <!-- M4 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 4: Circular Motion &amp; Gravitation</span><span class="zh ui-zh">模型 4：圆周运动与天体万有引力合成</span></h3><span class="badge b-mech">Q4, Q5</span></div>
+        <div class="formula-box">a<sub>c</sub> = ω²r = 4π²f²r &nbsp;|&nbsp; F = <span class="frac"><span class="top">GMm</span><span class="bot">r²</span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Convert rpm → Hz (÷60), cm → m. For 2D gravity, compute each magnitude, sketch the vector sum, then state both magnitude and angle.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">转速转频率 ÷60，cm 转 m。二维万有引力先逐个求大小，画矢量合成图，切记同时写出大小与参考方向角！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Satellite orbit (<em>GMm/r² = mω²r</em>), conical pendulum, banked road, or gravitational neutral point.</div>
+          <div class="zh-block"><strong>变式预测：</strong>卫星轨道周期推导、圆锥摆、倾斜弯道、地月间引力零点（neutral point）。</div>
+        </div>
+      </div>
+
+      <!-- M5 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 5: Ripple Tank Refraction</span><span class="zh ui-zh">模型 5：水波深浅区折射波前模型</span></h3><span class="badge b-wave">Q6</span></div>
+        <div class="formula-box">Deep → Shallow: f const, v ↓, λ ↓</div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Ray bends <strong>towards the normal</strong>; wavefronts pack closer, stay perpendicular to the ray, and connect seamlessly at every boundary.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">深→浅口诀：<em>f</em> 不变，<em>v</em>↓，<em>λ</em>↓，传播方向向法线偏折，波前更密更贴近界面，交界处必须首尾相连！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Snell's law for water waves (<em>sin i / sin r = v₁/v₂ = λ₁/λ₂</em>) or diffraction through a narrow gap.</div>
+          <div class="zh-block"><strong>变式预测：</strong>水波折射定律计算（<em>sin i / sin r = v₁/v₂ = λ₁/λ₂</em>）或狭缝衍射波前作图。</div>
+        </div>
+      </div>
+
+      <!-- M6 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 6: Fixed-End String Harmonics</span><span class="zh ui-zh">模型 6：两端固定弦驻波与谐波跃迁</span></h3><span class="badge b-wave">Q7</span></div>
+        <div class="formula-box">f<sub>n</sub> = n · <span class="frac"><span class="top">v</span><span class="bot">2L</span></span> &nbsp;|&nbsp; Nodes: x = k<span class="frac"><span class="top">L</span><span class="bot">n</span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Same string &amp; tension ⇒ constant wave speed <em>v</em>. Always check node coordinates (<em>kL/n</em>) before picking the next harmonic—never blindly assume <em>n → n+1</em>!</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">同弦同拉力下波速 <em>v</em> 恒定。指定点 <em>x=L/4</em> 变波节需 <em>n/4</em> 为整数，故直接从 <em>n=2</em> 跳到 <strong><em>n=4</em></strong>，切勿误答 <em>n=3</em>！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Phase comparison (same loop = in phase; adjacent loops = antiphase / 180° out of phase).</div>
+          <div class="zh-block"><strong>变式预测：</strong>驻波各点相位比较（同波环同相 in phase；相邻波环反相 antiphase）。</div>
+        </div>
+      </div>
+
+      <!-- M7 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 7: White-Light Double Slit</span><span class="zh ui-zh">模型 7：白光杨氏双缝干涉光谱</span></h3><span class="badge b-wave">Q8</span></div>
+        <div class="formula-box">Δy = <span class="frac"><span class="top">λD</span><span class="bot">a</span></span> &nbsp;|&nbsp; w₁ = <span class="frac"><span class="top">(λ<sub>red</sub> − λ<sub>violet</sub>)D</span><span class="bot">a</span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Central fringe is white; 1st-order spectrum has <strong>violet inner</strong> (smaller λ) and <strong>red outer</strong> (larger λ).</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">中央亮纹为白色；两侧彩色条纹<strong>紫在内、红在外</strong>（因 λ<sub>紫</sub> &lt; λ<sub>红</sub>）。</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Diffraction grating (<em>d sin θ = nλ</em>), maximum order <em>n<sub>max</sub> = ⌊d/λ⌋</em>, or spectral overlap.</div>
+          <div class="zh-block"><strong>变式预测：</strong>衍射光栅（<em>d sin θ = nλ</em>）、最大级数取整 <em>⌊d/λ⌋</em> 或二级/三级光谱重叠。</div>
+        </div>
+      </div>
+
+      <!-- M8 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 8: Perpendicular-Face TIR Limit</span><span class="zh ui-zh">模型 8：直角双界面全反射临界折射率</span></h3><span class="badge b-wave">Q9</span></div>
+        <div class="formula-box">sin C = <span class="frac"><span class="top">1</span><span class="bot">n</span></span> &nbsp;|&nbsp; n<sub>max</sub> = √(1 + sin²i)</div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">At perpendicular faces, <em>θ = 90° − r</em> so <em>sin θ = cos r</em>. Combining with <em>sin r = sin i / n</em> eliminates <em>r</em> cleanly (also core to optical fibres!).</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">王牌二级结论：侧壁刚好出射 ⇔ <em>cos r = 1/n</em>，联立顶面 <em>sin r = sin i / n</em> 消去 <em>r</em> 即得 <em>n<sub>max</sub> = √(1+sin²i)</em>！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Optical fibre acceptance angle (core <em>n₁</em>, cladding <em>n₂</em>) or 45°–45°–90° prism.</div>
+          <div class="zh-block"><strong>变式预测：</strong>光纤最大接收角（纤芯 <em>n₁</em>、包层 <em>n₂</em>）或等腰直角棱镜光路图。</div>
+        </div>
+      </div>
+
+      <!-- M9 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 9: Thin Lens Sign Convention</span><span class="zh ui-zh">模型 9：薄透镜判别与实正虚负法则</span></h3><span class="badge b-wave">Q10</span></div>
+        <div class="formula-box"><span class="frac"><span class="top">1</span><span class="bot">u</span></span> + <span class="frac"><span class="top">1</span><span class="bot">v</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> &nbsp;(Real +, Virtual −)</div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Erect &amp; diminished virtual image ⇒ always <strong>concave lens</strong> (<em>v &lt; 0, f &lt; 0</em>). Erect &amp; magnified virtual image ⇒ convex lens (<em>f &gt; 0</em>).</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">正立缩小虚像必为<strong>凹透镜</strong>（<em>v &lt; 0, f &lt; 0</em>）；正立放大虚像才是凸透镜。代入公式漏负号全盘皆错！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Linear magnification <em>m = |v/u|</em> or plotting <em>1/v</em> vs <em>1/u</em> graph to read <em>1/f</em> intercept.</div>
+          <div class="zh-block"><strong>变式预测：</strong>放大率 <em>m = |v/u|</em> 联立求解，或由 <em>1/v – 1/u</em> 图像截距求焦距。</div>
+        </div>
+      </div>
+
+      <!-- M10 -->
+      <div class="model-card">
+        <div class="model-top"><h3><span class="en">Model 10: Induction, Resistivity &amp; Loading</span><span class="zh ui-zh">模型 10：静电感应、电阻实验与非理想电表</span></h3><span class="badge b-elec">Q11–Q13</span></div>
+        <div class="formula-box">R = ρ<span class="frac"><span class="top">L</span><span class="bot">A</span></span> &nbsp;|&nbsp; R<sub>p</sub> = <span class="frac"><span class="top">R · R<sub>V</sub></span><span class="bot">R + R<sub>V</sub></span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Induction relies on distance asymmetry (<em>F<sub>attract</sub> &gt; F<sub>repel</sub></em>). Finite voltmeter resistance lowers parallel resistance → total <em>I ↑</em>, measured <em>V ↓</em>.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">静电感应核心是“近异远同 + 距离差致引力大于斥力”；实际电压表并联拉低等效电阻 → 总电流偏大、电压表读数偏小。</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Non-ideal ammeter in series, or choosing inner vs outer voltmeter connection for high/low <em>R</em>.</div>
+          <div class="zh-block"><strong>变式预测：</strong>电流表内接法 vs 外接法误差比较（大电阻内接、小电阻外接）。</div>
+        </div>
+      </div>
+
+      <!-- M11 -->
+      <div class="model-card" style="border:1.5px solid #fca5a5;">
+        <div class="model-top"><h3><span class="en">Model 11 🔥: Acceleration + Electric Deflection</span><span class="zh ui-zh">模型 11 🔥：带电粒子先加速后偏转</span></h3><span class="badge b-boss">Boss Q14</span></div>
+        <div class="formula-box">½mv² = qV₁ &nbsp;|&nbsp; s<sub>y</sub> = <span class="frac"><span class="top">V₂ L²</span><span class="bot">4DV₁</span></span> ⇒ L = D√<span class="frac"><span class="top">2V₁</span><span class="bot">V₂</span></span></div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Stage 1: energy conservation (<em>qV₁ = ½mv²</em>). Stage 2: horizontal uniform speed + vertical acceleration <em>a<sub>y</sub> = qV₂/mD</em>. Note grazing edge ⇒ <em>s<sub>y</sub> = D/2</em>!</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">两阶段标准解法：先能量守恒求初速，再水平匀速+竖直匀加速类平抛。二级验算公式与 <em>q, m</em> 无关，秒查答案！</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Cathode-ray tube (electrons deflecting opposite to field), exit angle <em>tan α = v<sub>y</sub>/v<sub>x</sub></em>, or proton vs α-particle.</div>
+          <div class="zh-block"><strong>变式预测：</strong>示波管电子偏转（负电荷受力反向！）、求飞出偏转角 <em>tan α = v<sub>y</sub>/v<sub>x</sub></em> 或比较质子与 α 粒子轨迹。</div>
+        </div>
+      </div>
+
+      <!-- M12 -->
+      <div class="model-card" style="border:1.5px solid #fca5a5;">
+        <div class="model-top"><h3><span class="en">Model 12 🔥: 4-Wire Practical Circuit Ladder</span><span class="zh ui-zh">模型 12 🔥：含导线电阻梯形并联网络</span></h3><span class="badge b-boss">Boss Q15</span></div>
+        <div class="formula-box">R<sub>tot</sub> = 2R<sub>w</sub> + [ R<sub>B2</sub> ∥ (R<sub>B1</sub> + 2R<sub>w</sub>) ]</div>
+        <div class="en-block" style="font-size:13.3px; color:var(--text-muted);">Always translate pictorial wiring into a resistor schematic first. Count BOTH supply and return wires (×2). Collapse right-to-left, then unpack currents left-to-right.</div>
+        <div class="zh-block" style="font-size:13.3px; color:var(--text-muted);">破题第一步必画等效电路图！每段供电均有去线+回线（×2）。从最远端逐层向电源合并总阻，再顺推分压分流。</div>
+        <div class="callout c-var" style="margin-top:auto;">
+          <div class="en-block"><strong>Next-Week Variant:</strong> Non-ideal cell with internal resistance <em>r</em> (<em>V = ε − Ir</em>) or power loss in power lines (<em>P<sub>loss</sub> = I²R</em>).</div>
+          <div class="zh-block"><strong>变式预测：</strong>含电源内阻 <em>r</em> 的动态电路（<em>V = ε − Ir</em>）或远距离输电线功率损耗（<em>P<sub>loss</sub> = I²R</em>）。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: FULL WORKED SOLUTIONS & DIAGRAMS ==================== -->
+  <section id="solutions">
+    <div class="sec-head">
+      <h2>
+        <span class="en">✍️ 3. Q1–Q15 Full Worked Solutions &amp; Exam Diagrams</span>
+        <span class="zh ui-zh">✍️ 三、Q1–Q15 全卷细致作答与 14 张标准示意图</span>
+      </h2>
+      <p>
+        <span class="en">Full marking-scheme answers <span class="mark-tag">1M / 1A</span> · HKDSE standard <span class="math">g = 9.81 m s⁻²</span></span>
+        <span class="zh ui-zh">每题附完整分步过程 <span class="mark-tag">1M / 1A</span>、考场作图范例与陷阱预警（按 HKDSE <span class="math">g = 9.81 m s⁻²</span>）</span>
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-btns">
+        <button class="f-btn active" data-filter="all"><span class="en">All 15 Qs (84m)</span><span class="zh ui-zh">全部 15 题 (84分)</span></button>
+        <button class="f-btn" data-filter="heat"><span class="en">🔥 Heat (6m)</span><span class="zh ui-zh">🔥 热学 (6分)</span></button>
+        <button class="f-btn" data-filter="mech"><span class="en">⚙️ Mechanics (18m)</span><span class="zh ui-zh">⚙️ 力学 (18分)</span></button>
+        <button class="f-btn" data-filter="wave"><span class="en">🌊 Waves &amp; Optics (24m)</span><span class="zh ui-zh">🌊 波动光学 (24分)</span></button>
+        <button class="f-btn" data-filter="elec"><span class="en">⚡ Electricity (36m)</span><span class="zh ui-zh">⚡ 电学 (36分)</span></button>
+        <button class="f-btn" data-filter="diag"><span class="en">📐 Required Diagrams</span><span class="zh ui-zh">📐 必画作图题</span></button>
+        <button class="f-btn" data-filter="boss"><span class="en">🚨 Boss &amp; High-Trap</span><span class="zh ui-zh">🚨 压轴与高危题</span></button>
+      </div>
+      <div>
+        <button class="toggle-all-btn" id="toggleAllBtn"><span class="en">Collapse / Expand All</span><span class="zh ui-zh">全部收起 / 展开</span></button>
+      </div>
+    </div>
+
+    <!-- ==================== Q1 ==================== -->
+    <article class="q-card open" id="q1" data-cat="heat">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q1</span>
+          <span class="q-title"><span class="en">Specific Latent Heat of Vaporization — Calculation &amp; Error Analysis</span><span class="zh ui-zh">测量水的汽化比潜热（计算 + 误差方向分析 + 加盖讨论）</span></span>
+          <span class="badge b-heat">Book 1</span>
+          <span class="q-marks">6 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span><strong><span class="en">Given:</span><span class="zh ui-zh">已知：</span></strong> P = 500 W, t = 2 min = 120 s, m₁ = 652.1 g, m₂ = 627.3 g</span>
+          <span><strong><span class="en">Model:</span><span class="zh ui-zh">模型：</span></strong> <span class="en">Latent Heat Error-Direction Model</span><span class="zh ui-zh">比潜热误差方向判定模型</span></span>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap">
+            <span><span class="en">Conceptual Diagram: Open Beaker Heat Loss vs Lid Condensation Back-Drip</span><span class="zh ui-zh">原理示意图：敞口散热损耗 vs 加盖水蒸气冷凝回流</span></span>
+            <span>Visual Aid</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 165" width="520" height="160">
+              <text x="20" y="18" font-size="12" font-weight="700" fill="#1e3a8a">Actual Set-up (Open Beaker)</text>
+              <rect x="45" y="128" width="140" height="24" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="68" y="144" font-size="11" fill="#0f172a" font-weight="600">Balance (Δm)</text>
+              <path d="M68,52 L68,125 L162,125 L162,52" fill="none" stroke="#334155" stroke-width="2"/>
+              <rect x="70" y="78" width="90" height="45" fill="#dbeafe"/>
+              <path d="M110,32 L110,92 C100,96 120,104 110,110 C100,116 120,120 116,118 L116,32" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+              <path d="M64,95 L32,95" stroke="#dc2626" stroke-width="1.8" marker-end="url(#aRed1)"/>
+              <path d="M166,95 L198,95" stroke="#dc2626" stroke-width="1.8" marker-end="url(#aRed1)"/>
+              <text x="14" y="88" font-size="10" fill="#dc2626" font-weight="700">Heat loss</text>
+              <text x="168" y="88" font-size="10" fill="#dc2626" font-weight="700">Heat loss</text>
+              <path d="M92,72 Q88,58 94,45" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <path d="M138,72 Q144,58 136,45" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <text x="128" y="42" font-size="10" fill="#0369a1">Steam escapes</text>
+
+              <text x="295" y="18" font-size="12" font-weight="700" fill="#b91c1c">John's Idea (With Lid — WRONG!)</text>
+              <rect x="315" y="128" width="140" height="24" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <text x="330" y="144" font-size="11" fill="#b91c1c" font-weight="700">Δm MUCH smaller!</text>
+              <path d="M338,52 L338,125 L432,125 L432,52" fill="none" stroke="#334155" stroke-width="2"/>
+              <rect x="340" y="82" width="90" height="41" fill="#dbeafe"/>
+              <rect x="330" y="46" width="110" height="7" rx="2" fill="#64748b"/>
+              <circle cx="358" cy="57" r="3" fill="#0284c7"/>
+              <circle cx="385" cy="57" r="3" fill="#0284c7"/>
+              <circle cx="412" cy="57" r="3" fill="#0284c7"/>
+              <path d="M358,61 L358,78" stroke="#0284c7" stroke-width="1.5" marker-end="url(#aBlue1)"/>
+              <path d="M412,61 L412,78" stroke="#0284c7" stroke-width="1.5" marker-end="url(#aBlue1)"/>
+              <text x="444" y="64" font-size="10.5" fill="#b91c1c" font-weight="700">Steam trapped,</text>
+              <text x="444" y="78" font-size="10.5" fill="#b91c1c" font-weight="700">condenses &amp;</text>
+              <text x="444" y="92" font-size="10.5" fill="#b91c1c" font-weight="700">drips back!</text>
+              <defs>
+                <marker id="aRed1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+                <marker id="aBlue1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Find the specific latent heat of vaporization of water.</span><span class="zh ui-zh">求水的汽化比潜热 l<sub>v</sub>。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Mass of water vaporized: <span class="math">Δm = 652.1 − 627.3 = 24.8 g = 0.0248 kg</span><br>
+              Electrical energy supplied: <span class="math">E = Pt = 500 × (2 × 60) = 60 000 J</span><br>
+              Using <span class="math">E = Δm · l<sub>v</sub></span>: <span class="math">l<sub>v</sub> = <span class="frac"><span class="top">500 × 120</span><span class="bot">0.0248</span></span></span> <span class="mark-tag">1M</span><br>
+              <span class="ans-tag">Answer</span> <span class="math"><strong>l<sub>v</sub> = 2.42 × 10⁶ J kg⁻¹</strong></span> <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              汽化的水质量：<span class="math">Δm = 652.1 − 627.3 = 24.8 g = 0.0248 kg</span>；总电能：<span class="math">E = Pt = 500 × 120 = 60 000 J</span>。<br>
+              代入 <span class="math">l<sub>v</sub> = Pt / Δm = 60 000 / 0.0248</span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">答案</span> <strong>2.42 × 10⁶ J kg⁻¹</strong> <span class="mark-tag">1A</span>。
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Standard value is 2.26 × 10⁶ J kg⁻¹. Suggest two reasons why the value in (a) differs.</span><span class="zh ui-zh">标准值为 2.26 × 10⁶ J kg⁻¹，给出两个实测值偏大的原因。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <em>The experimental value (2.42 × 10⁶) is <strong>larger</strong> than the standard value (2.26 × 10⁶):</em>
+              <ol class="step-list">
+                <li><strong>Energy loss to the surroundings:</strong> Part of the thermal energy supplied by the heater is lost to the surroundings instead of vaporizing water (so less water vaporizes for the same energy <em>Pt</em>). <span class="mark-tag">1A</span></li>
+                <li><strong>Condensation dripping back:</strong> Some steam condenses on the heater / inner wall of the beaker and drips back into the water, making the measured mass loss <em>Δm</em> smaller. <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              <em>先判方向：实测值 2.42×10⁶ &gt; 标准值 2.26×10⁶（<strong>偏大</strong>），故原因必须导致“热能损耗”或“Δm 偏小”：</em>
+              <ol class="step-list">
+                <li><strong>向周围环境散热：</strong>加热器提供的部分能量散失到周围空气中，并未全部用于汽化水。 <span class="mark-tag">1A</span></li>
+                <li><strong>水蒸气冷凝滴回：</strong>部分水蒸气在加热器上部或烧杯内壁冷凝成水滴回烧杯，导致电子秤测得的 Δm 偏小。 <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(c) <span class="en">John suggests covering the beaker with a lid to improve accuracy. Do you agree? Explain briefly.</span><span class="zh ui-zh">John 建议给烧杯加盖以提高准确度，你同意吗？简述理由。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <span class="ans-tag">Answer</span> <strong>No, I do not agree.</strong> <span class="mark-tag">1A</span><br>
+              If covered with a lid, steam cannot escape freely and <strong>condenses on the underside of the lid, dripping back into the beaker</strong>. This makes the measured mass loss <em>Δm</em> much smaller, making the calculated <em>l<sub>v</sub></em> (= <em>Pt / Δm</em>) even larger and <strong>less accurate</strong>. <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              <span class="ans-tag">答案</span> <strong>不同意 (No / Disagree)。</strong> <span class="mark-tag">1A</span><br>
+              加盖会阻挡水蒸气逸出，水蒸气会在盖子内侧<strong>冷凝并滴回烧杯</strong>，导致测得质量变化 Δm 大幅偏小，算出的 <em>l<sub>v</sub></em> 更大、<strong>误差更严重</strong>。 <span class="mark-tag">1A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout c-trap">
+          <div class="callout-title"><span class="en">⚠️ High-Frequency Trap</span><span class="zh ui-zh">⚠️ 高危失分陷阱</span></div>
+          <div class="en-block">Never write <em>"water splashes out"</em> in (b)—splashing increases Δm and makes <em>l<sub>v</sub></em> <strong>smaller</strong>, contradicting the larger result in (a)!</div>
+          <div class="zh-block">切勿在 (b) 问盲背“water splashes out（水花溅出）”！溅出会让 Δm 虚大、使 <em>l<sub>v</sub></em> <strong>偏小</strong>，与本题偏大完全相反！</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q2 ==================== -->
+    <article class="q-card open" id="q2" data-cat="mech diag">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q2</span>
+          <span class="q-title"><span class="en">Ping-Pong Ball in Front of a Fan — Free-Body Diagram &amp; Tension</span><span class="zh ui-zh">风扇吹动悬挂乒乓球（规范受力图 FBD + 绳子拉力）</span></span>
+          <span class="badge b-mech">Book 2</span>
+          <span class="badge b-diag"><span class="en">📐 Required Diagram</span><span class="zh ui-zh">📐 题目要求作图</span></span>
+          <span class="q-marks">4 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span><strong><span class="en">Given:</span><span class="zh ui-zh">已知：</span></strong> m = 5 g = 0.005 kg, θ = 28° to vertical, fan blows air leftwards</span>
+        </div>
+
+        <div class="diagram-panel required">
+          <div class="diagram-cap">
+            <span><span class="en">✅ EXAM MODEL DIAGRAM (Required): Free-Body Diagram of the Ping-Pong Ball</span><span class="zh ui-zh">✅ 考场标准作图（题目要求）：乒乓球受力图 FBD（左为交卷图，右为草稿分解图）</span></span>
+            <span>2 marks</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 215" width="520" height="205">
+              <rect x="8" y="8" width="265" height="198" rx="8" fill="#ffffff" stroke="#eab308" stroke-width="1.5"/>
+              <text x="20" y="28" font-size="12" font-weight="800" fill="#854d0e">Free-Body Diagram (Submit This!)</text>
+              <line x1="145" y1="36" x2="145" y2="112" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <path d="M145,74 A36,36 0 0,1 162,78" fill="none" stroke="#64748b" stroke-width="1.2"/>
+              <text x="149" y="68" font-size="11" fill="#475569" font-weight="600">28°</text>
+              <circle cx="145" cy="112" r="10" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="145" cy="112" r="2.2" fill="#0f172a"/>
+              <line x1="145" y1="112" x2="180" y2="46" stroke="#059669" stroke-width="2.6" marker-end="url(#arrG2)"/>
+              <text x="184" y="54" font-size="12.5" font-weight="700" fill="#059669">Tension, T</text>
+              <line x1="145" y1="112" x2="145" y2="186" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arrB2)"/>
+              <text x="152" y="182" font-size="12.5" font-weight="700" fill="#2563eb">Weight, W (mg)</text>
+              <line x1="145" y1="112" x2="62" y2="112" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arrR2)"/>
+              <text x="18" y="102" font-size="11.5" font-weight="700" fill="#dc2626">Force by air /</text>
+              <text x="18" y="116" font-size="11.5" font-weight="700" fill="#dc2626">Wind force, F</text>
+
+              <rect x="290" y="8" width="242" height="198" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="302" y="28" font-size="12" font-weight="700" fill="#334155">Force Resolution (Rough Work Only)</text>
+              <line x1="395" y1="125" x2="395" y2="55" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrG2)"/>
+              <line x1="395" y1="125" x2="435" y2="125" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrG2)"/>
+              <line x1="395" y1="125" x2="432" y2="55" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arrK2)"/>
+              <line x1="395" y1="125" x2="395" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#arrB2)"/>
+              <line x1="395" y1="125" x2="352" y2="125" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR2)"/>
+              <text x="330" y="64" font-size="11.5" fill="#059669" font-weight="700">T cos 28°</text>
+              <text x="438" y="129" font-size="11.5" fill="#059669" font-weight="700">T sin 28°</text>
+              <text x="436" y="60" font-size="11.5" fill="#0f172a" font-weight="700">T</text>
+              <text x="401" y="185" font-size="11.5" fill="#2563eb" font-weight="700">mg</text>
+              <text x="332" y="120" font-size="11.5" fill="#dc2626" font-weight="700">F</text>
+              <text x="302" y="198" font-size="10.5" fill="#64748b">Vertical balance: T cos 28° = mg</text>
+              <defs>
+                <marker id="arrG2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+                <marker id="arrB2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                <marker id="arrR2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+                <marker id="arrK2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker>
+              </defs>
+            </svg>
+          </div>
+          <div class="diagram-note">
+            <span class="en-block"><strong>FBD Marking Rule:</strong> Draw all 3 real forces with straight arrows from the ball and clear labels. Never draw resolved components on the FBD itself.</span>
+            <span class="zh-block"><strong>HKDSE 作图规范：</strong>3 个真实力均须从球心/球体出发并标明英文名称，绝不在 FBD 上叠加虚线分力，防止被扣“多画力”分。</span>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span><span class="en">Find the tension in the thread.</span><span class="zh ui-zh">计算绳子拉力 T。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Convert mass: <span class="math">m = 5 g = 0.005 kg</span>. Balancing vertical forces:<br>
+              <span class="math">T cos 28° = mg</span> <span class="mark-tag">1M</span> ⇒ <span class="math">T = <span class="frac"><span class="top">0.005 × 9.81</span><span class="bot">cos 28°</span></span></span><br>
+              <span class="ans-tag">Answer</span> <span class="math"><strong>T = 0.0556 N</strong></span> <span class="mark-tag">1A</span> <span style="font-size:12.5px; color:var(--text-light);">(0.0566 N if g = 10)</span>
+            </div>
+            <div class="zh-block">
+              先换算单位 <span class="math">m = 5 g = 0.005 kg</span>，竖直方向平衡：<span class="math">T cos 28° = mg</span> <span class="mark-tag">1M</span> ⇒ <span class="math">T = (0.005 × 9.81) / cos 28°</span> = <span class="ans-tag">答案</span> <strong>0.0556 N</strong> <span class="mark-tag">1A</span>（若取 g=10 为 0.0566 N）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q3 ==================== -->
+    <article class="q-card open" id="q3" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q3</span>
+          <span class="q-title"><span class="en">Water Fountain — Ejection Speed &amp; Force Exerted on a Wall</span><span class="zh ui-zh">喷泉竖直水柱速度 &amp; 水平水柱对墙壁的作用力</span></span>
+          <span class="badge b-mech">Book 2</span>
+          <span class="q-marks">5 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip">
+          <span><strong><span class="en">Given:</span><span class="zh ui-zh">已知：</span></strong> Δm/Δt = 0.4 kg s⁻¹, h = 0.9 m</span>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Conceptual Diagram: Vertical Projection vs Horizontal Impact on Wall</span><span class="zh ui-zh">原理示意图：竖直上抛水柱 vs 水平射向墙壁（不计反弹）</span></span><span>Visual Aid</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 520 140" width="500" height="135">
+              <text x="20" y="18" font-size="12" font-weight="700" fill="#1e3a8a">(a) Vertical Ejection</text>
+              <line x1="30" y1="124" x2="180" y2="124" stroke="#475569" stroke-width="2"/>
+              <rect x="92" y="114" width="16" height="10" fill="#334155"/>
+              <line x1="100" y1="114" x2="100" y2="38" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="100" cy="36" r="4" fill="#0284c7"/>
+              <text x="112" y="40" font-size="11" fill="#0f172a" font-weight="600">Top: v = 0</text>
+              <line x1="65" y1="114" x2="65" y2="38" stroke="#64748b" stroke-dasharray="3,2"/>
+              <text x="26" y="80" font-size="11" fill="#475569" font-weight="700">h = 0.9 m</text>
+              <text x="114" y="114" font-size="11" fill="#dc2626" font-weight="700">u = 4.20 m s⁻¹</text>
+
+              <text x="265" y="18" font-size="12" font-weight="700" fill="#1e3a8a">(b) Horizontal Jet on Wall (No Splash Back)</text>
+              <rect x="442" y="28" width="16" height="96" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+              <text x="464" y="80" font-size="11" font-weight="700" fill="#334155">Wall</text>
+              <rect x="275" y="66" width="22" height="14" fill="#334155"/>
+              <line x1="297" y1="73" x2="440" y2="73" stroke="#0284c7" stroke-width="6"/>
+              <line x1="439" y1="73" x2="439" y2="122" stroke="#0284c7" stroke-width="4" stroke-dasharray="4,2"/>
+              <text x="305" y="60" font-size="11" fill="#0369a1" font-weight="700">u = 4.20 m s⁻¹, Δm/Δt = 0.4 kg s⁻¹</text>
+              <line x1="438" y1="90" x2="380" y2="90" stroke="#dc2626" stroke-width="2" marker-end="url(#aRed3)"/>
+              <text x="322" y="106" font-size="10.5" fill="#dc2626" font-weight="700">F_wall on water (left)</text>
+              <text x="394" y="122" font-size="10.5" fill="#0369a1">v_x = 0</text>
+              <defs><marker id="aRed3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker></defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Estimate the speed at which the water is ejected.</span><span class="zh ui-zh">估算水喷出时的速率 u。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Using <span class="math">v² = u² + 2as</span> with <span class="math">v = 0, a = −9.81 m s⁻², s = 0.9 m</span> (or <span class="math">½mu² = mgh</span>):<br>
+              <span class="math">u = √(2 × 9.81 × 0.9)</span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">Answer</span> <span class="math"><strong>u = 4.20 m s⁻¹</strong></span> <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              由最高点 <span class="math">v = 0</span> 及 <span class="math">v² = u² − 2gh</span>（或机械能守恒 <span class="math">½mu² = mgh</span>）：<span class="math">u = √(2 × 9.81 × 0.9)</span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">答案</span> <strong>4.20 m s⁻¹</strong> <span class="mark-tag">1A</span>（g=10 时为 4.24 m s⁻¹）。
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Estimate the horizontal force exerted on the wall, neglecting splash back.</span><span class="zh ui-zh">水平射向墙壁且不计反弹，估算水对墙的作用力。</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Take direction towards the wall as positive; final horizontal velocity <span class="math">v = 0</span>.<br>
+              By Newton's 2nd Law, force by wall on water: <span class="math">F = (Δm/Δt)(v − u) = 0.4 × (0 − 4.202) = −1.68 N</span> <span class="mark-tag">1M+1M</span><br>
+              By Newton's 3rd Law, force exerted <strong>on the wall</strong> is <span class="ans-tag">Answer</span> <strong>1.68 N</strong> (towards the wall). <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              不计反弹则水平末速度 <span class="math">v = 0</span>。由牛顿第二定律，墙对水的阻力大小 <span class="math">F = (Δm/Δt)|v − u| = 0.4 × 4.202 = 1.68 N</span> <span class="mark-tag">2M</span>；由牛顿第三定律，水对墙的作用力大小为 <span class="ans-tag">答案</span> <strong>1.68 N</strong>（方向指向墙壁）<span class="mark-tag">1A</span>。（若题目改成原速反弹，力翻倍为 3.36 N！）
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q4 ==================== -->
+    <article class="q-card open" id="q4" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q4</span>
+          <span class="q-title"><span class="en">Potter's Wheel — Rotational Frequency &amp; Centripetal Acceleration</span><span class="zh ui-zh">陶艺转盘匀速圆周运动（频率与向心加速度）</span></span>
+          <span class="badge b-mech">Book 2</span>
+          <span class="q-marks">4 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span><strong><span class="en">Given:</span><span class="zh ui-zh">已知：</span></strong> 180 cycles in 1 minute (60 s); r = 10 cm = 0.10 m</span></div>
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">What is the frequency of rotation (in Hz)?</span><span class="zh ui-zh">求转动频率 f（单位 Hz）。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block"><span class="math">f = <span class="frac"><span class="top">180</span><span class="bot">60</span></span></span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">Answer</span> <span class="math"><strong>f = 3 Hz</strong></span> <span class="mark-tag">1A</span></div>
+            <div class="zh-block">1 分钟 = 60 s：<span class="math">f = 180 / 60</span> <span class="mark-tag">1M</span> = <span class="ans-tag">答案</span> <strong>3 Hz</strong> <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Centripetal acceleration at r = 10 cm from the axis.</span><span class="zh ui-zh">求距转轴 10 cm 处的向心加速度 a<sub>c</sub>。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">Convert <span class="math">r = 0.10 m</span>, <span class="math">ω = 2πf = 6π rad s⁻¹</span>.<br><span class="math">a<sub>c</sub> = ω²r = (2π × 3)² × 0.10 = 3.6π²</span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">Answer</span> <span class="math"><strong>35.5 m s⁻²</strong></span> <span class="mark-tag">1A</span></div>
+            <div class="zh-block">换算 <span class="math">r = 0.10 m</span>，角速度 <span class="math">ω = 2πf = 6π rad s⁻¹</span>，向心加速度 <span class="math">a<sub>c</sub> = ω²r = (6π)² × 0.10</span> <span class="mark-tag">1M</span> = <span class="ans-tag">答案</span> <strong>35.5 m s⁻²</strong> <span class="mark-tag">1A</span>。（防错：勿漏乘 2π，勿忘 cm→m！）</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q5 ==================== -->
+    <article class="q-card open" id="q5" data-cat="mech">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q5</span>
+          <span class="q-title"><span class="en">Sun–Moon–Earth Triangle — Gravitational Forces &amp; Resultant Vector</span><span class="zh ui-zh">日-月-地直角三角形万有引力与合力矢量计算</span></span>
+          <span class="badge b-mech">Book 2</span>
+          <span class="q-marks">5 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>M<sub>S</sub>=1.99×10³⁰ kg, M<sub>E</sub>=5.97×10²⁴ kg, M<sub>M</sub>=7.35×10²² kg, r<sub>SM</sub>=1.5×10¹¹ m, r<sub>EM</sub>=3.84×10⁸ m</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Vector Addition Diagram: Gravitational Forces Acting on the Moon</span><span class="zh ui-zh">矢量合成示意图：太阳与地球对月球的垂直引力合成</span></span><span>Visual Working</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 155" width="440" height="150">
+              <circle cx="58" cy="46" r="16" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+              <text x="45" y="78" font-size="11" font-weight="700" fill="#854d0e">Sun</text>
+              <circle cx="365" cy="46" r="7" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+              <text x="378" y="48" font-size="11.5" font-weight="700" fill="#0f172a">Moon</text>
+              <circle cx="365" cy="132" r="11" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.5"/>
+              <text x="382" y="136" font-size="11" font-weight="700" fill="#1e40af">Earth</text>
+              <line x1="358" y1="46" x2="185" y2="46" stroke="#ea580c" stroke-width="2.6" marker-end="url(#aO5)"/>
+              <text x="205" y="36" font-size="11.5" font-weight="700" fill="#ea580c">F_S = 4.34 × 10²⁰ N</text>
+              <line x1="365" y1="53" x2="365" y2="112" stroke="#2563eb" stroke-width="2.6" marker-end="url(#aB5)"/>
+              <text x="373" y="92" font-size="11" font-weight="700" fill="#2563eb">F_E = 1.98 × 10²⁰ N</text>
+              <line x1="185" y1="46" x2="185" y2="112" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="365" y1="112" x2="185" y2="112" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="365" y1="46" x2="188" y2="111" stroke="#dc2626" stroke-width="2.8" marker-end="url(#aR5)"/>
+              <text x="194" y="136" font-size="12" font-weight="800" fill="#dc2626">F_res = 4.77 × 10²⁰ N</text>
+              <path d="M315,46 A50,50 0 0,0 321,62" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="266" y="64" font-size="11.5" font-weight="700" fill="#dc2626">θ = 24.6°</text>
+              <defs>
+                <marker id="aO5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ea580c"/></marker>
+                <marker id="aB5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                <marker id="aR5" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Gravitational force on Moon by Sun</span><span class="zh ui-zh">太阳对月球的万有引力 F<sub>S</sub></span> &nbsp;|&nbsp; (b) <span class="en">by Earth</span><span class="zh ui-zh">地球对月球的万有引力 F<sub>E</sub></span></span><span>(2 + 1)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <strong>(a)</strong> <span class="math">F<sub>S</sub> = <span class="frac"><span class="top">(6.67×10⁻¹¹)(1.99×10³⁰)(7.35×10²²)</span><span class="bot">(1.5×10¹¹)²</span></span></span> <span class="mark-tag">1M</span> = <strong>4.34 × 10²⁰ N</strong> (towards Sun) <span class="mark-tag">1A</span><br>
+              <strong>(b)</strong> <span class="math">F<sub>E</sub> = <span class="frac"><span class="top">(6.67×10⁻¹¹)(5.97×10²⁴)(7.35×10²²)</span><span class="bot">(3.84×10⁸)²</span></span></span> = <strong>1.98 × 10²⁰ N</strong> (towards Earth) <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              直接套用 <span class="math">F = GMm / r²</span>（分母切勿漏平方！）：(a) <strong>4.34 × 10²⁰ N</strong>（向左指向太阳）；(b) <strong>1.98 × 10²⁰ N</strong>（向下指向地球）。
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(c) <span class="en">Resultant gravitational force (magnitude and direction).</span><span class="zh ui-zh">求月球所受合力（大小与方向）。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Since <em>F<sub>S</sub></em> ⊥ <em>F<sub>E</sub></em>:<br>
+              Magnitude: <span class="math">F<sub>res</sub> = √((4.336)² + (1.985)²) × 10²⁰ = <strong>4.77 × 10²⁰ N</strong></span> <span class="mark-tag">1A</span><br>
+              Direction: <span class="math">θ = tan⁻¹(1.985 / 4.336) = <strong>24.6°</strong></span> below the Moon-to-Sun line (towards the Earth side). <span class="mark-tag">1A</span>
+            </div>
+            <div class="zh-block">
+              两力垂直，勾股定理得合力大小 <strong>4.77 × 10²⁰ N</strong> <span class="mark-tag">1A</span>；由 <span class="math">tan θ = F<sub>E</sub>/F<sub>S</sub></span> 得 <strong>θ = 24.6°</strong>，方向在“月球指向太阳连线”<strong>下方 24.6°</strong>（偏向地球一侧）<span class="mark-tag">1A</span>。<strong>注意：漏写方向直接扣 1 分！</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q6 ==================== -->
+    <article class="q-card open" id="q6" data-cat="wave diag">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q6</span>
+          <span class="q-title"><span class="en">Ripple Tank 3-Region Refraction Sketch &amp; Beach Wave Parallelism</span><span class="zh ui-zh">水波槽三区折射作图 + 海浪平行岸边抵达解释</span></span>
+          <span class="badge b-wave">Book 3</span>
+          <span class="badge b-diag"><span class="en">📐 Required Sketch</span><span class="zh ui-zh">📐 题目要求作图</span></span>
+          <span class="q-marks">5 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span><strong><span class="en">Depth:</span><span class="zh ui-zh">水深：</span></strong> Region A (deepest) &gt; Region B &gt; Region C (shallowest)</span></div>
+
+        <div class="diagram-panel required">
+          <div class="diagram-cap">
+            <span><span class="en">✅ EXAM MODEL SKETCH (Required by Q6(a)): Wavefront Pattern in Regions A, B and C</span><span class="zh ui-zh">✅ 考场标准作图（Q6(a) 必画）：A → B → C 三区水波折射波前图</span></span>
+            <span>1 mark sketch + 1 mark naming</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 205" width="520" height="198">
+              <rect x="20" y="18" width="165" height="162" fill="#f8fafc" stroke="#cbd5e1"/>
+              <rect x="185" y="18" width="165" height="162" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+              <rect x="350" y="18" width="170" height="162" fill="#dbeafe" stroke="#cbd5e1"/>
+              <line x1="185" y1="18" x2="185" y2="180" stroke="#0f172a" stroke-width="2"/>
+              <line x1="350" y1="18" x2="350" y2="180" stroke="#0f172a" stroke-width="2"/>
+              <line x1="150" y1="95" x2="225" y2="95" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="315" y1="128" x2="395" y2="128" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <text x="192" y="90" font-size="9.5" fill="#64748b">normal</text>
+              <text x="358" y="123" font-size="9.5" fill="#64748b">normal</text>
+
+              <line x1="40" y1="28" x2="185" y2="95" stroke="#dc2626" stroke-width="2" marker-end="url(#aR6)"/>
+              <line x1="46" y1="62" x2="72" y2="20" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="74" y1="75" x2="100" y2="33" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="102" y1="88" x2="128" y2="46" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="130" y1="101" x2="156" y2="59" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="158" y1="114" x2="185" y2="72" stroke="#1d4ed8" stroke-width="2"/>
+
+              <line x1="185" y1="95" x2="350" y2="128" stroke="#dc2626" stroke-width="2" marker-end="url(#aR6)"/>
+              <line x1="185" y1="72" x2="195" y2="122" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="208" y1="66" x2="220" y2="126" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="232" y1="71" x2="244" y2="131" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="256" y1="76" x2="268" y2="136" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="280" y1="81" x2="292" y2="141" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="304" y1="86" x2="316" y2="146" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="328" y1="91" x2="340" y2="151" stroke="#1d4ed8" stroke-width="2"/>
+
+              <line x1="350" y1="128" x2="495" y2="142" stroke="#dc2626" stroke-width="2" marker-end="url(#aR6)"/>
+              <line x1="350" y1="96" x2="356" y2="156" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="366" y1="98" x2="372" y2="158" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="382" y1="100" x2="388" y2="160" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="398" y1="102" x2="404" y2="162" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="414" y1="104" x2="420" y2="164" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="430" y1="106" x2="436" y2="166" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="446" y1="108" x2="452" y2="168" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="462" y1="110" x2="468" y2="170" stroke="#1d4ed8" stroke-width="2"/>
+
+              <text x="48" y="196" font-size="11" font-weight="700" fill="#0f172a">Region A (Deep: λ_A largest)</text>
+              <text x="208" y="196" font-size="11" font-weight="700" fill="#0f172a">Region B (λ_B smaller)</text>
+              <text x="364" y="196" font-size="11" font-weight="700" fill="#1e40af">Region C (Shallow: λ_C smallest)</text>
+              <defs><marker id="aR6" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker></defs>
+            </svg>
+          </div>
+          <div class="diagram-note">
+            <span class="en-block"><strong>3 Drawing Criteria:</strong> (1) Wavelength decreases (<span class="math">λ<sub>A</sub> &gt; λ<sub>B</sub> &gt; λ<sub>C</sub></span>); (2) Ray bends towards normal at both boundaries; (3) Wavefronts stay perpendicular to rays and continuous across boundaries.</span>
+            <span class="zh-block"><strong>三大作图踩分点：</strong>① 波前间距逐区变密（λ<sub>A</sub> &gt; λ<sub>B</sub> &gt; λ<sub>C</sub>）；② 传播方向两次向水平法线偏折；③ 交界处波前不断开且始终垂直波线。</span>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Sketch &amp; name the phenomenon.</span><span class="zh ui-zh">作图并命名现象。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">Correct wavefront sketch as above <span class="mark-tag">1A</span>; Phenomenon: <span class="ans-tag">Answer</span> <strong>Refraction</strong> <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block">按上图画出 B、C 两区折射波前 <span class="mark-tag">1A</span>；现象名称：<span class="ans-tag">答案</span> <strong>Refraction（折射）</strong> <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Why do water waves always arrive at a beach nearly parallel to it?</span><span class="zh ui-zh">为什么海浪总是几乎平行于海滩到达？</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <ol class="step-list">
+                <li>As water waves approach the shore, the water becomes <strong>progressively shallower</strong>, so the <strong>wave speed decreases</strong> (and wavelength decreases). <span class="mark-tag">1A</span></li>
+                <li>The waves <strong>refract (bend) continuously towards the normal</strong> (the part of each wavefront closer to shore slows down first while the offshore part travels faster). <span class="mark-tag">1A</span></li>
+                <li>Hence, the wavefronts turn until they arrive <strong>nearly parallel to the beach / shoreline</strong>. <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              <ol class="step-list">
+                <li>海浪靠近海岸时水深<strong>逐渐变浅</strong>，导致<strong>波速（与波长）减小</strong>。 <span class="mark-tag">1A</span></li>
+                <li>水波<strong>持续向法线偏折（折射）</strong>（靠岸一侧波前先减速，远海一侧仍较快）。 <span class="mark-tag">1A</span></li>
+                <li>因此波前不断转向，最终<strong>几乎平行于海岸线/沙滩</strong>抵达。 <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q7 ==================== -->
+    <article class="q-card open" id="q7" data-cat="wave boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q7</span>
+          <span class="q-title"><span class="en">Stationary Wave on a String — Period &amp; Harmonic Jump Making P a Node</span><span class="zh ui-zh">弦上驻波周期计算 &amp; 增频使波腹 P 变为波节</span></span>
+          <span class="badge b-wave">Book 3</span>
+          <span class="badge b-boss"><span class="en">High-Trap (b)</span><span class="zh ui-zh">高危易错 (b)</span></span>
+          <span class="q-marks">4 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>v = 0.4 m s⁻¹, L = 50 cm = 0.50 m, 2 loops shown (n = 2), P is at x = L/4 = 12.5 cm</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Harmonic Comparison Diagram: Why n = 3 Fails and f₁ Must Jump to n = 4!</span><span class="zh ui-zh">谐波对比图：为什么 n = 3 不满足、必须直接跳到 n = 4！</span></span><span>Visual Proof</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 195" width="520" height="190">
+              <line x1="150" y1="12" x2="150" y2="185" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <text x="132" y="193" font-size="10.5" fill="#dc2626" font-weight="700">x_P = L/4</text>
+              <text x="12" y="38" font-size="11.5" font-weight="700" fill="#1e3a8a">Original (n=2)</text>
+              <text x="12" y="52" font-size="10.5" fill="#475569">f = 0.8 Hz</text>
+              <line x1="90" y1="42" x2="330" y2="42" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <path d="M90,42 Q150,74 210,42 Q270,10 330,42" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+              <circle cx="150" cy="58" r="4" fill="#dc2626"/>
+              <text x="345" y="46" font-size="11" fill="#1e3a8a" font-weight="600">λ = L = 0.50 m → P is Antinode</text>
+
+              <text x="12" y="98" font-size="11.5" font-weight="700" fill="#b45309">Trap (n=3)</text>
+              <text x="12" y="112" font-size="10.5" fill="#b45309">f = 1.2 Hz ✗</text>
+              <line x1="90" y1="102" x2="330" y2="102" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <path d="M90,102 Q130,130 170,102 Q210,74 250,102 Q290,130 330,102" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+              <circle cx="150" cy="113" r="4" fill="#d97706"/>
+              <text x="345" y="106" font-size="11" fill="#b45309" font-weight="700">Nodes at L/3, 2L/3 → P is NOT a node!</text>
+
+              <text x="12" y="156" font-size="11.5" font-weight="700" fill="#047857">Next Match (n=4)</text>
+              <text x="12" y="170" font-size="10.5" fill="#047857" font-weight="700">f₁ = 1.6 Hz ✓</text>
+              <line x1="90" y1="160" x2="330" y2="160" stroke="#94a3b8" stroke-dasharray="3,3"/>
+              <path d="M90,160 Q120,184 150,160 Q180,136 210,160 Q240,184 270,160 Q300,136 330,160" fill="none" stroke="#047857" stroke-width="2.4"/>
+              <circle cx="150" cy="160" r="4.5" fill="#dc2626"/>
+              <text x="345" y="164" font-size="11" fill="#047857" font-weight="700">λ₁ = 0.25 m → P IS A NODE!</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Find the period of the stationary wave.</span><span class="zh ui-zh">求驻波的周期 T。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">From the figure, <span class="math">λ = L = 0.50 m</span>. Using <span class="math">T = λ / v = 0.50 / 0.4</span> <span class="mark-tag">1M</span> ⇒ <span class="ans-tag">Answer</span> <strong>T = 1.25 s</strong> (f = 0.8 Hz) <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block">图中全弦含 2 个波环，故 <span class="math">λ = L = 0.50 m</span>；<span class="math">f = v/λ = 0.4/0.50 = 0.8 Hz</span> ⇒ <span class="math">T = 1/f</span> <span class="mark-tag">1M</span> = <span class="ans-tag">答案</span> <strong>1.25 s</strong> <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Gradually increase frequency to f₁ so that P becomes a node. Find f₁.</span><span class="zh ui-zh">逐渐增大频率至 f₁ 使 P 点成为波节，求 f₁。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Point P is at <span class="math">x<sub>P</sub> = L/4 = 0.125 m</span> from the vibrator. The lowest higher-frequency harmonic with a node at L/4 is the 4th harmonic (<span class="math">n = 4</span>, 4 loops), so:<br>
+              <span class="math">λ₁ / 2 = 0.125 m ⇒ λ₁ = 0.25 m</span> <span class="mark-tag">1M</span> ⇒ <span class="math">f₁ = v / λ₁ = 0.4 / 0.25</span> = <span class="ans-tag">Answer</span> <strong>1.6 Hz</strong> <span class="mark-tag">1A</span>.
+            </div>
+            <div class="zh-block">
+              P 点位于左端 <span class="math">L/4 = 0.125 m</span> 处。要使振动器到 P 间刚好容纳最小整数个半波长，取 <span class="math">λ₁/2 = 0.125 m ⇒ λ₁ = 0.25 m</span>（即第 4 谐波 <strong>n = 4</strong>）<span class="mark-tag">1M</span>，故 <span class="math">f₁ = 0.4 / 0.25</span> = <span class="ans-tag">答案</span> <strong>1.6 Hz</strong> <span class="mark-tag">1A</span>。（陷阱：n=3 时波节在 L/3 与 2L/3，P 点不是波节！）
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q8 ==================== -->
+    <article class="q-card open" id="q8" data-cat="wave">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q8</span>
+          <span class="q-title"><span class="en">Young's Double-Slit Experiment with White Light — First-Order Spectrum Width</span><span class="zh ui-zh">白光杨氏双缝干涉（红紫波长与一级光谱宽度）</span></span>
+          <span class="badge b-wave">Book 3</span>
+          <span class="q-marks">6 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>c = 3×10⁸ m s⁻¹, f<sub>red</sub> = 4.3×10¹⁴ Hz, f<sub>violet</sub> = 7.5×10¹⁴ Hz, a = 1×10⁻⁴ m, D = 2 m</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Interference Screen Diagram: Central White Fringe &amp; 1st-Order Spectrum</span><span class="zh ui-zh">光屏条纹示意图：中央白色亮纹与一级彩色光谱（紫在内、红在外）</span></span><span>Visual Aid</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 500 120" width="480" height="115">
+              <defs>
+                <linearGradient id="specL" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="35%" stop-color="#2563eb"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+                <linearGradient id="specR" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="35%" stop-color="#2563eb"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+              </defs>
+              <rect x="20" y="20" width="460" height="44" rx="5" fill="#0f172a"/>
+              <rect x="242" y="20" width="16" height="44" fill="#ffffff"/>
+              <rect x="105" y="20" width="65" height="44" fill="url(#specL)"/>
+              <rect x="330" y="20" width="65" height="44" fill="url(#specR)"/>
+              <line x1="250" y1="68" x2="250" y2="112" stroke="#64748b" stroke-dasharray="3,2"/>
+              <line x1="330" y1="68" x2="330" y2="94" stroke="#7c3aed" stroke-dasharray="3,2"/>
+              <line x1="395" y1="68" x2="395" y2="112" stroke="#dc2626" stroke-dasharray="3,2"/>
+              <line x1="250" y1="86" x2="330" y2="86" stroke="#7c3aed" stroke-width="1.6"/>
+              <text x="262" y="82" font-size="10.5" fill="#7c3aed" font-weight="700">y_V = 8.00 mm</text>
+              <line x1="250" y1="106" x2="395" y2="106" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="285" y="102" font-size="10.5" fill="#dc2626" font-weight="700">y_R = 13.95 mm</text>
+              <line x1="330" y1="14" x2="395" y2="14" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="320" y="11" font-size="10.5" fill="#0f172a" font-weight="800">Width = 5.95 mm</text>
+              <text x="215" y="11" font-size="10" fill="#475569" font-weight="700">Central White</text>
+              <text x="333" y="45" font-size="10" fill="#fff" font-weight="700">V</text>
+              <text x="382" y="45" font-size="10" fill="#fff" font-weight="700">R</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Find the wavelengths of red and violet light.</span><span class="zh ui-zh">求红光与紫光的波长。</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">Using <span class="math">λ = c / f</span> <span class="mark-tag">1M</span>: <span class="math">λ<sub>red</sub> = (3×10⁸)/(4.3×10¹⁴) = <strong>6.98 × 10⁻⁷ m</strong></span> <span class="mark-tag">1A</span>; <span class="math">λ<sub>violet</sub> = (3×10⁸)/(7.5×10¹⁴) = <strong>4.00 × 10⁻⁷ m</strong></span> <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block">由 <span class="math">λ = c / f</span> <span class="mark-tag">1M</span> 得：红光 <strong>6.98 × 10⁻⁷ m</strong> (698 nm) <span class="mark-tag">1A</span>，紫光 <strong>4.00 × 10⁻⁷ m</strong> (400 nm) <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Find the width of the first-order spectrum.</span><span class="zh ui-zh">求一级光谱的宽度。</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Using <span class="math">Δy = λD / a</span> <span class="mark-tag">1M</span>: <span class="math">y<sub>red</sub> = (6.977×10⁻⁷ × 2)/(1×10⁻⁴) = 0.01395 m</span>; <span class="math">y<sub>violet</sub> = (4.00×10⁻⁷ × 2)/(1×10⁻⁴) = 0.00800 m</span> <span class="mark-tag">1M</span>.<br>
+              Width <span class="math">w = y<sub>red</sub> − y<sub>violet</sub> = 0.01395 − 0.00800</span> = <span class="ans-tag">Answer</span> <strong>5.95 × 10⁻³ m</strong> (<strong>5.95 mm</strong>) <span class="mark-tag">1A</span>.
+            </div>
+            <div class="zh-block">
+              一级亮纹距中央白纹距离为 <span class="math">y = λD/a</span> <span class="mark-tag">1M</span>：红光 13.95 mm，紫光 8.00 mm <span class="mark-tag">1M</span>；一级光谱宽度 = <span class="math">13.95 − 8.00</span> = <span class="ans-tag">答案</span> <strong>5.95 mm (5.95 × 10⁻³ m)</strong> <span class="mark-tag">1A</span>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q9 ==================== -->
+    <article class="q-card open" id="q9" data-cat="wave boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q9</span>
+          <span class="q-title"><span class="en">Rectangular Glass Block — Total Internal Reflection &amp; Maximum Refractive Index</span><span class="zh ui-zh">矩形玻璃砖侧面全反射判定 &amp; 最大折射率推导</span></span>
+          <span class="badge b-wave">Book 3</span>
+          <span class="badge b-boss"><span class="en">Hard Part (b)</span><span class="zh ui-zh">b问拔高</span></span>
+          <span class="q-marks">5 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>i = 60°, n = 1.52</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Annotated Ray Diagram: Refraction at Top Face &amp; Total Internal Reflection at A</span><span class="zh ui-zh">光路分析图：顶面折射与 A 点全反射（θ = 55.3° &gt; C = 41.1°）</span></span><span>Visual Working</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 460 190" width="440" height="182">
+              <rect x="115" y="52" width="245" height="118" fill="#f5f3ff" stroke="#334155" stroke-width="2"/>
+              <text x="308" y="162" font-size="11" fill="#475569" font-weight="700">glass (n=1.52)</text>
+              <text x="318" y="182" font-size="11" fill="#475569">air</text>
+              <line x1="190" y1="12" x2="190" y2="112" stroke="#64748b" stroke-dasharray="4,3"/>
+              <line x1="72" y1="126" x2="178" y2="126" stroke="#64748b" stroke-dasharray="4,3"/>
+              <line x1="275" y1="6" x2="190" y2="52" stroke="#dc2626" stroke-width="2.4" marker-end="url(#aR9)"/>
+              <line x1="190" y1="52" x2="115" y2="126" stroke="#dc2626" stroke-width="2.4" marker-end="url(#aR9)"/>
+              <line x1="115" y1="126" x2="159" y2="170" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#aP9)"/>
+              <text x="197" y="34" font-size="11.5" font-weight="700" fill="#0f172a">60°</text>
+              <text x="166" y="88" font-size="11.5" font-weight="700" fill="#0f172a">r = 34.7°</text>
+              <text x="122" y="120" font-size="11.5" font-weight="700" fill="#7c3aed">θ = 55.3° &gt; C (41.1°)</text>
+              <text x="98" y="140" font-size="12" font-weight="800" fill="#dc2626">A</text>
+              <text x="166" y="160" font-size="10.5" font-weight="700" fill="#7c3aed">TIR occurs!</text>
+              <defs>
+                <marker id="aR9" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+                <marker id="aP9" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7c3aed"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Will the light ray emerge at A? Justify with calculation.</span><span class="zh ui-zh">光线能否从 A 点射出？计算证明。</span></span><span>(4)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <ol class="step-list">
+                <li>Snell's Law at top face: <span class="math">sin 60° = 1.52 sin r ⇒ r = <strong>34.7°</strong></span> <span class="mark-tag">1M+1A</span></li>
+                <li>Geometry at side A: <span class="math">θ = 90° − 34.73° = <strong>55.3°</strong></span></li>
+                <li>Critical angle of glass–air: <span class="math">C = sin⁻¹(1/1.52) = <strong>41.1°</strong></span> <span class="mark-tag">1M</span></li>
+                <li><span class="ans-tag">Answer</span> <strong>No.</strong> Since light travels from glass (optically denser) to air (less dense) and <span class="math">θ (55.3°) &gt; C (41.1°)</span>, <strong>total internal reflection (TIR)</strong> occurs at A. <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              ① 顶面折射 <span class="math">sin 60° = 1.52 sin r ⇒ r = 34.7°</span> <span class="mark-tag">2</span>；② 几何关系得侧面入射角 <span class="math">θ = 90° − 34.73° = 55.3°</span>；③ 临界角 <span class="math">C = sin⁻¹(1/1.52) = 41.1°</span> <span class="mark-tag">1</span>；④ 因光由光密到光疏且 <span class="math">θ (55.3°) &gt; C (41.1°)</span>，在 A 点发生<strong>全反射 (TIR)</strong>，故<strong>不会射出 (No)</strong> <span class="mark-tag">1</span>。
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Find the maximum refractive index such that light can emerge at A.</span><span class="zh ui-zh">求使光线能从 A 点射出的最大折射率 n<sub>max</sub>。</span></span><span>(1)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              Limiting condition: <span class="math">θ = C ⇒ sin θ = cos r = 1/n</span>. With <span class="math">sin r = sin 60° / n</span>:<br>
+              <span class="math">√(1 − sin²60° / n²) = 1/n ⇒ n² = 1 + sin²60° = 1.75 ⇒ n<sub>max</sub> = √1.75</span> = <span class="ans-tag">Answer</span> <strong>1.32</strong> <span class="mark-tag">1A</span>.
+            </div>
+            <div class="zh-block">
+              临界出射条件 <span class="math">sin θ = cos r = 1/n</span>，联立 <span class="math">sin r = sin 60°/n</span> 消去 <em>r</em> 得 <span class="math">n<sub>max</sub> = √(1 + sin²60°) = √1.75</span> = <span class="ans-tag">答案</span> <strong>1.32</strong> <span class="mark-tag">1A</span>。（陷阱：不能用 (a) 问的 θ=55.3° 直接算 1/sin55.3°，因为改变 n 时 r 也会变！）
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q10 ==================== -->
+    <article class="q-card open" id="q10" data-cat="wave">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q10</span>
+          <span class="q-title"><span class="en">Thin Lens Identification &amp; Focal Length Calculation</span><span class="zh ui-zh">薄透镜类型判断与焦距计算（凹透镜虚像负号）</span></span>
+          <span class="badge b-wave">Book 3</span>
+          <span class="q-marks">4 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>u = +70 cm, erect diminished virtual image on same side at v = −40 cm</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Ray Diagram Confirmation: Concave Lens Forming a Diminished Erect Virtual Image</span><span class="zh ui-zh">光路验证图：凹透镜成正立缩小虚像（f = −93.3 cm）</span></span><span>Visual Proof</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 500 175" width="480" height="168">
+              <line x1="20" y1="115" x2="475" y2="115" stroke="#334155" stroke-width="1.5"/>
+              <line x1="330" y1="22" x2="330" y2="162" stroke="#1e3a8a" stroke-width="2.4"/>
+              <path d="M322,16 L330,24 L338,16" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+              <path d="M322,168 L330,160 L338,168" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="106" cy="115" r="3.5" fill="#dc2626"/>
+              <text x="86" y="132" font-size="11" font-weight="700" fill="#dc2626">F (93.3 cm)</text>
+              <line x1="162" y1="115" x2="162" y2="48" stroke="#0f172a" stroke-width="2.6" marker-end="url(#aK10)"/>
+              <text x="143" y="40" font-size="11" font-weight="700" fill="#0f172a">Object</text>
+              <line x1="162" y1="48" x2="330" y2="48" stroke="#2563eb" stroke-width="1.8"/>
+              <line x1="330" y1="48" x2="455" y2="11" stroke="#2563eb" stroke-width="1.8" marker-end="url(#aB10)"/>
+              <line x1="106" y1="115" x2="330" y2="48" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="162" y1="48" x2="455" y2="165" stroke="#059669" stroke-width="1.8" marker-end="url(#aG10)"/>
+              <line x1="234" y1="115" x2="234" y2="77" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4,2" marker-end="url(#aR10)"/>
+              <text x="218" y="69" font-size="11" font-weight="700" fill="#dc2626">Image</text>
+              <text x="255" y="148" font-size="10.5" fill="#dc2626" font-weight="700">v = −40 cm</text>
+              <text x="180" y="164" font-size="10.5" fill="#0f172a" font-weight="700">u = +70 cm</text>
+              <defs>
+                <marker id="aK10" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f172a"/></marker>
+                <marker id="aB10" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2563eb"/></marker>
+                <marker id="aG10" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+                <marker id="aR10" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">What kind of lens is it? Explain.</span><span class="zh ui-zh">判断透镜种类并简述理由。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block"><span class="ans-tag">Answer</span> <strong>Concave lens (diverging lens).</strong> <span class="mark-tag">1A</span> The image formed is <strong>erect, diminished and virtual</strong> (same side as object); only a concave lens can form a diminished erect virtual image. <span class="mark-tag">1A</span></div>
+            <div class="zh-block"><span class="ans-tag">答案</span> <strong>Concave lens（凹透镜）</strong> <span class="mark-tag">1A</span>。所成像为<strong>正立、缩小、虚像</strong>（同侧），只有凹透镜能成缩小正立虚像（凸透镜虚像必放大）<span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Find the focal length of the lens.</span><span class="zh ui-zh">求透镜的焦距 f。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">Using <span class="math">1/f = 1/u + 1/v</span> with <span class="math">u = +70 cm, v = −40 cm</span>: <span class="math">1/f = 1/70 + 1/(−40) = −3/280</span> <span class="mark-tag">1M</span> ⇒ <span class="math">f = −93.3 cm</span>. <span class="ans-tag">Answer</span> Focal length = <strong>93.3 cm</strong> <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block">实正虚负法则：<span class="math">u = +70 cm, v = −40 cm</span>（虚像必带负号！），<span class="math">1/f = 1/70 − 1/40 = −3/280</span> <span class="mark-tag">1M</span> ⇒ <span class="math">f = −93.3 cm</span>，焦距大小为 <strong>93.3 cm</strong> <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q11 ==================== -->
+    <article class="q-card open" id="q11" data-cat="elec">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q11</span>
+          <span class="q-title"><span class="en">Charged Balloon Attracting an Aluminium Can — Electrostatic Induction</span><span class="zh ui-zh">摩擦带电气球吸引中性铝罐（静电感应标准英文论述）</span></span>
+          <span class="badge b-elec">Book 4</span>
+          <span class="q-marks">5 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Conceptual Diagram: Induced Charge Separation &amp; Net Attractive Force</span><span class="zh ui-zh">原理示意图：导体静电感应（近异远同）与距离差导致的净吸引力</span></span><span>Visual Aid</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 470 130" width="450" height="124">
+              <ellipse cx="105" cy="64" rx="52" ry="42" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="72" y="45" font-size="11" font-weight="700" fill="#991b1b">Charged</text>
+              <text x="76" y="59" font-size="11" font-weight="700" fill="#991b1b">Balloon</text>
+              <text x="132" y="48" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <text x="140" y="68" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <text x="132" y="88" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <rect x="235" y="28" width="130" height="72" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+              <text x="266" y="68" font-size="11" font-weight="700" fill="#334155">Aluminium Can</text>
+              <text x="244" y="48" font-size="14" font-weight="800" fill="#2563eb">+</text>
+              <text x="244" y="68" font-size="14" font-weight="800" fill="#2563eb">+</text>
+              <text x="244" y="88" font-size="14" font-weight="800" fill="#2563eb">+</text>
+              <text x="346" y="48" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <text x="346" y="68" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <text x="346" y="88" font-size="14" font-weight="800" fill="#dc2626">−</text>
+              <line x1="233" y1="64" x2="173" y2="64" stroke="#059669" stroke-width="3" marker-end="url(#aG11)"/>
+              <text x="164" y="54" font-size="10.5" font-weight="800" fill="#059669">F_attract (larger)</text>
+              <line x1="367" y1="64" x2="404" y2="64" stroke="#dc2626" stroke-width="2" marker-end="url(#aR11)"/>
+              <text x="372" y="54" font-size="10.5" font-weight="700" fill="#dc2626">F_repel (smaller)</text>
+              <text x="175" y="118" font-size="11" fill="#0f172a" font-weight="700">Closer distance → F_attract &gt; F_repel → Net attraction!</text>
+              <defs>
+                <marker id="aG11" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#059669"/></marker>
+                <marker id="aR11" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Briefly explain why the can is attracted.</span><span class="zh ui-zh">简述铝罐为何会被气球吸引。</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <ol class="step-list">
+                <li>When the charged balloon approaches the neutral aluminium can, <strong>opposite (unlike) charges are induced on the near side</strong> and <strong>like charges on the far side</strong>. <span class="mark-tag">1A</span></li>
+                <li>The <strong>opposite charges on the near side are closer</strong> to the balloon than the like charges on the far side. <span class="mark-tag">1A</span></li>
+                <li>Thus the <strong>attractive force</strong> between unlike charges is <strong>greater than the repulsive force</strong> between like charges, giving a <strong>net attractive force</strong> towards the balloon. <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              <ol class="step-list">
+                <li>带电气球靠近导体铝罐时发生静电感应：铝罐<strong>近端感应出异种电荷，远端感应出同种电荷</strong>。 <span class="mark-tag">1A</span></li>
+                <li>近端异种电荷距气球<strong>更近</strong>，远端同种电荷距气球<strong>更远</strong>。 <span class="mark-tag">1A</span></li>
+                <li>因此异种电荷间的<strong>吸引力大于</strong>同种电荷间的<strong>排斥力</strong>，产生指向气球的<strong>净吸引力</strong>。 <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">Why does the force decrease when the balloon is rubbed fewer times?</span><span class="zh ui-zh">摩擦次数减少时吸引力为何变小？</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">Rubbing fewer times transfers fewer electrons, so the balloon carries <strong>less net charge</strong> (inducing less charge on the can / weaker electric field) <span class="mark-tag">1A</span>. By Coulomb's Law (<span class="math">F ∝ Q₁Q₂ / r²</span>), the attractive force decreases <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block">摩擦次数越少，转移电子越少，气球所带<strong>净电荷量 Q 越小</strong>（在铝罐上感应出的电荷也越少 / 电场越弱）<span class="mark-tag">1A</span>；由库仑定律 <span class="math">F ∝ Q₁Q₂/r²</span>，静电吸引力减小 <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q12 ==================== -->
+    <article class="q-card open" id="q12" data-cat="elec diag boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q12</span>
+          <span class="q-title"><span class="en">Experimental Design — Effect of Length &amp; Thickness on Wire Resistance</span><span class="zh ui-zh">实验设计大题：探究长度与粗细对康铜丝电阻的影响</span></span>
+          <span class="badge b-elec">Book 4</span>
+          <span class="badge b-diag"><span class="en">📐 Required Circuit</span><span class="zh ui-zh">📐 题目要求作图</span></span>
+          <span class="badge b-boss">6-Mark</span>
+          <span class="q-marks">6 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="diagram-panel required">
+          <div class="diagram-cap">
+            <span><span class="en">✅ EXAM MODEL DIAGRAM (Required): Resistance Experiment Circuit &amp; Expected Graphs</span><span class="zh ui-zh">✅ 考场标准作图（题目要求）：康铜丝电阻测量电路图 + 预期线性关系图</span></span>
+            <span>1–2 marks</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 560 205" width="540" height="198">
+              <rect x="8" y="8" width="330" height="188" rx="8" fill="#ffffff" stroke="#eab308" stroke-width="1.5"/>
+              <text x="18" y="26" font-size="11.5" font-weight="800" fill="#854d0e">Circuit Diagram (Submit This!)</text>
+              <line x1="60" y1="54" x2="128" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <line x1="128" y1="42" x2="128" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="135" y1="48" x2="135" y2="60" stroke="#0f172a" stroke-width="1.6"/>
+              <line x1="142" y1="42" x2="142" y2="66" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="149" y1="48" x2="149" y2="60" stroke="#0f172a" stroke-width="1.6"/>
+              <line x1="149" y1="54" x2="215" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <text x="110" y="37" font-size="10.5" font-weight="700" fill="#334155">Battery box</text>
+              <circle cx="215" cy="54" r="3" fill="#0f172a"/>
+              <line x1="218" y1="53" x2="240" y2="42" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="243" cy="54" r="3" fill="#0f172a"/>
+              <line x1="246" y1="54" x2="295" y2="54" stroke="#0f172a" stroke-width="2"/>
+              <line x1="295" y1="54" x2="295" y2="82" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="295" cy="98" r="16" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+              <text x="290" y="103" font-size="13" font-weight="800" fill="#047857">A</text>
+              <line x1="295" y1="114" x2="295" y2="142" stroke="#0f172a" stroke-width="2"/>
+              <line x1="60" y1="54" x2="60" y2="142" stroke="#0f172a" stroke-width="2"/>
+              <line x1="60" y1="142" x2="90" y2="142" stroke="#0f172a" stroke-width="2"/>
+              <line x1="90" y1="142" x2="255" y2="142" stroke="#ea580c" stroke-width="4.5"/>
+              <line x1="255" y1="142" x2="295" y2="142" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="90" cy="142" r="4" fill="#0f172a"/>
+              <circle cx="255" cy="142" r="4" fill="#0f172a"/>
+              <text x="108" y="162" font-size="11" font-weight="700" fill="#ea580c">Constantan wire (length L)</text>
+              <text x="115" y="176" font-size="10" fill="#64748b">movable crocodile clips</text>
+              <line x1="90" y1="142" x2="90" y2="98" stroke="#2563eb" stroke-width="1.8"/>
+              <line x1="90" y1="98" x2="156" y2="98" stroke="#2563eb" stroke-width="1.8"/>
+              <circle cx="172" cy="98" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="167" y="103" font-size="13" font-weight="800" fill="#2563eb">V</text>
+              <line x1="188" y1="98" x2="255" y2="98" stroke="#2563eb" stroke-width="1.8"/>
+              <line x1="255" y1="98" x2="255" y2="142" stroke="#2563eb" stroke-width="1.8"/>
+
+              <rect x="352" y="8" width="200" height="188" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="364" y="26" font-size="11.5" font-weight="700" fill="#334155">Expected Results (Graphs)</text>
+              <line x1="378" y1="92" x2="378" y2="42" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="378" y1="92" x2="452" y2="92" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="378" y1="92" x2="444" y2="48" stroke="#0d9488" stroke-width="2.2"/>
+              <text x="366" y="48" font-size="10.5" font-weight="700">R</text>
+              <text x="454" y="95" font-size="10.5" font-weight="700">L</text>
+              <text x="466" y="68" font-size="11" font-weight="700" fill="#0d9488">R ∝ L</text>
+              <line x1="378" y1="176" x2="378" y2="126" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="378" y1="176" x2="452" y2="176" stroke="#0f172a" stroke-width="1.5"/>
+              <line x1="378" y1="176" x2="444" y2="132" stroke="#7c3aed" stroke-width="2.2"/>
+              <text x="366" y="132" font-size="10.5" font-weight="700">R</text>
+              <text x="454" y="179" font-size="10.5" font-weight="700">1/A</text>
+              <text x="464" y="152" font-size="11" font-weight="700" fill="#7c3aed">R ∝ 1/A</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span><span class="en">Full 6-Mark Structured Model Answer</span><span class="zh ui-zh">满分 6 分结构化标准作答</span></span><span>(6)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <ol class="step-list">
+                <li><strong>Circuit Setup:</strong> Connect the battery box, ammeter (in <strong>series</strong>) and Constantan wire in series, with the voltmeter in <strong>parallel</strong> across the tested section of wire via crocodile clips, as shown above. <span class="mark-tag">1A</span></li>
+                <li><strong>Quantities Measured:</strong> Measure voltage <span class="math">V</span> (voltmeter) and current <span class="math">I</span> (ammeter) to compute <span class="math">R = V/I</span> <span class="mark-tag">1A</span>. Measure length <span class="math">L</span> (metre rule) and diameter <span class="math">d</span> (micrometer screw gauge) to compute area <span class="math">A = πd²/4</span> <span class="mark-tag">1A</span>.</li>
+                <li><strong>Effect of Length (Fair Test):</strong> Keep <strong>thickness (A) constant</strong>; vary length <span class="math">L</span> (e.g. 20, 40, 60, 80 cm) and find <span class="math">R</span> for each length. <span class="mark-tag">1A</span></li>
+                <li><strong>Effect of Thickness (Fair Test):</strong> Keep <strong>length L constant</strong>; test Constantan wires of different thicknesses (<span class="math">A</span>) and compute <span class="math">R</span>. (Precaution: switch off between readings to keep <strong>temperature constant</strong>.) <span class="mark-tag">1A</span></li>
+                <li><strong>Expected Results:</strong> Plotting <span class="math">R</span> vs <span class="math">L</span> gives a straight line through the origin (<span class="math">R ∝ L</span>); plotting <span class="math">R</span> vs <span class="math">1/A</span> gives a straight line through the origin (<span class="math">R ∝ 1/A</span>, thicker wire has smaller resistance). <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              <ol class="step-list">
+                <li><strong>电路图：</strong>电池组 + 串联电流表 (A) + 康铜丝（配鳄鱼夹调节长度）+ 并联在待测丝两端的电压表 (V)。 <span class="mark-tag">1A</span></li>
+                <li><strong>测量量：</strong>测电压 <em>V</em> 与电流 <em>I</em> 算 <span class="math">R = V/I</span> <span class="mark-tag">1A</span>；刻度尺测长度 <em>L</em>、螺旋测微器测直径 <em>d</em> 算横截面积 <span class="math">A = πd²/4</span> <span class="mark-tag">1A</span>。</li>
+                <li><strong>探究长度（控制变量）：</strong>保持<strong>粗细 A 不变</strong>，改变接入长度 <em>L</em>，测多组 <em>V, I</em> 计算 <em>R</em>。 <span class="mark-tag">1A</span></li>
+                <li><strong>探究粗细（控制变量）：</strong>保持<strong>长度 L 不变</strong>，换不同粗细康铜丝重复测量（读数间隙断电以保持<strong>温度恒定</strong>）。 <span class="mark-tag">1A</span></li>
+                <li><strong>预期结果：</strong><em>R–L</em> 图像为过原点直线（<em>R ∝ L</em>）；<em>R–1/A</em> 图像为过原点直线（<em>R ∝ 1/A</em>，越粗电阻越小）。 <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q13 ==================== -->
+    <article class="q-card open" id="q13" data-cat="elec">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q13</span>
+          <span class="q-title"><span class="en">Non-Ideal Voltmeter Circuit (R<sub>V</sub> = 50 kΩ) — Ammeter &amp; Voltmeter Readings</span><span class="zh ui-zh">含非理想电压表（内阻 50 kΩ）的串联分压电路</span></span>
+          <span class="badge b-elec">Book 4</span>
+          <span class="q-marks">4 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Equivalent Circuit Analysis: Treating the Voltmeter as a 50 kΩ Parallel Resistor</span><span class="zh ui-zh">等效电路图：将 50 kΩ 电压表作为并联支路纳入计算</span></span><span>Visual Working</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 470 155" width="450" height="148">
+              <rect x="65" y="56" width="230" height="78" fill="none" stroke="#0f172a" stroke-width="2"/>
+              <polyline points="110,56 110,20 250,20 250,56" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+              <circle cx="180" cy="20" r="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+              <text x="175" y="25" font-size="12" font-weight="800" fill="#2563eb">V</text>
+              <text x="199" y="16" font-size="10.5" font-weight="700" fill="#2563eb">50 kΩ</text>
+              <rect x="150" y="48" width="60" height="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+              <text x="167" y="60" font-size="11" font-weight="700" fill="#92400e">5 kΩ</text>
+              <rect x="57" y="76" width="16" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+              <text x="20" y="99" font-size="11" font-weight="700" fill="#334155">1 kΩ</text>
+              <circle cx="295" cy="95" r="14" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+              <text x="290" y="100" font-size="12" font-weight="800" fill="#047857">A</text>
+              <rect x="112" y="122" width="14" height="24" fill="#fff"/>
+              <line x1="114" y1="122" x2="114" y2="146" stroke="#0f172a" stroke-width="2.6"/>
+              <line x1="122" y1="128" x2="122" y2="140" stroke="#0f172a" stroke-width="1.6"/>
+              <text x="108" y="117" font-size="11" font-weight="700" fill="#0f172a">3 V</text>
+              <rect x="200" y="126" width="52" height="16" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+              <text x="213" y="138" font-size="11" font-weight="700" fill="#334155">1 kΩ</text>
+              <rect x="330" y="24" width="132" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="340" y="44" font-size="11" font-weight="700" fill="#1e3a8a">Step Reduction:</text>
+              <text x="340" y="64" font-size="10.5" fill="#334155">R_p = 5 ∥ 50</text>
+              <text x="340" y="80" font-size="10.5" font-weight="700" fill="#2563eb">    = 4.545 kΩ</text>
+              <text x="340" y="100" font-size="10.5" fill="#334155">R_tot = 1 + R_p + 1</text>
+              <text x="340" y="116" font-size="10.5" font-weight="700" fill="#047857">      = 6.545 kΩ</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Ammeter reading</span><span class="zh ui-zh">电流表读数</span> &nbsp;|&nbsp; (b) <span class="en">Voltmeter reading</span><span class="zh ui-zh">电压表读数</span></span><span>(2 + 2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <strong>(a)</strong> <span class="math">R<sub>p</sub> = (5 × 50)/(5 + 50) = 4.545 kΩ</span> <span class="mark-tag">1M</span>; <span class="math">R<sub>tot</sub> = 1 + 4.545 + 1 = 6.545 kΩ = 6545 Ω</span>.<br>
+              <span class="math">I = 3 / 6545</span> = <span class="ans-tag">Answer</span> <strong>4.58 × 10⁻⁴ A</strong> (<strong>0.458 mA</strong>) <span class="mark-tag">1A</span>.<br>
+              <strong>(b)</strong> <span class="math">V = I · R<sub>p</sub> = (4.583 × 10⁻⁴) × 4545</span> <span class="mark-tag">1M</span> = <span class="ans-tag">Answer</span> <strong>2.08 V</strong> <span class="mark-tag">1A</span>.
+            </div>
+            <div class="zh-block">
+              先算并联 <span class="math">5 kΩ ∥ 50 kΩ = 4.545 kΩ</span> <span class="mark-tag">1M</span>，总阻 <span class="math">R<sub>tot</sub> = 6.545 kΩ</span>。(a) <span class="math">I = 3 / 6545</span> = <strong>4.58 × 10⁻⁴ A (0.458 mA)</strong> <span class="mark-tag">1A</span>（切勿漏换 kΩ→10³ Ω！）；(b) <span class="math">V = I·R<sub>p</sub></span> <span class="mark-tag">1M</span> = <strong>2.08 V</strong> <span class="mark-tag">1A</span>（比理想电压表 2.14 V 偏小）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q14 ==================== -->
+    <article class="q-card boss open" id="q14" data-cat="elec boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q14 🔥</span>
+          <span class="q-title"><span class="en">Boss Question 1 — TOF Mass Spectrometer &amp; Parallel-Plate Electric Deflection</span><span class="zh ui-zh">压轴题 1：飞行时间质谱仪（TOF）+ 匀强平行板电场类平抛偏转</span></span>
+          <span class="badge b-boss"><span class="en">Boss · 11m</span><span class="zh ui-zh">压轴 11分</span></span>
+          <span class="badge b-elec">Book 4</span>
+          <span class="q-marks">11 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="q-meta-strip"><span>q = 1.60×10⁻¹⁹ C, V₁ = 15 kV, d = 1.5 m, t = 30 μs; V₂ = 50 kV, D = 3 m</span></div>
+
+        <div class="diagram-panel">
+          <div class="diagram-cap"><span><span class="en">Complete Schematic: Stage 1 (TOF Accelerator) → Stage 2 (Parallel-Plate Deflector)</span><span class="zh ui-zh">全过程物理示意图：阶段 1（加速+匀速飞行）→ 阶段 2（下正上负匀强电场向上类平抛）</span></span><span>Visual Working</span></div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 560 175" width="540" height="168">
+              <rect x="6" y="8" width="250" height="158" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="16" y="25" font-size="11.5" font-weight="800" fill="#1e3a8a">Parts (a)–(b): Acceleration + Drift</text>
+              <line x1="30" y1="45" x2="30" y2="125" stroke="#dc2626" stroke-width="3.5"/>
+              <line x1="88" y1="45" x2="88" y2="78" stroke="#0f172a" stroke-width="3.5"/>
+              <line x1="88" y1="92" x2="88" y2="125" stroke="#0f172a" stroke-width="3.5"/>
+              <text x="24" y="140" font-size="10" fill="#dc2626" font-weight="700">+V₁ (15 kV)</text>
+              <line x1="94" y1="62" x2="225" y2="62" stroke="#475569" stroke-width="2"/>
+              <line x1="94" y1="108" x2="225" y2="108" stroke="#475569" stroke-width="2"/>
+              <line x1="225" y1="54" x2="225" y2="116" stroke="#047857" stroke-width="3"/>
+              <text x="122" y="54" font-size="10.5" font-weight="700" fill="#334155">d = 1.5 m (E = 0)</text>
+              <text x="122" y="124" font-size="10" fill="#047857" font-weight="700">Uniform v = d/t</text>
+              <text x="122" y="138" font-size="10" fill="#047857" font-weight="700">= 5.00 × 10⁴ m s⁻¹</text>
+              <line x1="38" y1="85" x2="222" y2="85" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,2"/>
+              <circle cx="42" cy="85" r="6" fill="#dc2626"/>
+              <text x="39" y="88.5" font-size="9" fill="#fff" font-weight="800">+</text>
+
+              <rect x="272" y="8" width="280" height="158" rx="8" fill="#fff5f5" stroke="#fca5a5"/>
+              <text x="284" y="25" font-size="11.5" font-weight="800" fill="#b91c1c">Part (c) [printed (a)]: Deflection (V₂ = 50 kV)</text>
+              <line x1="345" y1="48" x2="490" y2="48" stroke="#1e3a8a" stroke-width="4"/>
+              <text x="355" y="42" font-size="10.5" font-weight="700" fill="#1e3a8a">Upper Plate: NEGATIVE (−)</text>
+              <line x1="345" y1="132" x2="490" y2="132" stroke="#dc2626" stroke-width="4"/>
+              <text x="355" y="148" font-size="10.5" font-weight="800" fill="#dc2626">Lower Plate: POSITIVE (+)</text>
+              <line x1="288" y1="90" x2="532" y2="90" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <line x1="378" y1="126" x2="378" y2="56" stroke="#f59e0b" stroke-width="1.3" marker-end="url(#aY14)"/>
+              <line x1="422" y1="126" x2="422" y2="56" stroke="#f59e0b" stroke-width="1.3" marker-end="url(#aY14)"/>
+              <text x="383" y="118" font-size="10" fill="#b45309" font-weight="700">E ↑</text>
+              <line x1="295" y1="90" x2="345" y2="90" stroke="#dc2626" stroke-width="2.2"/>
+              <path d="M345,90 Q420,90 490,50" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+              <circle cx="295" cy="90" r="6" fill="#dc2626"/>
+              <text x="292" y="93.5" font-size="9" fill="#fff" font-weight="800">+</text>
+              <line x1="498" y1="90" x2="498" y2="48" stroke="#047857" stroke-width="1.8"/>
+              <text x="502" y="73" font-size="10" font-weight="800" fill="#047857">s_y = D/2</text>
+              <text x="502" y="86" font-size="10" font-weight="800" fill="#047857">= 1.5 m</text>
+              <text x="394" y="162" font-size="10.5" font-weight="800" fill="#0f172a">Length L = 2.32 m</text>
+              <defs><marker id="aY14" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#f59e0b"/></marker></defs>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">Show that t = d √(m / 2qV).</span><span class="zh ui-zh">证明飞行时间 t = d √(m / 2qV)。</span></span><span>(3)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              1. Energy conservation in accelerating plates: <span class="math">½mv² = qV ⇒ v = √(2qV/m)</span> <span class="mark-tag">1M</span><br>
+              2. Uniform drift in flight tube: <span class="math">t = d / v</span> <span class="mark-tag">1M</span><br>
+              3. Substituting <em>v</em>: <span class="math">t = d / √(2qV/m) = <strong>d √(m / 2qV)</strong></span> (Shown) <span class="mark-tag">1M</span>
+            </div>
+            <div class="zh-block">
+              ① 加速区电势能转化为动能：<span class="math">½mv² = qV ⇒ v = √(2qV/m)</span> <span class="mark-tag">1M</span>；② 无电场飞行管匀速：<span class="math">t = d/v</span> <span class="mark-tag">1M</span>；③ 联立消去 <em>v</em> 即得 <span class="math">t = d√(m/2qV)</span> <span class="mark-tag">1M</span>。
+            </div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b) <span class="en">(i) Speed when emitted? (ii) Mass of the particle?</span><span class="zh ui-zh">(i) 求粒子出射速率 v；(ii) 求粒子质量 m。</span></span><span>(1 + 2)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <strong>(i)</strong> Using <span class="math">d = 1.5 m, t = 30 μs = 30×10⁻⁶ s</span> from (ii): <span class="math">v = d/t = 1.5 / (30×10⁻⁶)</span> = <span class="ans-tag">Answer</span> <strong>5.00 × 10⁴ m s⁻¹</strong> <span class="mark-tag">1A</span>.<br>
+              <strong>(ii)</strong> <span class="math">m = 2qV / v² = (2 × 1.60×10⁻¹⁹ × 15×10³) / (5.00×10⁴)²</span> <span class="mark-tag">1M</span> = <span class="ans-tag">Answer</span> <strong>1.92 × 10⁻²⁴ kg</strong> <span class="mark-tag">1A</span>.
+            </div>
+            <div class="zh-block">
+              <strong>(i)</strong> 结合 (ii) 中的管长与飞行时间，<span class="math">v = d/t = 1.5 / (30×10⁻⁶)</span> = <strong>5.00 × 10⁴ m s⁻¹</strong> <span class="mark-tag">1A</span>；<strong>(ii)</strong> 由 <span class="math">m = 2qV/v²</span> <span class="mark-tag">1M</span> = <strong>1.92 × 10⁻²⁴ kg</strong> <span class="mark-tag">1A</span>。
+            </div>
+          </div>
+        </div>
+
+        <div class="callout c-trap">
+          <div class="callout-title"><span class="en">🚨 Paper Quirk &amp; Typo Alert!</span><span class="zh ui-zh">🚨 原卷命题顺序与题号印刷瑕疵预警！</span></div>
+          <div class="en-block">1. On p.12, (b)(i) asks for speed <em>before</em> (b)(ii) supplies <em>d = 1.5 m</em> and <em>t = 30 μs</em>—always read all sub-parts together!<br>2. Page 13 labels the deflection part as <code>(a)</code> instead of <strong>(c)</strong> (total marks = 3+1+2+1+4 = 11).</div>
+          <div class="zh-block">1. P.12 的 (b)(i) 问速度却把 <em>t=30 μs, d=1.5 m</em> 放在了 (b)(ii)，务必提醒学生通读全题后再落笔！<br>2. P.13 题号误印为 <code>(a)</code>，实为 Q14 的 <strong>(c)</strong> 小问。</div>
+        </div>
+
+        <div class="subq" style="margin-top:10px;">
+          <div class="subq-title"><span>(c) <span class="en">[Printed (a) on p.13] (i) Positive plate? (ii) Plate length L? (V₂ = 50 kV, D = 3 m)</span><span class="zh ui-zh">[原卷印作 (a)] (i) 哪块极板带正电？(ii) 擦边飞出求极板长 L。</span></span><span>(1 + 4)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <strong>(i)</strong> Positive particle deflects <strong>upwards</strong> ⇒ electric force &amp; field point upwards ⇒ <span class="ans-tag">Answer</span> <strong>Lower plate</strong> is positive <span class="mark-tag">1A</span>.<br>
+              <strong>(ii)</strong>
+              <ol class="step-list">
+                <li>Electric field: <span class="math">E = V₂ / D = (50×10³) / 3 = 1.667 × 10⁴ V m⁻¹</span> <span class="mark-tag">1M</span></li>
+                <li>Upward acceleration: <span class="math">a<sub>y</sub> = qE / m = (1.60×10⁻¹⁹ × 1.667×10⁴) / (1.92×10⁻²⁴) = 1.389 × 10⁹ m s⁻²</span> <span class="mark-tag">1M</span></li>
+                <li>Grazing upper edge from centreline ⇒ <span class="math">s<sub>y</sub> = D/2 = <strong>1.5 m</strong></span>:<br>
+                  <span class="math">1.5 = ½(1.389×10⁹)t'² ⇒ t' = 4.648 × 10⁻⁵ s</span> <span class="mark-tag">1M</span></li>
+                <li>Plate length: <span class="math">L = v<sub>x</sub> t' = (5.00×10⁴)(4.648×10⁻⁵)</span> = <span class="ans-tag">Answer</span> <strong>2.32 m</strong> <span class="mark-tag">1A</span> <span style="color:var(--success);">(Check: D√(2V₁/V₂) = 3√0.6 = 2.324 m)</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              <strong>(i)</strong> 正电荷向上偏转 → 电场力向上 → <strong>Lower plate（下板）</strong>带正电 <span class="mark-tag">1A</span>。<br>
+              <strong>(ii)</strong> ① 场强 <span class="math">E = 50 kV / 3 m = 1.667×10⁴ V m⁻¹</span> <span class="mark-tag">1M</span>；② 竖直加速度 <span class="math">a<sub>y</sub> = qE/m = 1.389×10⁹ m s⁻²</span>（重力忽略）<span class="mark-tag">1M</span>；③ <strong>核心陷阱：</strong>从正中射入擦边飞出，竖直位移 <span class="math">s<sub>y</sub> = D/2 = 1.5 m</span>（绝非 3 m！），由 <span class="math">s<sub>y</sub> = ½a<sub>y</sub>t'²</span> 得 <span class="math">t' = 4.648×10⁻⁵ s</span> <span class="mark-tag">1M</span>；④ 水平匀速 <span class="math">L = v<sub>x</sub> t'</span> = <span class="ans-tag">答案</span> <strong>2.32 m</strong> <span class="mark-tag">1A</span>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== Q15 ==================== -->
+    <article class="q-card boss open" id="q15" data-cat="elec diag boss">
+      <div class="q-head">
+        <div class="q-head-left">
+          <span class="q-num">Q15 🔥</span>
+          <span class="q-title"><span class="en">Boss Question 2 — Parallel Bulbs &amp; 4-Wire Practical Resistance Circuit</span><span class="zh ui-zh">压轴题 2：并联灯泡亮度分析 + 四导线含阻梯形电路</span></span>
+          <span class="badge b-boss"><span class="en">Boss · 10m</span><span class="zh ui-zh">压轴 10分</span></span>
+          <span class="badge b-elec">Book 4</span>
+          <span class="badge b-diag"><span class="en">📐 Equivalent Circuit</span><span class="zh ui-zh">📐 等效电路图</span></span>
+          <span class="q-marks">10 <span class="en">marks</span><span class="zh ui-zh">分</span></span>
+        </div>
+        <span class="q-chevron">▼</span>
+      </div>
+      <div class="q-body">
+        <div class="diagram-panel required">
+          <div class="diagram-cap">
+            <span><span class="en">✅ ESSENTIAL WORKING DIAGRAM (Q15(b)(ii)): Translating 3D Wiring into a 4-Wire Resistor Network</span><span class="zh ui-zh">✅ 破题关键电路图（Q15(b)(ii)）：把 3D 实物图翻译为 4 根 0.2 Ω 导线混联网络</span></span>
+            <span>Key to all 6 marks!</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 540 195" width="520" height="188">
+              <line x1="36" y1="36" x2="36" y2="82" stroke="#0f172a" stroke-width="2"/>
+              <line x1="22" y1="82" x2="50" y2="82" stroke="#0f172a" stroke-width="2.8"/>
+              <line x1="28" y1="92" x2="44" y2="92" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="36" y1="92" x2="36" y2="152" stroke="#0f172a" stroke-width="2"/>
+              <text x="6" y="74" font-size="11.5" font-weight="800" fill="#0f172a">1.5 V</text>
+              <text x="4" y="109" font-size="10" fill="#64748b">(ideal)</text>
+
+              <line x1="36" y1="36" x2="90" y2="36" stroke="#0f172a" stroke-width="2"/>
+              <rect x="90" y="28" width="54" height="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="98" y="40" font-size="10.5" font-weight="700" fill="#b91c1c">0.2 Ω</text>
+              <text x="95" y="21" font-size="10" fill="#b91c1c">Wire 1</text>
+              <line x1="144" y1="36" x2="290" y2="36" stroke="#0f172a" stroke-width="2"/>
+
+              <line x1="36" y1="152" x2="90" y2="152" stroke="#0f172a" stroke-width="2"/>
+              <rect x="90" y="144" width="54" height="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="98" y="156" font-size="10.5" font-weight="700" fill="#b91c1c">0.2 Ω</text>
+              <text x="95" y="176" font-size="10" fill="#b91c1c">Wire 2 (return)</text>
+              <line x1="144" y1="152" x2="290" y2="152" stroke="#0f172a" stroke-width="2"/>
+
+              <text x="158" y="28" font-size="10.5" font-weight="800" fill="#047857">I_tot = 0.273 A →</text>
+
+              <circle cx="220" cy="36" r="3.5" fill="#1e3a8a"/>
+              <circle cx="220" cy="152" r="3.5" fill="#1e3a8a"/>
+              <line x1="220" y1="36" x2="220" y2="74" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="220" cy="94" r="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <line x1="208" y1="82" x2="232" y2="106" stroke="#ca8a04" stroke-width="1.8"/>
+              <line x1="232" y1="82" x2="208" y2="106" stroke="#ca8a04" stroke-width="1.8"/>
+              <line x1="220" y1="114" x2="220" y2="152" stroke="#0f172a" stroke-width="2"/>
+              <text x="150" y="88" font-size="11" font-weight="800" fill="#854d0e">Bulb 2</text>
+              <text x="156" y="102" font-size="10.5" font-weight="700" fill="#475569">10 Ω</text>
+              <text x="148" y="117" font-size="10.5" font-weight="800" fill="#2563eb">I₂ = 0.139 A ↓</text>
+
+              <rect x="290" y="28" width="54" height="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="298" y="40" font-size="10.5" font-weight="700" fill="#b91c1c">0.2 Ω</text>
+              <text x="295" y="21" font-size="10" fill="#b91c1c">Wire 3</text>
+              <line x1="344" y1="36" x2="405" y2="36" stroke="#0f172a" stroke-width="2"/>
+
+              <rect x="290" y="144" width="54" height="16" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+              <text x="298" y="156" font-size="10.5" font-weight="700" fill="#b91c1c">0.2 Ω</text>
+              <text x="295" y="176" font-size="10" fill="#b91c1c">Wire 4 (return)</text>
+              <line x1="344" y1="152" x2="405" y2="152" stroke="#0f172a" stroke-width="2"/>
+
+              <line x1="405" y1="36" x2="405" y2="74" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="405" cy="94" r="20" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+              <line x1="393" y1="82" x2="417" y2="106" stroke="#ca8a04" stroke-width="1.8"/>
+              <line x1="417" y1="82" x2="393" y2="106" stroke="#ca8a04" stroke-width="1.8"/>
+              <line x1="405" y1="114" x2="405" y2="152" stroke="#0f172a" stroke-width="2"/>
+              <text x="432" y="85" font-size="11" font-weight="800" fill="#854d0e">Lower Bulb</text>
+              <text x="432" y="99" font-size="10.5" font-weight="700" fill="#475569">10 Ω</text>
+              <text x="432" y="114" font-size="10.5" font-weight="700" fill="#64748b">I₁ = 0.134 A ↓</text>
+              <text x="246" y="98" font-size="10.5" font-weight="700" fill="#1e3a8a">V₂ = 1.39 V</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(a) <span class="en">One bulb removed — effect on brightness of the other bulb?</span><span class="zh ui-zh">取下一灯泡，另一灯泡亮度如何变化？</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block"><span class="ans-tag">Answer</span> <strong>Remains unchanged.</strong> <span class="mark-tag">1A</span> The bulbs are connected in <strong>parallel</strong> across the ideal 1.5 V cell; removing one does not change the potential difference (1.5 V) across the other bulb, so its current and power (<span class="math">P = V²/R</span>) stay unchanged. <span class="mark-tag">1A</span></div>
+            <div class="zh-block"><span class="ans-tag">答案</span> <strong>保持不变 (Remains unchanged)</strong> <span class="mark-tag">1A</span>。两灯泡<strong>并联</strong>在理想 1.5 V 电池两端，取下一个不改变另一灯泡两端电压（仍为 1.5 V），故电流与功率 <span class="math">P = V²/R</span> 不变 <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b)(i) <span class="en">Ideal wires, each bulb 10 Ω: current through each bulb?</span><span class="zh ui-zh">理想导线与电池，求通过每个灯泡的电流。</span></span><span>(2)</span></div>
+          <div class="model-ans">
+            <div class="en-block"><span class="math">I = V / R = 1.5 / 10</span> <span class="mark-tag">1M</span> = <span class="ans-tag">Answer</span> <strong>0.15 A</strong> <span class="mark-tag">1A</span>.</div>
+            <div class="zh-block"><span class="math">I = 1.5 / 10</span> <span class="mark-tag">1M</span> = <span class="ans-tag">答案</span> <strong>0.15 A</strong> <span class="mark-tag">1A</span>。</div>
+          </div>
+        </div>
+
+        <div class="subq">
+          <div class="subq-title"><span>(b)(ii) <span class="en">Each wire has resistance 0.2 Ω: find the current flowing through light bulb 2.</span><span class="zh ui-zh">每根导线电阻 0.2 Ω，求通过 light bulb 2 的电流。</span></span><span>(6)</span></div>
+          <div class="model-ans">
+            <div class="en-block">
+              <ol class="step-list">
+                <li>Lower branch resistance (lower bulb + Wire 3 + Wire 4): <span class="math">R<sub>lower</sub> = 0.2 + 10 + 0.2 = <strong>10.4 Ω</strong></span> <span class="mark-tag">1M</span></li>
+                <li>Parallel equivalent (Bulb 2 ∥ lower branch): <span class="math">R<sub>p</sub> = (10 × 10.4) / (10 + 10.4) = <strong>5.098 Ω</strong></span> <span class="mark-tag">1M</span></li>
+                <li>Total circuit resistance (+ Wire 1 + Wire 2 in main trunk): <span class="math">R<sub>tot</sub> = 0.2 + 0.2 + 5.098 = <strong>5.498 Ω</strong></span> <span class="mark-tag">1M</span></li>
+                <li>Total current from 1.5 V cell: <span class="math">I<sub>tot</sub> = 1.5 / 5.498 = <strong>0.2728 A</strong></span> <span class="mark-tag">1M</span></li>
+                <li>Voltage across light bulb 2: <span class="math">V₂ = I<sub>tot</sub> × R<sub>p</sub> = 0.2728 × 5.098 = <strong>1.391 V</strong></span> <span class="mark-tag">1M</span></li>
+                <li>Current through light bulb 2: <span class="math">I₂ = V₂ / 10 = 1.391 / 10</span> = <span class="ans-tag">Answer</span> <strong>0.139 A</strong> <span class="mark-tag">1A</span></li>
+              </ol>
+            </div>
+            <div class="zh-block">
+              ① 远端支路（下方灯泡+2根导线）：<span class="math">0.2 + 10 + 0.2 = 10.4 Ω</span> <span class="mark-tag">1M</span>；② 并联等效：<span class="math">10 ∥ 10.4 = 5.098 Ω</span> <span class="mark-tag">1M</span>；③ 总阻（加干路2根导线）：<span class="math">0.4 + 5.098 = 5.498 Ω</span> <span class="mark-tag">1M</span>；④ 干路总电流：<span class="math">1.5 / 5.498 = 0.2728 A</span> <span class="mark-tag">1M</span>；⑤ Bulb 2 电压：<span class="math">0.2728 × 5.098 = 1.391 V</span> <span class="mark-tag">1M</span>；⑥ 通过 Bulb 2 电流：<span class="math">1.391 / 10</span> = <span class="ans-tag">答案</span> <strong>0.139 A</strong> <span class="mark-tag">1A</span>。（注：漏算回线是本题头号失分原因！）
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== SECTION 4: TRAPS & PHRASE BANK ==================== -->
+  <section id="traps">
+    <div class="sec-head">
+      <h2>
+        <span class="en">⚠️ 4. Top Exam Traps &amp; HKDSE English Phrase Bank</span>
+        <span class="zh ui-zh">⚠️ 四、高频丢分黑榜与 HKDSE 英文必背得分句型</span>
+      </h2>
+      <p><span class="en">10-minute pre-exam checklist to save 10+ avoidable lost marks</span><span class="zh ui-zh">考前 10 分钟过一遍，立省 8–12 分无谓失分</span></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-bottom:12px; font-size:16px; color:var(--danger);">
+          <span class="en">🚫 Six Highest-Cost Avoidable Mistakes</span>
+          <span class="zh ui-zh">🚫 全卷 6 大无谓失分重灾区</span>
+        </h3>
+        <ol class="step-list" style="font-size:13.8px;">
+          <li><span class="en"><strong>SI Prefix Slip:</strong> <code>g→kg</code> (Q1,Q2), <code>min→s</code> (Q1,Q4), <code>cm→m</code> (Q4,Q7), <code>kΩ→Ω</code> (Q13), <code>kV, μs</code> (Q14). Circle every unit first!</span><span class="zh ui-zh"><strong>SI 单位漏换算：</strong>本卷集中考查 g/min/cm/kΩ/kV/μs，读题必须第一时间圈出并换算！</span></li>
+          <li><span class="en"><strong>Missing Vector Direction:</strong> Q5(c) requires both magnitude AND reference angle.</span><span class="zh ui-zh"><strong>矢量题漏写方向：</strong>Q5(c) 明确要求 magnitude and direction，须写清相对参考线的夹角。</span></li>
+          <li><span class="en"><strong>Lens Sign Slip:</strong> Virtual image <em>v = −40 cm</em> must be negative (Q10).</span><span class="zh ui-zh"><strong>透镜虚像漏负号：</strong>Q10 虚像 <em>v = −40 cm</em>，漏负号直接把凹透镜算成凸透镜！</span></li>
+          <li><span class="en"><strong>Reversed Error Direction:</strong> Check experimental vs standard value BEFORE citing reasons (Q1).</span><span class="zh ui-zh"><strong>实验误差方向写反：</strong>先比大小再说原因（Q1 偏大靠散热/冷凝，绝不是水花溅出）。</span></li>
+          <li><span class="en"><strong>Using D instead of D/2:</strong> Centreline entry to edge exit means <em>s<sub>y</sub> = D/2 = 1.5 m</em> (Q14).</span><span class="zh ui-zh"><strong>偏转位移漏除以 2：</strong>Q14 中心射入擦边飞出，竖直位移是 D/2 = 1.5 m 而非 3 m！</span></li>
+          <li><span class="en"><strong>Forgetting Return Wires:</strong> Count BOTH supply and return wires—4 wires total in Q15(b)(ii).</span><span class="zh ui-zh"><strong>实物图少算一半导线：</strong>Q15 有去线+回线共 4 根 0.2 Ω 导线，漏画回线必错。</span></li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:12px; font-size:16px; color:var(--primary);">
+          <span class="en">🇬🇧 Must-Memorize HKDSE English Marking Phrases</span>
+          <span class="zh ui-zh">🇬🇧 全卷 25 分英文论述题踩分关键词库（中英模式均保留英文原文）</span>
+        </h3>
+        <div style="font-size:13.4px; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--heat);">
+            <strong>1. Latent Heat Error (Q1):</strong><br>
+            <span class="kw">energy lost to surroundings</span> <span class="kw">steam condenses on lid &amp; drips back</span> <span class="kw">measured Δm smaller</span> <span class="kw">calculated l_v larger</span>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--wave);">
+            <strong>2. Water Wave Refraction (Q6):</strong><br>
+            <span class="kw">water becomes shallower</span> <span class="kw">wave speed decreases</span> <span class="kw">refract continuously towards the normal</span> <span class="kw">nearly parallel to the beach</span>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--wave);">
+            <strong>3. Total Internal Reflection (Q9):</strong><br>
+            <span class="kw">optically denser to less dense medium</span> <span class="kw">angle of incidence θ &gt; critical angle C</span> <span class="kw">total internal reflection occurs</span>
+          </div>
+          <div style="background:#f8fafc; padding:10px 12px; border-radius:8px; border-left:3px solid var(--elec);">
+            <strong>4. Electrostatic Induction (Q11):</strong><br>
+            <span class="kw">opposite charges induced on near side</span> <span class="kw">like charges on far side</span> <span class="kw">closer to balloon</span> <span class="kw">attractive force &gt; repulsive force</span> <span class="kw">net attractive force</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: 7-DAY REVISION PLAN ==================== -->
+  <section id="plan">
+    <div class="sec-head">
+      <h2>
+        <span class="en">📅 5. High-ROI 7-Day Revision Plan &amp; Teacher Coaching Guide</span>
+        <span class="zh ui-zh">📅 五、考前 7 天高 ROI 冲刺计划与老师辅导建议</span>
+      </h2>
+      <p><span class="en">Auto-saved interactive checklist + 150-minute exam pacing</span><span class="zh ui-zh">可勾选打卡（本地自动保存）+ 150 分钟考场时间分配策略</span></p>
+    </div>
+
+    <div class="progress-wrap">
+      <div>
+        <strong style="font-size:15px;"><span class="en">🎯 Revision Progress</span><span class="zh ui-zh">🎯 冲刺任务完成度</span></strong>
+        <span id="progText" style="margin-left:10px; font-size:13.5px; color:var(--primary); font-weight:700;">0 / 15 (0%)</span>
+      </div>
+      <div style="flex:1; min-width:220px; max-width:420px;">
+        <div class="bar-track"><div class="bar-fill" id="progBar" style="width:0%; background:var(--success); transition:width 0.25s;"></div></div>
+      </div>
+      <button class="toggle-all-btn" onclick="resetChecklist()"><span class="en">Reset</span><span class="zh ui-zh">重置勾选</span></button>
+    </div>
+
+    <div class="plan-grid">
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--elec);">Day 1–2 · 42.9% Weight</span>
+        <h3 style="font-size:16px;"><span class="en">Master Book 4: Electricity &amp; Both Boss Questions</span><span class="zh ui-zh">攻坚 Book 4 电学与两大压轴题</span></h3>
+        <ul class="check-list">
+          <li><input type="checkbox" id="b1"><label for="b1"><span class="en"><strong>Redo Q14 closed-book:</strong> Prove <em>t=d√(m/2qV)</em>, solve deflection with <em>s<sub>y</sub>=D/2</em>, verify via <em>L=D√(2V₁/V₂)</em>.</span><span class="zh ui-zh"><strong>闭卷重做 Q14：</strong>独立证明 TOF 公式 + 手算 <em>s<sub>y</sub>=D/2</em> 偏转板长，掌握二级验算公式。</span></label></li>
+          <li><input type="checkbox" id="b2"><label for="b2"><span class="en"><strong>Redo Q15 closed-book:</strong> Practice translating 3D wiring into 4-wire schematics; add 2 internal-resistance <em>r</em> problems.</span><span class="zh ui-zh"><strong>闭卷重做 Q15：</strong>手画 4 根 0.2 Ω 导线等效电路并逐层求解；加练 2 道含电源内阻 <em>r</em> 变式。</span></label></li>
+          <li><input type="checkbox" id="b3"><label for="b3"><span class="en"><strong>Drill Q13 (Non-ideal meters):</strong> Understand finite <em>R<sub>V</sub></em> loading effect (<em>V ↓, I ↑</em>) + 5 HKDSE MC questions.</span><span class="zh ui-zh"><strong>吃透 Q13 非理想电表：</strong>理解电压表分流使测值偏小、总电流偏大，刷 5 道对应 MC。</span></label></li>
+          <li><input type="checkbox" id="b4"><label for="b4"><span class="en"><strong>Write Q12 (6m exp.) &amp; Q11 (induction) from memory</strong> in full English with neat circuit diagram.</span><span class="zh ui-zh"><strong>英文默写 Q12（6分电阻实验+电路图）与 Q11（静电感应 3 步话术）。</strong></span></label></li>
+        </ul>
+      </div>
+
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--wave);">Day 3–4 · 28.6% Weight</span>
+        <h3 style="font-size:16px;"><span class="en">Lock Down Book 3: Waves &amp; Optics</span><span class="zh ui-zh">扫清 Book 3 波动光学 5 大高频模型</span></h3>
+        <ul class="check-list">
+          <li><input type="checkbox" id="b5"><label for="b5"><span class="en"><strong>Master Q7 stationary waves:</strong> Sketch <em>n=1,2,3,4</em> modes, locate nodes, and review in-phase vs antiphase.</span><span class="zh ui-zh"><strong>攻克 Q7 驻波谐波：</strong>画清 <em>n=1..4</em> 波节位置，掌握指定点变波节及同相/反相判别。</span></label></li>
+          <li><input type="checkbox" id="b6"><label for="b6"><span class="en"><strong>Master Q9 TIR + limiting n:</strong> Re-derive <em>n<sub>max</sub>=√(1+sin²i)</em> and practice 1 optical-fibre problem.</span><span class="zh ui-zh"><strong>精练 Q9 全反射极限：</strong>独立推一遍 <em>n<sub>max</sub>=√(1+sin²i)</em> 并顺带复习光纤接收角。</span></label></li>
+          <li><input type="checkbox" id="b7"><label for="b7"><span class="en"><strong>Practice Q8 double slit + grating:</strong> Contrast <em>Δy=λD/a</em> with <em>d sin θ=nλ</em> (max order &amp; white-light spectrum).</span><span class="zh ui-zh"><strong>巩固 Q8 双缝与光栅：</strong>对比 <em>Δy=λD/a</em> 与 <em>d sin θ=nλ</em>，牢记紫在内红在外。</span></label></li>
+          <li><input type="checkbox" id="b8"><label for="b8"><span class="en"><strong>Hand-sketch Q6(a) 3-region wavefronts</strong> with ruler + drill 4 lens-formula problems with sign rules.</span><span class="zh ui-zh"><strong>用直尺手绘 Q6(a) 三区折射波前 + 刷 4 道凹凸透镜正负号计算题。</strong></span></label></li>
+        </ul>
+      </div>
+
+      <div class="day-card">
+        <span class="day-tag" style="background:var(--mech);">Day 5 · 28.5% Floor</span>
+        <h3 style="font-size:16px;"><span class="en">Book 2 Mechanics + Book 1 Heat + Sec A MC Gaps</span><span class="zh ui-zh">Book 2 力学 + Book 1 热学 + Sec A 补漏</span></h3>
+        <ul class="check-list">
+          <li><input type="checkbox" id="b9"><label for="b9"><span class="en"><strong>Compare all 3 Heat experiments (Q1):</strong> Specific heat capacity <em>c</em> vs <em>l<sub>f</sub></em> (control set-up) vs <em>l<sub>v</sub></em> (no lid!).</span><span class="zh ui-zh"><strong>对比三大热学实验 (Q1)：</strong>测 <em>c</em>（加盖）vs 测 <em>l<sub>f</sub></em>（对照组）vs 测 <em>l<sub>v</sub></em>（绝不加盖！）。</span></label></li>
+          <li><input type="checkbox" id="b10"><label for="b10"><span class="en"><strong>Review Mechanics models (Q2–Q5):</strong> Clean FBDs, fluid rebound vs no-rebound, <em>ω=2πf</em>, and 2D gravity vector sums.</span><span class="zh ui-zh"><strong>过关力学基础 (Q2–Q5)：</strong>纯净 FBD、流体反弹与否、圆周换算、万有引力矢量合成。</span></label></li>
+          <li><input type="checkbox" id="b11"><label for="b11"><span class="en"><strong>Cover Section A (33 MCs, 35%) extra topics:</strong> Ideal gas law (<em>pV=nRT</em>), projectile/momentum graphs, EM spectrum &amp; domestic wiring.</span><span class="zh ui-zh"><strong>补齐 Section A（33道 MC，占 35%）延伸考点：</strong>理想气体定律、抛体/动量图像、电磁波谱与家居电路。</span></label></li>
+        </ul>
+      </div>
+
+      <div class="day-card">
+        <span class="day-tag" style="background:#0f172a;">Day 6–7 · Mock &amp; Pacing</span>
+        <h3 style="font-size:16px;"><span class="en">Timed Mock &amp; 150-Minute Exam Pacing</span><span class="zh ui-zh">全真限时模考与 150 分钟节奏把控</span></h3>
+        <ul class="check-list">
+          <li><input type="checkbox" id="b12"><label for="b12"><span class="en"><strong>95-minute closed-book timed run of Q1–Q15</strong> in full English; self-mark strictly against [1M]/[1A] points.</span><span class="zh ui-zh"><strong>95 分钟闭卷英文重做 Section B</strong>，严格对照 [1M]/[1A] 采分点自批订正。</span></label></li>
+          <li><input type="checkbox" id="b13"><label for="b13"><span class="en"><strong>150-min Pacing:</strong> Sec A (45–50m) → Q1–Q13 (55–60m) → Q14–Q15 (30m) → Final Audit (10–15m: units, 3 s.f., angles).</span><span class="zh ui-zh"><strong>考场时间分配：</strong>Sec A (45–50分) → Q1–Q13 (55–60分) → Q14–Q15 (30分) → 复查单位/3位有效数字/方向 (10–15分)。</span></label></li>
+          <li><input type="checkbox" id="b14"><label for="b14"><span class="en"><strong>Exam Kit Check:</strong> Confirm calculator is in <strong>DEG mode</strong> (NOT RAD!), pack ruler, protractor, HB pencil &amp; pens.</span><span class="zh ui-zh"><strong>装备检查：</strong>确认计算器处于 <strong>DEG 角度模式</strong>（切忌 RAD！），带齐直尺、量角器与绘图铅笔。</span></label></li>
+          <li><input type="checkbox" id="b15"><label for="b15"><span class="en"><strong>Rest Well Night Before:</strong> Only skim the 12 Model cards &amp; English Phrase Bank—never stay up late grinding new hard problems.</span><span class="zh ui-zh"><strong>考前 1 晚早睡：</strong>只扫 12 模型卡片与英文得分词，保持大脑清醒比熬夜刷难题更提分。</span></label></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Teacher Coaching Box -->
+    <div class="card" style="margin-top:18px; border-left:4px solid var(--primary);">
+      <h3 style="font-size:16px; margin-bottom:8px;">
+        <span class="en">👩‍🏫 Teacher 1-on-1 Coaching Strategy</span>
+        <span class="zh ui-zh">👩‍🏫 给老师的 1 对 1 / 考前串讲实操建议</span>
+      </h3>
+      <div class="en-block">
+        <ul class="step-list" style="font-size:14px; color:var(--text-muted);">
+          <li><strong>35-Min Diagnostic Litmus Test:</strong> Have the student attempt just <strong>Q1(b)(c), Q7(b), Q9(b), Q13, Q14(c)(ii), and Q15(b)(ii)</strong> first to instantly identify whether gaps lie in English phrasing, core concepts, or boss-level modelling.</li>
+          <li><strong>De-risk the 21-Mark Boss Pair:</strong> Walk through Q14 (energy + projectile split) and Q15 (3D photo → 4-wire schematic) step by step—next week's paper will very likely reuse these exact models with different numbers or particles.</li>
+          <li><strong>Active Recall of English Marking Phrases:</strong> Have the student verbally recite and write out the key phrases for Q1, Q6, Q11, and Q12—this is the fastest, safest 10-mark boost before the exam.</li>
+        </ul>
+      </div>
+      <div class="zh-block">
+        <ul class="step-list" style="font-size:14px; color:var(--text-muted);">
+          <li><strong>35 分钟试金石诊断：</strong>先让学生只做 <strong>Q1(b)(c)、Q7(b)、Q9(b)、Q13、Q14(c)(ii)、Q15(b)(ii)</strong> 这 6 个小问，瞬间定位薄弱点是英文表达、概念盲区还是压轴建模。</li>
+          <li><strong>打通 21 分压轴双星：</strong>重点带练 Q14（先加速后偏转）和 Q15（实物转四导线等效电路），下周极大概率换壳重考（如换电子/α粒子、换含内阻电源）。</li>
+          <li><strong>英文关键词口述+默写强训：</strong>让学生把 Q1、Q6、Q11、Q12 的英文得分词先口述一遍再默写一遍，并在本页切换 <code>🇬🇧 English</code> 模式对照检查，考前提分最稳！</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  F5 Physics Paper 1B (2025–2026 First Term Final Exam) — Unified Bilingual Worked Solutions, 14 Exam Diagrams &amp; Revision Guide · HKDSE Standard (g = 9.81 m s⁻², G = 6.67 × 10⁻¹¹ N m² kg⁻²)
+</footer>
+
+<script>
+  // Language switcher (EN / ZH / Bilingual) with persistence
+  const LANG_KEY = 'f5_phy_pp_lang_v1';
+  const langBtns = document.querySelectorAll('.lang-btn');
+  function setLanguage(lang) {
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.setLang === lang));
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  }
+  langBtns.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.setLang)));
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && ['en', 'zh', 'bi'].includes(savedLang)) setLanguage(savedLang);
+  } catch (e) {}
+
+  // Accordion toggle
+  document.querySelectorAll('.q-head').forEach(head => {
+    head.addEventListener('click', () => head.parentElement.classList.toggle('open'));
+  });
+
+  // Expand / Collapse all
+  let allExpanded = true;
+  document.getElementById('toggleAllBtn').addEventListener('click', () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll('.q-card').forEach(c => {
+      if (c.style.display !== 'none') c.classList.toggle('open', allExpanded);
+    });
+  });
+
+  // Category filter
+  const fBtns = document.querySelectorAll('.f-btn');
+  const qCards = document.querySelectorAll('.q-card');
+  fBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      fBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      qCards.forEach(card => {
+        const cats = card.dataset.cat.split(' ');
+        card.style.display = (filter === 'all' || cats.includes(filter)) ? '' : 'none';
+      });
+    });
+  });
+
+  // Index table smooth jump opens target question
+  document.querySelectorAll('table a[href^="#q"]').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.f-btn[data-filter="all"]').click();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.classList.add('open');
+    });
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 115) cur = sec.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  });
+
+  // Revision Checklist persistence
+  const CHK_KEY = 'f5_phy_pp_bi_checklist_v1';
+  const checkboxes = document.querySelectorAll('.check-list input[type="checkbox"]');
+  function updateProgress() {
+    const total = checkboxes.length;
+    const done = Array.from(checkboxes).filter(c => c.checked).length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progText').textContent = `${done} / ${total} (${pct}%)`;
+    document.getElementById('progBar').style.width = pct + '%';
+    const state = {};
+    checkboxes.forEach(c => state[c.id] = c.checked);
+    try { localStorage.setItem(CHK_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CHK_KEY) || '{}');
+      checkboxes.forEach(c => { if (saved[c.id]) c.checked = true; });
+    } catch (e) {}
+    updateProgress();
+  }
+  function resetChecklist() {
+    checkboxes.forEach(c => c.checked = false);
+    updateProgress();
+  }
+  checkboxes.forEach(c => c.addEventListener('change', updateProgress));
+  loadChecklist();
+</script>
+</body>
+</html>
